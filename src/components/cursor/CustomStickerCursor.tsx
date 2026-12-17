@@ -84,24 +84,28 @@ export function CustomStickerCursor() {
     <motion.div
       aria-hidden="true"
       style={{ x, y }}
-      className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-1/2 -translate-y-1/2 will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-[5px] -translate-y-[5px] will-change-transform"
     >
       <motion.div
         animate={{ scale, rotate }}
         transition={{ type: "spring", stiffness: 420, damping: 24 }}
-        className="relative flex items-center gap-2"
+        className="relative flex items-start gap-2"
       >
         <Image
-          src="/assets/branding/adithyen-emblem.png"
+          src={
+            mode === "link"
+              ? "/assets/branding/pointer-hand.png"
+              : "/assets/branding/paper-cursor.png"
+          }
           alt=""
           width={30}
-          height={30}
+          height={36}
           priority
-          className="h-[30px] w-[30px] object-contain drop-shadow-[0_4px_10px_rgba(32,32,32,0.22)]"
+          className="h-auto w-[28px] object-contain drop-shadow-[0_4px_10px_rgba(32,32,32,0.22)]"
         />
 
         {mode === "project" && (
-          <span className="whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--text-charcoal)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.09em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)]">
+          <span className="mt-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--text-charcoal)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.09em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)]">
             VIEW PROJECT
           </span>
         )}
