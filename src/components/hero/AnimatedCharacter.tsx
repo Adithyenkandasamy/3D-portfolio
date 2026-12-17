@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion, useAnimationControls } from "framer-motion";
 import type { NameAnimationVariation } from "@/components/hero/NameAnimationController";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -23,24 +23,9 @@ export function AnimatedCharacter({
 }: AnimatedCharacterProps) {
   const controls = useAnimationControls();
   const reducedMotion = useReducedMotion();
+  const [settled, setSettled] = useState(false);
 
-  // Initial staggered 3D clipped-mask entrance with slight overshoot
-  useEffect(() => {
-    if (reducedMotion) return;
-    controls.start({
-      y: ["112%", "-6%", "0%"],
-      opacity: [0, 1, 1],
-      rotateX: [40, -6, 0],
-      rotateZ: [index % 2 === 0 ? -6 : 6, 0, 0],
-      transition: {
-        duration: 0.68,
-        delay: 0.18 + index * 0.036,
-        ease: EASE_EDITORIAL,
-      },
-    });
-  }, [controls, index, reducedMotion]);
-
-  // Click variation choreography
+  // Click variation choreography (only runs on user clicks)
   useEffect(() => {
     if (burstKey === 0 || reducedMotion) return;
 
@@ -81,7 +66,6 @@ export function AnimatedCharacter({
         },
       });
     } else {
-      // ENERGY
       controls.start({
         scale: [1, 1.16, 0.96, 1],
         rotateX: [0, 20, 0],
@@ -100,19 +84,35 @@ export function AnimatedCharacter({
   }
 
   return (
-    <span className="inline-block overflow-hidden align-top [perspective:600px]">
+    <span
+      className={`inline-block align-top [perspective:600px] ${
+        settled ? "overflow-visible" : "overflow-hidden"
+      }`}
+    >
       <motion.span
-        animate={controls}
-        whileHover={{
-          y: -6,
-          rotateZ: index % 2 === 0 ? -4 : 4,
-          scale: 1.08,
-          color: "#4B69F0",
-          transition: SPRING_PLAYFUL,
+        initial={{ y: "65%", opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{
+          duration: 0.55,
+          delay: 0.14 + index * 0.032,
+          ease: EASE_EDITORIAL,
         }}
-        className="inline-block origin-center will-change-transform"
+        onAnimationComplete={() => setSettled(true)}
+        className="inline-block"
       >
-        {char}
+        <motion.span
+          animate={controls}
+          whileHover={{
+            y: -6,
+            rotateZ: index % 2 === 0 ? -4 : 4,
+            scale: 1.08,
+            color: "#4B69F0",
+            transition: SPRING_PLAYFUL,
+          }}
+          className="inline-block origin-center will-change-transform"
+        >
+          {char}
+        </motion.span>
       </motion.span>
     </span>
   );

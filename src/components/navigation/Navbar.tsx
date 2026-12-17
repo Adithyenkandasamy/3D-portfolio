@@ -65,7 +65,7 @@ export function Navbar() {
               )}
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
             </span>
-            <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+            <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--text-secondary)]">
               {AVAILABILITY_STATUS.label}
             </span>
           </div>

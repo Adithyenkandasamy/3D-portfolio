@@ -6,10 +6,12 @@ import { Sticker } from "@/components/stickers/Sticker";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export interface AboutPhotoCollageProps {
-  /** Real portrait path from public/assets/photography/portraits/ when supplied by owner */
+  /** Real portrait path from public/assets/photography/portraits/ or public/assets/myimages/ */
   primaryPhotoSrc?: string;
-  /** Real casual/workspace photo from public/assets/photography/workspace/ or lifestyle/ */
+  /** Real casual/workspace photo */
   secondaryPhotoSrc?: string;
+  /** Optional third lifestyle photo */
+  tertiaryPhotoSrc?: string;
 }
 
 /**
@@ -21,6 +23,7 @@ export interface AboutPhotoCollageProps {
 export function AboutPhotoCollage({
   primaryPhotoSrc,
   secondaryPhotoSrc,
+  tertiaryPhotoSrc,
 }: AboutPhotoCollageProps) {
   const reducedMotion = useReducedMotion();
 
@@ -99,6 +102,21 @@ export function AboutPhotoCollage({
           <Sticker id="blue-sparkle" width={46} rotation={-12} decorative />
         </motion.div>
       </div>
+
+      {/* Optional Tertiary Lifestyle Polaroid */}
+      {tertiaryPhotoSrc && (
+        <div className="relative z-10 w-full max-w-[205px] sm:max-w-[220px] lg:-mt-16 lg:-ml-28">
+          <Polaroid
+            src={tertiaryPhotoSrc}
+            alt="Adithyen lifestyle photograph"
+            caption="discipline & focus"
+            rotation={-4}
+            withTape
+            animationDelay={0.22}
+            aspect="square"
+          />
+        </div>
+      )}
     </div>
   );
 }

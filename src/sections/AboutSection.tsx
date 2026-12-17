@@ -16,11 +16,13 @@ import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 export interface AboutSectionProps {
   primaryPhotoSrc?: string;
   secondaryPhotoSrc?: string;
+  tertiaryPhotoSrc?: string;
 }
 
 export function AboutSection({
   primaryPhotoSrc,
   secondaryPhotoSrc,
+  tertiaryPhotoSrc,
 }: AboutSectionProps) {
   return (
     <section
@@ -63,6 +65,7 @@ export function AboutSection({
             <AboutPhotoCollage
               primaryPhotoSrc={primaryPhotoSrc}
               secondaryPhotoSrc={secondaryPhotoSrc}
+              tertiaryPhotoSrc={tertiaryPhotoSrc}
             />
           </div>
         </div>

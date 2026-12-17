@@ -35,6 +35,19 @@ function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[
   }
 }
 
+function listMyImages(): string[] {
+  const dir = path.join(process.cwd(), "public", "assets", "myimages");
+  try {
+    return fs
+      .readdirSync(dir)
+      .filter((f) => /\.(png|jpe?g|webp|avif)$/i.test(f))
+      .sort()
+      .map((f) => encodeURI(`/assets/myimages/${f}`));
+  } catch {
+    return [];
+  }
+}
+
 function resolveResumePdf(): string | undefined {
   const resumeDir = path.join(process.cwd(), "public", "assets", "resume");
   try {
@@ -52,13 +65,30 @@ export default function HomePage() {
   const portraits = listPhotos("portraits");
   const workspacePhotos = listPhotos("workspace");
   const lifestylePhotos = listPhotos("lifestyle");
+  const myImages = listMyImages();
   const resumeHref = resolveResumePdf();
 
+  const findMyImage = (keyword: string) =>
+    myImages.find((p) => p.toLowerCase().includes(keyword));
+
   const heroPortraitSrc =
-    portraits.find((p) => p.includes("portrait-professional")) ?? portraits[0];
+    portraits.find((p) => p.includes("portrait-professional")) ??
+    portraits[0] ??
+    findMyImage("boat") ??
+    myImages[0];
   const aboutPrimaryPhotoSrc =
-    portraits.find((p) => p.includes("portrait-casual")) ?? portraits[1] ?? heroPortraitSrc;
-  const aboutSecondaryPhotoSrc = workspacePhotos[0] ?? lifestylePhotos[0];
+    portraits.find((p) => p.includes("portrait-casual")) ??
+    portraits[1] ??
+    findMyImage("guitar") ??
+    myImages[1] ??
+    heroPortraitSrc;
+  const aboutSecondaryPhotoSrc =
+    workspacePhotos[0] ??
+    lifestylePhotos[0] ??
+    findMyImage("mountain") ??
+    myImages[2];
+  const aboutTertiaryPhotoSrc =
+    lifestylePhotos[1] ?? findMyImage("gym") ?? myImages[3];
 
   return (
     <div className="min-h-screen bg-[var(--page-bg,var(--bg-cream))] text-[var(--text-charcoal)] transition-colors duration-700">
@@ -70,6 +100,7 @@ export default function HomePage() {
         <AboutSection
           primaryPhotoSrc={aboutPrimaryPhotoSrc}
           secondaryPhotoSrc={aboutSecondaryPhotoSrc}
+          tertiaryPhotoSrc={aboutTertiaryPhotoSrc}
         />
 
         <JourneySection />

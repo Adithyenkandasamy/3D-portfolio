@@ -36,7 +36,7 @@ export function InteractiveName() {
         onClick={trigger}
         onKeyDown={handleKeyDown}
         aria-label="ADITHYEN®, click to trigger interactive brand animation"
-        className="group relative inline-flex cursor-pointer select-text flex-wrap items-center gap-2 rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-cream)]"
+        className="group relative inline-flex cursor-pointer select-text flex-nowrap items-center gap-1.5 rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-cream)] sm:gap-2"
       >
         {/* Circular A Brand Emblem */}
         <BrandEmblem

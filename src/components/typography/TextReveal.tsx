@@ -30,7 +30,7 @@ export function TextReveal({
 
   return (
     <span
-      className={`overflow-hidden ${inline ? "inline-block align-top" : "block"} ${className}`}
+      className={`overflow-hidden py-[0.06em] -my-[0.06em] ${inline ? "inline-block align-top" : "block"} ${className}`}
     >
       <motion.span
         className="block will-change-transform"

@@ -49,17 +49,17 @@ export function StickerMusicPlayer() {
       layoutId="vinyl-music-sticker"
       aria-label="Collectible music sticker player"
       transition={reducedMotion ? { duration: 0 } : SPRING_PLAYFUL}
-      className="relative inline-flex w-full max-w-[330px] -rotate-1 flex-col gap-2.5 rounded-[var(--radius-md)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-3.5 shadow-[var(--shadow-sticker)]"
+      className="relative inline-flex w-full max-w-[400px] -rotate-1 flex-col gap-3 rounded-[var(--radius-md)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-4 shadow-[var(--shadow-sticker)] sm:p-5"
     >
       {/* Decorative adhesive tape on top */}
       <div className="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2">
-        <Sticker id="adhesive-tape" width={78} rotation={2} decorative interactive={false} />
+        <Sticker id="adhesive-tape" width={88} rotation={2} decorative interactive={false} />
       </div>
 
-      <div className="flex items-center gap-3 pt-1">
+      <div className="flex items-center gap-4 pt-1">
         <VinylRecord
           coverImage={currentTrack.coverImage}
-          size={54}
+          size={72}
           isPlaying={isPlaying}
         />
 
@@ -95,10 +95,10 @@ export function StickerMusicPlayer() {
             </div>
           </div>
 
-          <p className="font-display truncate text-sm font-bold text-[var(--text-charcoal)]">
+          <p className="font-display truncate text-base font-bold text-[var(--text-charcoal)]">
             {currentTrack.title}
           </p>
-          <p className="truncate text-[11px] text-[var(--text-secondary)]">
+          <p className="truncate text-xs text-[var(--text-secondary)]">
             {currentTrack.artist}
           </p>
         </div>
@@ -135,7 +135,7 @@ export function StickerMusicPlayer() {
             type="button"
             onClick={togglePlay}
             aria-label={isPlaying ? "Pause music" : "Play music"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--text-charcoal)] text-[var(--bg-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--text-charcoal)] text-[var(--bg-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
           >
             {isPlaying ? (
               <Pause className="h-3.5 w-3.5" aria-hidden="true" />

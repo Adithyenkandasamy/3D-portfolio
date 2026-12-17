@@ -79,7 +79,7 @@ export function SplitText({
           <span
             key={`${index}-${token}`}
             aria-hidden="true"
-            className={`inline-block overflow-hidden align-top ${
+            className={`inline-block overflow-hidden py-[0.06em] -my-[0.06em] align-top ${
               mode === "lines" ? "block" : ""
             }`}
           >
