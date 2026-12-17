@@ -48,11 +48,11 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip py-4 sm:py-6"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip pb-4 pt-2 sm:pb-6 sm:pt-3"
     >
       <div className="flex w-full flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Full-width 50 / 50 editorial magazine grid */}
-        <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
+        <div className="grid flex-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pt-4 xl:gap-14 xl:pt-5">
           {/* LEFT COLUMN (48%): Layers 1, 2, 5 & Actions */}
           <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
             {/* Layer 4 & 5: Top greeting badge + handwritten annotation */}
@@ -177,13 +177,13 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
           </div>
 
           {/* RIGHT COLUMN (50%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[24rem] items-center justify-center py-2 sm:max-w-[27.5rem] lg:max-w-[30rem] xl:max-w-[32rem]">
+          <div className="relative mx-auto flex w-full max-w-[25rem] items-center justify-center py-1 sm:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[35rem]">
             {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) + tight hugging backing card */}
-            <div className="relative z-10 w-full max-w-[17rem] sm:max-w-[19.5rem] lg:max-w-[21.5rem]">
+            <div className="relative z-10 w-full max-w-[18.5rem] sm:max-w-[21.5rem] lg:max-w-[24.5rem]">
               {/* Subtle paper backing card + cinematic ambient video hugging the portrait */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 -inset-y-4 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
+                className="pointer-events-none absolute -inset-x-3 -inset-y-2 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
               >
                 <CinematicVideo
                   src="/assets/videos/hero-ambient-loop.mp4"

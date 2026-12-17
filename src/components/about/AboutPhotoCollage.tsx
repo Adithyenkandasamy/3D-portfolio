@@ -43,15 +43,15 @@ export function AboutPhotoCollage({
         />
       </div>
 
-      {/* Primary Large Polaroid Portrait */}
-      <div className="relative z-10 w-full max-w-[290px] sm:max-w-[310px] lg:-ml-10">
+      {/* Primary Polaroid Portrait */}
+      <div className="relative z-10 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-ml-16">
         <Polaroid
           src={primaryPhotoSrc}
           alt="Adithyen sitting on a boat at the beach"
           caption="always exploring"
           rotation={-2.5}
           withTape
-          aspect="portrait"
+          aspect="square"
         />
 
         {/* Floating coffee cup sticker */}
@@ -69,8 +69,8 @@ export function AboutPhotoCollage({
         </motion.div>
       </div>
 
-      {/* Secondary Smaller Tilted Polaroid */}
-      <div className="relative z-20 w-full max-w-[230px] sm:max-w-[250px] lg:-mt-20 lg:ml-36">
+      {/* Secondary Tilted Polaroid */}
+      <div className="relative z-20 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-mt-16 lg:ml-28">
         <Polaroid
           src={secondaryPhotoSrc}
           alt="Workspace or laptop photo — add owner photo in public/assets/photography/workspace/"
@@ -105,7 +105,7 @@ export function AboutPhotoCollage({
 
       {/* Optional Tertiary Lifestyle Polaroid */}
       {tertiaryPhotoSrc && (
-        <div className="relative z-10 w-full max-w-[205px] sm:max-w-[220px] lg:-mt-16 lg:-ml-28">
+        <div className="relative z-10 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-mt-16 lg:-ml-20">
           <Polaroid
             src={tertiaryPhotoSrc}
             alt="Adithyen lifestyle photograph"

@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import {
-  Minimize2,
   Pause,
   Play,
   SkipBack,
@@ -20,7 +19,6 @@ export function StickerMusicPlayer() {
   const {
     currentTrack,
     isPlaying,
-    isMinimized,
     currentTime,
     duration,
     volume,
@@ -28,19 +26,9 @@ export function StickerMusicPlayer() {
     togglePlay,
     nextTrack,
     prevTrack,
-    setMinimized,
     setVolume,
   } = useMusicPlayer();
   const reducedMotion = useReducedMotion();
-
-  if (isMinimized) {
-    return (
-      <div className="inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-paper)]/70 px-3.5 py-2 text-xs text-[var(--text-secondary)]">
-        <span className="h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
-        <span>Music player pinned to navbar</span>
-      </div>
-    );
-  }
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
@@ -166,16 +154,6 @@ export function StickerMusicPlayer() {
             ) : (
               <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMinimized(true)}
-            aria-label="Minimize music sticker to corner"
-            title="Minimize to floating sticker"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-secondary)] transition-colors hover:bg-[var(--accent-yellow)] hover:text-[var(--text-charcoal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
-          >
-            <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>
