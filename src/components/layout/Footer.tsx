@@ -53,7 +53,8 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={CONTACT_INFO.mailto}
-              className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)]"
+              aria-label="Send email to adithyen1@gmail.com"
+              className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
             >
               Email
             </a>
@@ -63,7 +64,8 @@ export function Footer() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)]"
+                aria-label={`${s.label} (opens in new tab)`}
+                className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
               >
                 {s.label}
               </a>

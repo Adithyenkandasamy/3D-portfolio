@@ -64,7 +64,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[var(--page-bg,var(--bg-cream))] text-[var(--text-charcoal)] transition-colors duration-700">
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <HeroSection portraitSrc={heroPortraitSrc} />
 
         <AboutSection

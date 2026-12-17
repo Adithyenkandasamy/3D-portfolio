@@ -6,6 +6,8 @@ import { CustomStickerCursor } from "@/components/cursor/CustomStickerCursor";
 import { SectionColorTransition } from "@/components/layout/SectionColorTransition";
 import { MusicPlaybackController } from "@/components/music/MusicPlaybackController";
 import { FloatingMusicSticker } from "@/components/music/FloatingMusicSticker";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -27,9 +29,40 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "ADITHYEN® — The Digital Playground",
-  description:
-    "Playful editorial scrapbook developer portfolio foundation and design system.",
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: {
+    default: SITE_CONFIG.name,
+    template: `%s | ${SITE_CONFIG.shortName}`,
+  },
+  description: SITE_CONFIG.description,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+    url: "/",
+    siteName: SITE_CONFIG.shortName,
+    type: "website",
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "ADITHYEN® — The Digital Playground",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+    images: [SITE_CONFIG.ogImage],
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -38,6 +71,23 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+};
+
+const PERSON_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_CONFIG.author.name,
+  email: `mailto:${SITE_CONFIG.author.email}`,
+  url: SITE_CONFIG.url,
+  sameAs: [SITE_CONFIG.author.github, SITE_CONFIG.author.linkedin],
+};
+
+const WEBSITE_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_CONFIG.name,
+  url: SITE_CONFIG.url,
+  description: SITE_CONFIG.description,
 };
 
 export default function RootLayout({
@@ -51,6 +101,14 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
     >
       <body className="paper-grain antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-[var(--text-charcoal)] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-wider focus:text-[var(--bg-paper)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-cobalt)]"
+        >
+          Skip to main content
+        </a>
+        <JsonLd data={PERSON_JSONLD} />
+        <JsonLd data={WEBSITE_JSONLD} />
         <MusicPlaybackController>
           <InitialLoader />
           <SectionColorTransition />
