@@ -98,6 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
     >
       <body className="paper-grain antialiased">

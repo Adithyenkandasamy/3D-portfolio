@@ -3,14 +3,11 @@
 import { ABOUT_INTRO } from "@/data/about";
 import { AboutPhotoCollage } from "@/components/about/AboutPhotoCollage";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
-import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
-import { Sticker } from "@/components/stickers/Sticker";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { AnimatedAnnotation } from "@/components/typography/AnimatedAnnotation";
-import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 
 export interface AboutIntroductionProps {
   primaryPhotoSrc?: string;
@@ -129,34 +126,36 @@ export function AboutIntroduction({
           </div>
         </div>
 
-        {/* RIGHT: Bio PaperCard + Music + Annotation */}
+        {/* RIGHT: Bio PaperCard + Music + Beyond the Code */}
         <div className="flex flex-col gap-6 lg:col-span-7">
           <PaperCard variant="paper" rotation={-0.4} withTape>
-            <div className="space-y-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.0625rem]">
+            <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
+              {ABOUT_INTRO.storyLabel}
+            </p>
+            <div className="space-y-3.5 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.02rem]">
               {ABOUT_INTRO.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
           </PaperCard>
 
-          {/* Collectible Music Sticker + Annotation */}
-          <div className="flex flex-wrap items-center gap-5 pt-1">
-            <StickerMusicPlayer />
-
-            <div className="flex items-center gap-2">
-              <DecorativeArrow variant="straight" width={44} rotation={-6} />
-              <span className="font-handwritten text-xl text-[var(--text-secondary)]">
-                {ABOUT_INTRO.annotations[3]}
+          {/* Beyond the Code & Closing Note */}
+          <PaperCard variant="cream" rotation={0.5}>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-charcoal)]">
+              {ABOUT_INTRO.beyondCode.title}
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.98rem]">
+              {ABOUT_INTRO.beyondCode.body}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3">
+              <span className="font-display text-xs font-bold uppercase tracking-[0.06em] text-[var(--text-charcoal)]">
+                {ABOUT_INTRO.beyondCode.closing}
               </span>
-              <Sticker
-                id="yellow-star"
-                width={30}
-                rotation={12}
-                decorative
-                interactive={false}
-              />
+              <span className="font-handwritten text-lg text-[var(--accent-cobalt)]">
+                {ABOUT_INTRO.beyondCode.signature}
+              </span>
             </div>
-          </div>
+          </PaperCard>
         </div>
       </div>
     </div>

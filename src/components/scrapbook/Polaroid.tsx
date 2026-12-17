@@ -14,6 +14,7 @@ export interface PolaroidProps {
   withTape?: boolean;
   animationDelay?: number;
   aspect?: "square" | "portrait";
+  priority?: boolean;
   className?: string;
 }
 
@@ -25,6 +26,7 @@ export function Polaroid({
   withTape = true,
   animationDelay = 0,
   aspect = "portrait",
+  priority = false,
   className = "",
 }: PolaroidProps) {
   const reducedMotion = useReducedMotion();
@@ -70,6 +72,8 @@ export function Polaroid({
             src={src}
             alt={alt}
             fill
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
             sizes="(max-width: 768px) 80vw, 300px"
             className="object-cover"
           />

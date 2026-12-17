@@ -68,10 +68,18 @@ export const ABOUT_INTRO = {
     "JUST LISTEN TO THE SONG",
   ] as const,
   headline: "HEY, I'M ADITHYEN.",
+  storyLabel: "THE STORY BEHIND THE BUILDER",
   paragraphs: [
-    "I'm a software developer who enjoys turning ideas into working products. I love exploring technology, experimenting with AI, building applications, and understanding how things work behind the scenes.",
-    "For me, development is more than writing code. It's about solving problems, creating useful experiences, and constantly learning something new.",
+    "I'm a software developer, technology enthusiast, and someone who genuinely enjoys turning ideas into things that actually work. My journey started with curiosity — wanting to understand how websites talk to servers, how systems process data, and how machines recognize images or understand language.",
+    "Python became my primary tool as I moved into full-stack and backend engineering with JavaScript, TypeScript, React, Next.js, FastAPI, REST APIs, and databases — caring about the whole process from data modeling to deployment.",
+    "That curiosity grew into AI and Machine Learning: experimenting with TensorFlow, OpenCV computer vision, OCR document pipelines, Gemini, Ollama, and MCP tooling — alongside mobile development with React Native and Expo.",
   ],
+  beyondCode: {
+    title: "BEYOND THE CODE.",
+    body: "Outside development, I'm drawn to gaming, cinema, creative design, and storytelling. I believe good software should work reliably, and also feel thoughtful and enjoyable to use.",
+    closing: "THIS ISN'T THE FINISHED STORY. IT'S JUST THE BEGINNING.",
+    signature: "— ADITHYEN®",
+  },
   personalInfo: [
     { label: "Location", value: "Tamil Nadu, India" },
     { label: "Focus", value: "AI, Full-Stack & Systems" },

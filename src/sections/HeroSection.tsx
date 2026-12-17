@@ -201,6 +201,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                   rotation={2}
                   withTape
                   aspect="portrait"
+                  priority
                 />
               </div>
 
