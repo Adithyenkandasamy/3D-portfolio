@@ -57,7 +57,7 @@ export function AboutSection({
             >
               <CinematicVideo
                 src="/assets/videos/about-workspace-loop.mp4"
-                poster="/assets/videos/about-workspace-poster.png"
+                poster="/assets/videos/about-workspace-loop-poster.png"
                 alt="Warm editorial studio sunlight texture"
                 className="h-full w-full"
               />

@@ -9,7 +9,7 @@ import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
 import { ExperimentStatusBadge } from "@/components/playground/ExperimentStatusBadge";
 import { ExperimentNavigation } from "@/components/playground/ExperimentNavigation";
-import { StickerPlayground } from "@/components/playground/StickerPlayground";
+import { SnakeGame } from "@/components/playground/SnakeGame";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 
 export function ExperimentDetail({
@@ -128,13 +128,13 @@ export function ExperimentDetail({
           </section>
         )}
 
-        {/* 5. Interactive Demonstration (for Sticker Canvas) */}
-        {experiment.slug === "interactive-sticker-canvas" && (
+        {/* 5. Interactive Demonstration (for Snake Game) */}
+        {experiment.slug === "retro-scrapbook-snake" && (
           <section>
             <h2 className="font-display mb-4 text-2xl font-bold text-[var(--text-charcoal)]">
-              Live Interactive Canvas
+              Play Retro Snake
             </h2>
-            <StickerPlayground />
+            <SnakeGame />
           </section>
         )}
 

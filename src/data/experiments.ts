@@ -101,18 +101,17 @@ export const EXPERIMENTS: Experiment[] = [
     ],
   },
   {
-    id: "exp-sticker-canvas",
-    slug: "interactive-sticker-canvas",
-    name: "Scrapbook Sticker Canvas",
-    tagline: "Draggable, rotatable 3D sticker playground right in the browser.",
+    id: "exp-snake-game",
+    slug: "retro-scrapbook-snake",
+    name: "Retro Scrapbook Snake",
+    tagline: "Playable editorial snake arcade built right into the Playground.",
     description:
-      "An interactive editorial scrapbook canvas built with Framer Motion where visitors can drag, rotate, rearrange, and keyboard-nudge 3D die-cut stickers.",
+      "An interactive React Snake game styled in the portfolio's editorial scrapbook palette with keyboard, touch D-pad, speed presets, and local high-score tracking.",
     category: "CREATIVE CODING",
     status: "EXPERIMENTAL",
     technologies: [
       { name: "React", stickerId: "react" },
       { name: "TypeScript", stickerId: "typescript" },
-      { name: "Framer Motion" },
     ],
     stickerId: "gaming-controller",
     accentColor: "yellow",
@@ -120,12 +119,11 @@ export const EXPERIMENTS: Experiment[] = [
     featured: false,
     published: true,
     whyIBuiltIt:
-      "Wanted the portfolio itself to feel like a physical desk covered in collectible stickers you can actually move around.",
+      "Wanted a fun, nostalgic mini-game visitors can actually play right inside the Digital Playground.",
     whatItDoes:
-      "Lets visitors drag stickers with pointer/touch, rotate selected stickers, nudge them via keyboard arrows, and reset the layout anytime.",
+      "Supports Arrow keys, WASD, and an on-screen touch D-pad with Chill/Normal/Fast speeds and localStorage high-score persistence.",
     implementationNotes: [
-      "Built with Framer Motion drag constraints and full keyboard focus/arrow controls.",
-      "Honors prefers-reduced-motion by disabling spring inertia.",
+      "Built with deterministic grid state, collision detection, and zero external game libraries.",
     ],
   },
   {

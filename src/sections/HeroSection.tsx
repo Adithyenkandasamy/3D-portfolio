@@ -185,7 +185,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             >
               <CinematicVideo
                 src="/assets/videos/hero-ambient-loop.mp4"
-                poster="/assets/videos/hero-ambient-poster.png"
+                poster="/assets/videos/hero-ambient-loop-poster.png"
                 alt="Subtle ambient editorial light behind portrait"
                 className="h-full w-full opacity-75"
               />
