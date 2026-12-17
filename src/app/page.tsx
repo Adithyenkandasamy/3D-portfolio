@@ -3,6 +3,7 @@ import path from "path";
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
+import { JourneySection } from "@/sections/JourneySection";
 
 function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[] {
   const dir = path.join(process.cwd(), "public", "assets", "photography", subfolder);
@@ -18,7 +19,6 @@ function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[
 }
 
 const UPCOMING_SECTIONS = [
-  { id: "journey", label: "Journey" },
   { id: "projects", label: "Projects" },
   { id: "playground", label: "Playground" },
   { id: "contact", label: "Contact" },
@@ -46,6 +46,8 @@ export default function HomePage() {
           primaryPhotoSrc={aboutPrimaryPhotoSrc}
           secondaryPhotoSrc={aboutSecondaryPhotoSrc}
         />
+
+        <JourneySection />
 
         {/* Anchor targets for upcoming phases (Phase 04+) */}
         <div className="mx-auto max-w-[var(--container-max)] px-5 pb-16 sm:px-8 lg:px-12">
