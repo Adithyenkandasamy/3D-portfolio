@@ -14,7 +14,7 @@ import { Sticker } from "@/components/stickers/Sticker";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FeaturedExperiment } from "@/components/playground/FeaturedExperiment";
 import { ExperimentFilters } from "@/components/playground/ExperimentFilters";
-import { SnakeGame } from "@/components/playground/SnakeGame";
+import { PacmanGame } from "@/components/playground/PacmanGame";
 
 export function PlaygroundSection() {
   const published = getPublishedExperiments();
@@ -65,20 +65,20 @@ export function PlaygroundSection() {
           </div>
         </div>
 
-        {/* Interactive Snake Game */}
+        {/* Interactive Pac-Man Arcade */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <WordReveal
               as="h3"
-              text="RETRO SNAKE ARCADE."
+              text="PAC-MAN ARCADE."
               stagger={0.045}
               className="font-display text-2xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-3xl"
             />
             <span className="font-handwritten text-xl text-[var(--text-secondary)]">
-              take a quick break &amp; beat the high score
+              eat the pellets &amp; dodge the ghosts
             </span>
           </div>
-          <SnakeGame />
+          <PacmanGame />
         </div>
 
         {/* Featured Experiments */}

@@ -87,10 +87,10 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
         </div>
 
         {/* Main Scrapbook Contact Spread */}
-        <div className="grid items-stretch gap-8 lg:grid-cols-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left: Primary Email & Actions Card */}
           <div className="lg:col-span-7">
-            <PaperCard variant="paper" rotation={-0.5} withTape className="flex h-full flex-col justify-between gap-8 p-6 sm:p-8 lg:p-10">
+            <PaperCard variant="paper" rotation={-0.5} withTape className="flex flex-col gap-5 p-6 sm:p-8">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <EditorialLabel accent="cobalt">Direct Inbox</EditorialLabel>
@@ -111,7 +111,7 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={CONTACT_INFO.mailto}
                   className="inline-flex items-center gap-2 rounded-full bg-[var(--text-charcoal)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"

@@ -32,6 +32,6 @@
   --radius-pill: 9999px;
 
   /* Spacing & Layout */
-  --container-max: min(92vw, 1440px);
-  --section-py: clamp(4rem, 7vw, 6.5rem);
+  --container-max: min(94vw, 1520px);
+  --section-py: clamp(3.5rem, 6.5vw, 6rem);
 }

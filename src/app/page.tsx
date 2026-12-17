@@ -74,12 +74,12 @@ export default function HomePage() {
   const heroPortraitSrc =
     portraits.find((p) => p.includes("portrait-professional")) ??
     portraits[0] ??
-    findMyImage("boat") ??
+    findMyImage("guitar") ??
     myImages[0];
   const aboutPrimaryPhotoSrc =
     portraits.find((p) => p.includes("portrait-casual")) ??
     portraits[1] ??
-    findMyImage("guitar") ??
+    findMyImage("boat") ??
     myImages[1] ??
     heroPortraitSrc;
   const aboutSecondaryPhotoSrc =

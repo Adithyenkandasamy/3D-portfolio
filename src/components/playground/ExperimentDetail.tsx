@@ -9,7 +9,7 @@ import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
 import { ExperimentStatusBadge } from "@/components/playground/ExperimentStatusBadge";
 import { ExperimentNavigation } from "@/components/playground/ExperimentNavigation";
-import { SnakeGame } from "@/components/playground/SnakeGame";
+import { PacmanGame } from "@/components/playground/PacmanGame";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 
 export function ExperimentDetail({
@@ -128,13 +128,13 @@ export function ExperimentDetail({
           </section>
         )}
 
-        {/* 5. Interactive Demonstration (for Snake Game) */}
-        {experiment.slug === "retro-scrapbook-snake" && (
+        {/* 5. Interactive Demonstration (for Pac-Man Game) */}
+        {experiment.slug === "retro-scrapbook-pacman" && (
           <section>
             <h2 className="font-display mb-4 text-2xl font-bold text-[var(--text-charcoal)]">
-              Play Retro Snake
+              Play Pac-Man Arcade
             </h2>
-            <SnakeGame />
+            <PacmanGame />
           </section>
         )}
 

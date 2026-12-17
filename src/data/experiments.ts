@@ -101,12 +101,12 @@ export const EXPERIMENTS: Experiment[] = [
     ],
   },
   {
-    id: "exp-snake-game",
-    slug: "retro-scrapbook-snake",
-    name: "Retro Scrapbook Snake",
-    tagline: "Playable editorial snake arcade built right into the Playground.",
+    id: "exp-pacman-game",
+    slug: "retro-scrapbook-pacman",
+    name: "Retro Scrapbook Pac-Man",
+    tagline: "Playable editorial Pac-Man maze built right into the Playground.",
     description:
-      "An interactive React Snake game styled in the portfolio's editorial scrapbook palette with keyboard, touch D-pad, speed presets, and local high-score tracking.",
+      "An interactive React Pac-Man game styled in the portfolio's editorial scrapbook palette with ghosts, power pellets, compact D-pad controller, and local high-score tracking.",
     category: "CREATIVE CODING",
     status: "EXPERIMENTAL",
     technologies: [
@@ -119,11 +119,11 @@ export const EXPERIMENTS: Experiment[] = [
     featured: false,
     published: true,
     whyIBuiltIt:
-      "Wanted a fun, nostalgic mini-game visitors can actually play right inside the Digital Playground.",
+      "Wanted a classic arcade mini-game visitors can actually play right inside the Digital Playground.",
     whatItDoes:
-      "Supports Arrow keys, WASD, and an on-screen touch D-pad with Chill/Normal/Fast speeds and localStorage high-score persistence.",
+      "Supports Arrow keys, WASD, and a compact touch D-pad with 3 lives, power pellets, frightened ghosts, and high-score persistence.",
     implementationNotes: [
-      "Built with deterministic grid state, collision detection, and zero external game libraries.",
+      "Built with deterministic grid maze state, ghost AI, and zero external game libraries.",
     ],
   },
   {

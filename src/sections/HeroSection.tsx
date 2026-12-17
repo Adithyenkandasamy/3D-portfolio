@@ -48,9 +48,9 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="relative overflow-x-clip pt-8 pb-6 sm:pt-12 lg:pt-16"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip pt-4 pb-4 sm:pt-6 lg:pt-8"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12">
         {/* Asymmetric 12-column editorial magazine grid */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* LEFT COLUMN: Layers 1, 2, 5 & Actions */}
@@ -177,7 +177,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
           </div>
 
           {/* RIGHT COLUMN: Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[440px] items-center justify-center py-6 lg:col-span-5 lg:max-w-none lg:py-10">
+          <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center py-3 lg:col-span-5 lg:max-w-none lg:py-4">
             {/* Subtle paper backing card + cinematic ambient video behind portrait */}
             <div
               aria-hidden="true"
@@ -308,7 +308,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
         </div>
 
         {/* Section 5: Bottom Editorial Information Strip */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-b border-[var(--border-hairline)] py-4 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-16">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-b border-[var(--border-hairline)] py-3.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-8">
           <span>SOFTWARE DEVELOPER / CREATIVE BUILDER</span>
           <span className="hidden md:inline text-[var(--text-charcoal)]">
             EXPLORING AI × ENGINEERING × PRODUCT
