@@ -78,7 +78,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
 
             {/* Layer 1: Oversized Editorial Typography */}
             <div className="relative">
-              <h1 className="font-display text-[clamp(2.2rem,4vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-charcoal)]">
+              <h1 className="font-display text-[clamp(2.4rem,4.3vw,4.7rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-charcoal)]">
                 <TextReveal
                   trigger="mount"
                   delay={0.05}
@@ -103,7 +103,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               <div className="pointer-events-none absolute -right-4 -top-4 hidden sm:block lg:right-8">
                 <HeroSticker
                   id="yellow-star"
-                  width={56}
+                  width={68}
                   rotation={14}
                   floatDuration={5.2}
                   floatY={5}
@@ -177,37 +177,39 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
           </div>
 
           {/* RIGHT COLUMN (50%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[400px] items-center justify-center py-2 sm:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]">
-            {/* Subtle paper backing card + cinematic ambient video behind portrait */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-10 inset-y-4 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
-            >
-              <CinematicVideo
-                src="/assets/videos/hero-ambient-loop.mp4"
-                poster="/assets/videos/hero-ambient-loop-poster.png"
-                alt="Subtle ambient editorial light behind portrait"
-                className="h-full w-full opacity-75"
-              />
-            </div>
+          <div className="relative mx-auto flex w-full max-w-[24rem] items-center justify-center py-2 sm:max-w-[27.5rem] lg:max-w-[30rem] xl:max-w-[32rem]">
+            {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) + tight hugging backing card */}
+            <div className="relative z-10 w-full max-w-[17rem] sm:max-w-[19.5rem] lg:max-w-[21.5rem]">
+              {/* Subtle paper backing card + cinematic ambient video hugging the portrait */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-6 -inset-y-4 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
+              >
+                <CinematicVideo
+                  src="/assets/videos/hero-ambient-loop.mp4"
+                  poster="/assets/videos/hero-ambient-loop-poster.png"
+                  alt="Subtle ambient editorial light behind portrait"
+                  className="h-full w-full opacity-75"
+                />
+              </div>
 
-            {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) */}
-            <div className="relative z-10 w-full max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
-              <Polaroid
-                src={portraitSrc}
-                alt="Portrait of Adithyen playing guitar"
-                caption="building & exploring"
-                rotation={2}
-                withTape
-                aspect="portrait"
-              />
+              <div className="relative z-10">
+                <Polaroid
+                  src={portraitSrc}
+                  alt="Portrait of Adithyen playing guitar"
+                  caption="building & exploring"
+                  rotation={2}
+                  withTape
+                  aspect="portrait"
+                />
+              </div>
             </div>
 
             {/* Layer 4: Desktop & Tablet Floating Sticker Collage (contained within column) */}
-            <div className="absolute left-2 top-2 z-20 hidden md:block">
+            <div className="absolute left-0 top-1 z-20 hidden md:block">
               <InteractiveSticker
                 id="laptop-code"
-                width={76}
+                width={92}
                 rotation={-10}
                 animationDelay={0.2}
                 hoverLabel="BUILD MODE"
@@ -217,11 +219,11 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
 
             <ParallaxElement
               offset={14}
-              className="pointer-events-none absolute left-0 top-1/2 z-0 hidden lg:block"
+              className="pointer-events-none absolute -left-2 top-1/2 z-0 hidden lg:block"
             >
               <HeroSticker
                 id="ringed-planet"
-                width={52}
+                width={64}
                 rotation={-14}
                 pointerX={pointerX}
                 pointerY={pointerY}
@@ -229,10 +231,10 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </ParallaxElement>
 
-            <div className="pointer-events-none absolute right-2 top-3 z-20 hidden md:block">
+            <div className="pointer-events-none absolute right-0 top-2 z-20 hidden md:block">
               <HeroSticker
                 id="gemini"
-                width={58}
+                width={72}
                 rotation={8}
                 animationDelay={0.28}
                 floatDuration={5.4}
@@ -244,10 +246,10 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            <div className="pointer-events-none absolute right-14 -top-1 z-20 hidden lg:block">
+            <div className="pointer-events-none absolute right-14 -top-2 z-20 hidden lg:block">
               <HeroSticker
                 id="blue-sparkle"
-                width={38}
+                width={48}
                 rotation={-12}
                 animationDelay={0.35}
                 pointerX={pointerX}
@@ -256,10 +258,10 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            <div className="pointer-events-none absolute right-0 top-1/2 z-20 hidden -translate-y-1/2 md:block">
+            <div className="pointer-events-none absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 md:block">
               <HeroSticker
                 id="react"
-                width={56}
+                width={70}
                 rotation={10}
                 animationDelay={0.32}
                 floatDuration={6.5}
@@ -270,10 +272,10 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            <div className="absolute bottom-2 left-2 z-20 hidden md:block">
+            <div className="absolute bottom-1 left-0 z-20 hidden md:block">
               <InteractiveSticker
                 id="coffee-cup"
-                width={70}
+                width={84}
                 rotation={-7}
                 animationDelay={0.24}
                 hoverLabel="FUELLED BY IDEAS"
@@ -281,16 +283,16 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            <div className="pointer-events-none absolute bottom-4 right-2 z-20 hidden md:flex md:items-center md:gap-1.5">
+            <div className="pointer-events-none absolute bottom-3 right-0 z-20 hidden md:flex md:items-center md:gap-1.5">
               <DecorativeArrow
                 variant="straight"
-                width={48}
+                width={54}
                 rotation={-155}
                 animationDelay={0.36}
               />
               <HeroSticker
                 id="python"
-                width={56}
+                width={70}
                 rotation={6}
                 animationDelay={0.34}
                 pointerX={pointerX}

@@ -37,7 +37,7 @@ export function StickerMusicPlayer() {
     return (
       <div className="inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-paper)]/70 px-3.5 py-2 text-xs text-[var(--text-secondary)]">
         <span className="h-2 w-2 rounded-full bg-[var(--accent-sage)]" />
-        <span>Music sticker minimized to corner</span>
+        <span>Music player pinned to navbar</span>
       </div>
     );
   }

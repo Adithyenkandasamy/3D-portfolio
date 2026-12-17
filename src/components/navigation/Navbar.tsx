@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { NavbarMusicSticker } from "@/components/music/NavbarMusicSticker";
 import { AVAILABILITY_STATUS, NAV_LINKS, SOCIAL_LINKS } from "@/data/navigation";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EASE_EDITORIAL } from "@/lib/motion";
@@ -73,7 +74,7 @@ export function Navbar() {
 
         {/* Center: Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-6 lg:gap-7">
+          <ul className="flex items-center gap-4 lg:gap-5 xl:gap-7">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -91,8 +92,9 @@ export function Navbar() {
           </ul>
         </nav>
 
-        {/* Right: Socials + Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Right: Music Sticker + Socials + Mobile Toggle */}
+        <div className="flex items-center gap-2.5">
+          <NavbarMusicSticker />
           <div className="hidden items-center gap-2 sm:flex">
             {SOCIAL_LINKS.map((social) => (
               <a

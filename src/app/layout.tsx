@@ -5,7 +5,6 @@ import { InitialLoader } from "@/components/layout/InitialLoader";
 import { CustomStickerCursor } from "@/components/cursor/CustomStickerCursor";
 import { SectionColorTransition } from "@/components/layout/SectionColorTransition";
 import { MusicPlaybackController } from "@/components/music/MusicPlaybackController";
-import { FloatingMusicSticker } from "@/components/music/FloatingMusicSticker";
 import { ThorBackToTop } from "@/components/thor/ThorBackToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/site";
@@ -116,7 +115,6 @@ export default function RootLayout({
           <CustomStickerCursor />
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
           <ThorBackToTop />
-          <FloatingMusicSticker />
         </MusicPlaybackController>
       </body>
     </html>
