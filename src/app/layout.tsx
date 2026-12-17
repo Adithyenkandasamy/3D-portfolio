@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, Inter, Space_Grotesk } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
+import { InitialLoader } from "@/components/layout/InitialLoader";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -25,6 +26,14 @@ export const metadata: Metadata = {
   title: "ADITHYEN® — The Digital Playground",
   description:
     "Playful editorial scrapbook developer portfolio foundation and design system.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
@@ -38,6 +47,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
     >
       <body className="paper-grain antialiased">
+        <InitialLoader />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
