@@ -9,7 +9,8 @@ import {
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
-import { Sticker } from "@/components/stickers/Sticker";
+import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
+import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { FeaturedProject } from "@/components/projects/FeaturedProject";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 
@@ -21,6 +22,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
+      data-section-mood="projects"
       aria-label="Selected Projects"
       className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
     >
@@ -44,12 +46,12 @@ export function ProjectsSection() {
             <span className="font-handwritten text-xl text-[var(--text-secondary)] sm:text-2xl">
               {PROJECTS_HEADER.annotation}
             </span>
-            <Sticker
+            <FloatingSticker id="ship-it-badge" width={96} rotation={-4} floatY={4} decorative />
+            <InteractiveSticker
               id="rocket"
-              width={52}
+              width={56}
               rotation={8}
-              decorative
-              interactive={false}
+              hoverLabel="LET'S SHIP IT"
             />
           </div>
         </div>

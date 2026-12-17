@@ -24,6 +24,7 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
 
   return (
     <motion.article
+      data-cursor="project"
       variants={reducedMotion ? undefined : EDITORIAL_REVEAL}
       initial={reducedMotion ? false : "hidden"}
       whileInView={reducedMotion ? undefined : "visible"}

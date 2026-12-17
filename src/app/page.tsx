@@ -62,6 +62,7 @@ export default function HomePage() {
             <section
               key={sec.id}
               id={sec.id}
+              data-section-mood={sec.id}
               aria-label={sec.label}
               className="scroll-mt-20 border-b border-[var(--border-hairline)] py-8 last:border-b-0"
             >

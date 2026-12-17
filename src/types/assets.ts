@@ -4,7 +4,9 @@ export type AssetCategory =
   | "gaming"
   | "decorative"
   | "branding"
-  | "editorial";
+  | "editorial"
+  | "creative"
+  | "objects";
 
 export type StickerId =
   // Technology (16)
@@ -76,7 +78,25 @@ export type StickerId =
   | "paper-texture-card"
   | "notebook-paper"
   | "grid-paper"
-  | "handwritten-note-card";
+  | "handwritten-note-card"
+  // Creative (8)
+  | "lightbulb"
+  | "paintbrush"
+  | "stylus-pen"
+  | "craft-scissors"
+  | "precision-compass"
+  | "build-mode-badge"
+  | "ship-it-badge"
+  | "curious-badge"
+  | "ideas-tag"
+  // Objects (7)
+  | "fluffy-cloud"
+  | "ringed-planet"
+  | "crescent-moon"
+  | "editorial-rainbow"
+  | "isometric-cube"
+  | "toroid-ring"
+  | "hourglass";
 
 export interface AssetEntry {
   id: StickerId;

@@ -3,6 +3,7 @@
 import { SKILLS_HEADER } from "@/data/skills";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { Sticker } from "@/components/stickers/Sticker";
+import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { TechnologyWall } from "@/components/skills/TechnologyWall";
 import { TechnologyCategoryExplorer } from "@/components/skills/TechnologyCategoryExplorer";
 import { CurrentlyLearning } from "@/components/skills/CurrentlyLearning";
@@ -13,6 +14,7 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
+      data-section-mood="skills"
       aria-label="Skills and Technology Ecosystem"
       className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
     >
@@ -33,6 +35,7 @@ export function SkillsSection() {
             <span className="font-handwritten text-xl text-[var(--text-secondary)] sm:text-2xl">
               {SKILLS_HEADER.annotation}
             </span>
+            <FloatingSticker id="build-mode-badge" width={92} rotation={4} floatY={4} decorative />
             <Sticker
               id="mechanical-keyboard"
               width={92}

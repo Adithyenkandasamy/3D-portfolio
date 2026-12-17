@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Caveat, Inter, Space_Grotesk } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { InitialLoader } from "@/components/layout/InitialLoader";
+import { CustomStickerCursor } from "@/components/cursor/CustomStickerCursor";
+import { SectionColorTransition } from "@/components/layout/SectionColorTransition";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -48,6 +50,8 @@ export default function RootLayout({
     >
       <body className="paper-grain antialiased">
         <InitialLoader />
+        <SectionColorTransition />
+        <CustomStickerCursor />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

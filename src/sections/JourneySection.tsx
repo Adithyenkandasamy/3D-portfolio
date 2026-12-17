@@ -4,6 +4,7 @@ import { JOURNEY_HEADER } from "@/data/journey";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
+import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { JourneyTimeline } from "@/components/journey/JourneyTimeline";
 import { ExperienceShowcase } from "@/components/journey/ExperienceShowcase";
 import { HackathonsShowcase } from "@/components/journey/HackathonsShowcase";
@@ -13,6 +14,7 @@ export function JourneySection() {
   return (
     <section
       id="journey"
+      data-section-mood="journey"
       aria-label="Experience and Journey"
       className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
     >
@@ -34,6 +36,7 @@ export function JourneySection() {
             <span className="font-handwritten text-xl text-[var(--text-secondary)] sm:text-2xl">
               {JOURNEY_HEADER.annotation}
             </span>
+            <FloatingSticker id="precision-compass" width={54} rotation={-8} floatY={4} decorative />
             <Sticker
               id="builder-stamp"
               width={96}

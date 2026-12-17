@@ -96,6 +96,26 @@ export const ASSET_REGISTRY: Record<StickerId, AssetEntry> = Object.fromEntries(
   defineAsset("notebook-paper", "editorial", 216, 243, ""),
   defineAsset("grid-paper", "editorial", 199, 243, ""),
   defineAsset("handwritten-note-card", "editorial", 241, 175, ""),
+
+  // Creative (9)
+  defineAsset("lightbulb", "creative", 140, 194, "Glowing lightbulb"),
+  defineAsset("paintbrush", "creative", 210, 215, "Paintbrush and palette"),
+  defineAsset("stylus-pen", "creative", 205, 213, "Creative stylus pen"),
+  defineAsset("craft-scissors", "creative", 213, 227, "Craft scissors"),
+  defineAsset("precision-compass", "creative", 154, 231, "Precision compass"),
+  defineAsset("build-mode-badge", "creative", 230, 156, "BUILD MODE badge"),
+  defineAsset("ship-it-badge", "creative", 242, 145, "SHIP IT! badge"),
+  defineAsset("curious-badge", "creative", 246, 116, "CURIOUS badge"),
+  defineAsset("ideas-tag", "creative", 218, 153, "IDEAS tag"),
+
+  // Objects (7)
+  defineAsset("fluffy-cloud", "objects", 225, 163, ""),
+  defineAsset("ringed-planet", "objects", 236, 171, ""),
+  defineAsset("crescent-moon", "objects", 198, 207, ""),
+  defineAsset("editorial-rainbow", "objects", 233, 163, ""),
+  defineAsset("isometric-cube", "objects", 192, 217, ""),
+  defineAsset("toroid-ring", "objects", 209, 211, ""),
+  defineAsset("hourglass", "objects", 146, 216, ""),
 ]) as Record<StickerId, AssetEntry>;
 
 export function getAsset(id: StickerId): AssetEntry {

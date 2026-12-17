@@ -22,6 +22,7 @@ export function ProjectPreview({ project, index }: ProjectPreviewProps) {
 
   return (
     <motion.div
+      data-cursor="project"
       layout={!reducedMotion}
       whileHover={reducedMotion ? undefined : { y: -4, transition: SPRING_PLAYFUL }}
       className="h-full"

@@ -3,20 +3,22 @@
 
 @layer base {
   html {
-    background-color: var(--bg-cream);
+    background-color: var(--page-bg, var(--bg-cream));
     color: var(--text-charcoal);
     font-family: var(--font-body), system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     overflow-x: clip;
+    transition: background-color 700ms ease;
   }
 
   body {
-    background-color: var(--bg-cream);
+    background-color: var(--page-bg, var(--bg-cream));
     color: var(--text-charcoal);
     min-height: 100vh;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 700ms ease;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -42,5 +44,17 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    transition: none;
+  }
+  body {
+    transition: none;
+  }
+}
+
+/* Custom desktop sticker cursor — hides native cursor only when active on fine pointers */
+@media (pointer: fine) and (hover: hover) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
   }
 }
