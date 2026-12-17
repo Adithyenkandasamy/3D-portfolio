@@ -101,6 +101,7 @@ export default function HomePage() {
           primaryPhotoSrc={aboutPrimaryPhotoSrc}
           secondaryPhotoSrc={aboutSecondaryPhotoSrc}
           tertiaryPhotoSrc={aboutTertiaryPhotoSrc}
+          resumeHref={resumeHref}
         />
 
         <JourneySection />
