@@ -5,6 +5,7 @@ import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
+import { Testimonials } from "@/components/about/Testimonials";
 
 const JourneySection = dynamic(() =>
   import("@/sections/JourneySection").then((m) => m.JourneySection)
@@ -111,6 +112,16 @@ export default function HomePage() {
         <SkillsSection />
 
         <PlaygroundSection />
+
+        <section
+          id="testimonials"
+          aria-label="Testimonials"
+          className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
+        >
+          <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+            <Testimonials />
+          </div>
+        </section>
 
         <ContactSection resumeHref={resumeHref} />
       </main>

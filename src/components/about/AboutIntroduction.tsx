@@ -2,26 +2,26 @@
 
 import { Download } from "lucide-react";
 import { ABOUT_INTRO } from "@/data/about";
-import { Polaroid } from "@/components/scrapbook/Polaroid";
+import { AboutPhotoCollage } from "@/components/about/AboutPhotoCollage";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
 import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
-import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
-import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { SectionHeading } from "@/components/typography/SectionHeading";
-import { CharacterReveal } from "@/components/typography/CharacterReveal";
-import { TextReveal } from "@/components/typography/TextReveal";
 import { AnimatedAnnotation } from "@/components/typography/AnimatedAnnotation";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 
 export interface AboutIntroductionProps {
   primaryPhotoSrc?: string;
+  secondaryPhotoSrc?: string;
+  tertiaryPhotoSrc?: string;
   resumeHref?: string;
 }
 
 export function AboutIntroduction({
   primaryPhotoSrc,
+  secondaryPhotoSrc,
+  tertiaryPhotoSrc,
   resumeHref,
 }: AboutIntroductionProps) {
   const resolvedResumeHref = resumeHref ?? ABOUT_INTRO.resumeHref;
@@ -38,72 +38,16 @@ export function AboutIntroduction({
 
       {/* Asymmetric Editorial Spread */}
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* LEFT: Large Polaroid + Floating 3D Stickers + Handwritten Annotations */}
-        <div className="relative mx-auto flex w-full max-w-[380px] flex-col items-center px-4 py-4 lg:col-span-5 lg:max-w-none">
-          {/* Torn paper backing */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-2 top-6 hidden opacity-85 sm:block"
-          >
-            <Sticker
-              id="torn-cream-paper"
-              width={230}
-              rotation={-6}
-              decorative
-              interactive={false}
-            />
-          </div>
-
-          {/* Primary Large Polaroid */}
-          <div className="relative z-10 w-full max-w-[320px] sm:max-w-[340px]">
-            <Polaroid
-              src={primaryPhotoSrc}
-              alt="Adithyen portrait"
-              caption="always exploring"
-              rotation={-2.5}
-              withTape
-              aspect="portrait"
-              className="!max-w-none"
-            />
-
-            {/* Floating Coffee Cup Sticker */}
-            <div className="pointer-events-none absolute -left-7 bottom-12 z-20 hidden sm:block">
-              <FloatingSticker
-                id="coffee-cup"
-                width={72}
-                rotation={-12}
-                floatY={5}
-                floatDuration={5.4}
-                decorative
-              />
-            </div>
-
-            {/* Interactive Lightbulb Sticker */}
-            <div className="absolute -right-6 top-8 z-20 hidden sm:block">
-              <InteractiveSticker
-                id="lightbulb"
-                width={64}
-                rotation={10}
-                hoverLabel="IDEAS"
-                decorative
-              />
-            </div>
-
-            {/* Floating Curious Badge */}
-            <div className="pointer-events-none absolute -bottom-5 -right-4 z-20 hidden sm:block">
-              <FloatingSticker
-                id="curious-badge"
-                width={112}
-                rotation={5}
-                floatY={4}
-                floatDuration={6.1}
-                decorative
-              />
-            </div>
-          </div>
+        {/* LEFT: 3-Photo Editorial Collage + Handwritten Annotations */}
+        <div className="relative flex w-full flex-col items-center lg:col-span-5">
+          <AboutPhotoCollage
+            primaryPhotoSrc={primaryPhotoSrc}
+            secondaryPhotoSrc={secondaryPhotoSrc}
+            tertiaryPhotoSrc={tertiaryPhotoSrc}
+          />
 
           {/* Handwritten Annotations Cluster */}
-          <div className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
+          <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:justify-start">
             <AnimatedAnnotation
               text={ABOUT_INTRO.annotations[0]}
               withArrow
@@ -123,31 +67,21 @@ export function AboutIntroduction({
         {/* RIGHT: Oversized Typography + Intro Paragraphs + Personal Info + Music + Resume */}
         <div className="flex flex-col gap-6 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
-            <CharacterReveal
-              as="h3"
-              text={ABOUT_INTRO.headline}
-              stagger={0.028}
-              className="font-display text-3xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-4xl lg:text-5xl"
-            />
+            <h3 className="font-display text-3xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-4xl lg:text-5xl">
+              {ABOUT_INTRO.headline}
+            </h3>
             <BrandMark size="sm" variant="dark" />
           </div>
 
           <PaperCard variant="paper" rotation={-0.4} withTape>
-            <div className="space-y-4 text-base leading-relaxed sm:text-[1.0625rem]">
+            <div className="space-y-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.0625rem]">
               {ABOUT_INTRO.paragraphs.map((paragraph, idx) => (
-                <TextReveal
-                  key={idx}
-                  delay={0.1 + idx * 0.12}
-                  duration={0.55}
-                  className="text-[var(--text-secondary)]"
-                >
-                  <p>{paragraph}</p>
-                </TextReveal>
+                <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
-            {/* Personal Info Labels */}
-            <dl className="mt-6 grid gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-3">
+            {/* Personal Info Labels (Location & Focus) */}
+            <dl className="mt-6 grid gap-3 border-t border-[var(--border-hairline)] pt-5 sm:grid-cols-2">
               {ABOUT_INTRO.personalInfo.map((item) => (
                 <div
                   key={item.label}

@@ -58,8 +58,11 @@ export function Testimonials() {
     }
   };
 
-  const currentTestimonial = TESTIMONIALS[activeIndex];
-  const nextTestimonial = TESTIMONIALS[(activeIndex + 1) % total];
+  const visibleTestimonials = [
+    TESTIMONIALS[activeIndex],
+    TESTIMONIALS[(activeIndex + 1) % total],
+    TESTIMONIALS[(activeIndex + 2) % total],
+  ];
 
   return (
     <div
@@ -112,7 +115,7 @@ export function Testimonials() {
       <div className="overflow-hidden py-2">
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={currentTestimonial.id}
+            key={visibleTestimonials[0].id}
             custom={direction}
             drag={reducedMotion ? false : "x"}
             dragConstraints={{ left: 0, right: 0 }}
@@ -130,24 +133,22 @@ export function Testimonials() {
                 : { opacity: 0, x: direction * -36 }
             }
             transition={reducedMotion ? { duration: 0 } : SPRING_PLAYFUL}
-            className="grid cursor-grab gap-6 active:cursor-grabbing lg:grid-cols-12"
+            className="grid cursor-grab gap-6 active:cursor-grabbing md:grid-cols-2 lg:grid-cols-3"
           >
-            <div className="lg:col-span-7">
-              <TestimonialCard testimonial={currentTestimonial} isActive />
-            </div>
-
-            {nextTestimonial && (
+            {visibleTestimonials.map((item, idx) => (
               <div
-                className="hidden cursor-pointer lg:col-span-5 lg:block"
-                onClick={handleNext}
-                aria-hidden="true"
+                key={item.id}
+                className={
+                  idx === 0
+                    ? "block"
+                    : idx === 1
+                    ? "hidden md:block"
+                    : "hidden lg:block"
+                }
               >
-                <TestimonialCard
-                  testimonial={nextTestimonial}
-                  isActive={false}
-                />
+                <TestimonialCard testimonial={item} isActive={idx === 0} />
               </div>
-            )}
+            ))}
           </motion.div>
         </AnimatePresence>
       </div>

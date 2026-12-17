@@ -75,7 +75,6 @@ export const ABOUT_INTRO = {
   personalInfo: [
     { label: "Location", value: "Tamil Nadu, India" },
     { label: "Focus", value: "AI, Full-Stack & Systems" },
-    { label: "Approach", value: "Ideas → Implementation" },
   ] satisfies PersonalInfoItem[],
   resumeHref: undefined as string | undefined,
 } as const;
