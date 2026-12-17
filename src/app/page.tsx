@@ -2,30 +2,22 @@ import fs from "fs";
 import path from "path";
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/sections/HeroSection";
+import { AboutSection } from "@/sections/AboutSection";
 
-function resolveOwnerPortrait(): string | undefined {
-  const portraitsDir = path.join(
-    process.cwd(),
-    "public",
-    "assets",
-    "photography",
-    "portraits"
-  );
+function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[] {
+  const dir = path.join(process.cwd(), "public", "assets", "photography", subfolder);
   try {
-    const files = fs
-      .readdirSync(portraitsDir)
+    return fs
+      .readdirSync(dir)
       .filter((f) => /\.(png|jpe?g|webp|avif)$/i.test(f))
-      .sort();
-    const preferred =
-      files.find((f) => f.startsWith("portrait-professional")) ?? files[0];
-    return preferred ? `/assets/photography/portraits/${preferred}` : undefined;
+      .sort()
+      .map((f) => `/assets/photography/${subfolder}/${f}`);
   } catch {
-    return undefined;
+    return [];
   }
 }
 
 const UPCOMING_SECTIONS = [
-  { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
   { id: "projects", label: "Projects" },
   { id: "playground", label: "Playground" },
@@ -33,16 +25,29 @@ const UPCOMING_SECTIONS = [
 ] as const;
 
 export default function HomePage() {
-  const portraitSrc = resolveOwnerPortrait();
+  const portraits = listPhotos("portraits");
+  const workspacePhotos = listPhotos("workspace");
+  const lifestylePhotos = listPhotos("lifestyle");
+
+  const heroPortraitSrc =
+    portraits.find((p) => p.includes("portrait-professional")) ?? portraits[0];
+  const aboutPrimaryPhotoSrc =
+    portraits.find((p) => p.includes("portrait-casual")) ?? portraits[1] ?? heroPortraitSrc;
+  const aboutSecondaryPhotoSrc = workspacePhotos[0] ?? lifestylePhotos[0];
 
   return (
     <div className="min-h-screen bg-[var(--bg-cream)] text-[var(--text-charcoal)]">
       <Navbar />
 
       <main>
-        <HeroSection portraitSrc={portraitSrc} />
+        <HeroSection portraitSrc={heroPortraitSrc} />
 
-        {/* Anchor targets for Phase 02 navigation & CTA scroll verification (full sections in Phase 03+) */}
+        <AboutSection
+          primaryPhotoSrc={aboutPrimaryPhotoSrc}
+          secondaryPhotoSrc={aboutSecondaryPhotoSrc}
+        />
+
+        {/* Anchor targets for upcoming phases (Phase 04+) */}
         <div className="mx-auto max-w-[var(--container-max)] px-5 pb-16 sm:px-8 lg:px-12">
           {UPCOMING_SECTIONS.map((sec) => (
             <section
