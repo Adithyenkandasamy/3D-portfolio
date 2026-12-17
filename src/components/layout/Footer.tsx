@@ -21,7 +21,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-paper)]/80 py-12">
-      <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-10 px-5 sm:px-8 lg:px-12">
+      <div className="flex w-full flex-col gap-10 px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           {/* Brand & Tagline */}
           <div className="space-y-3">

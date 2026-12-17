@@ -31,7 +31,7 @@ export function AboutSection({
       aria-label="About Adithyen"
       className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
     >
-      <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-16 px-5 sm:px-8 lg:gap-20 lg:px-12">
+      <div className="flex w-full flex-col gap-16 px-5 sm:px-8 lg:gap-20 lg:px-12 xl:px-16">
         {/* Top Spread: Intro Copy + Asymmetric Photo Collage */}
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-6 lg:col-span-7">

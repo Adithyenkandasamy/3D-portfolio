@@ -42,7 +42,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--page-bg,var(--bg-cream))]/90 backdrop-blur-[4px] transition-colors duration-700">
-      <div className="mx-auto flex h-14 max-w-[var(--container-max)] items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-10">
+      <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
         {/* Left: Brand + Availability */}
         <div className="flex items-center gap-4">
           <Link
@@ -138,7 +138,7 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
             className="overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-paper)] md:hidden"
           >
-            <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-4 px-5 py-5">
+            <div className="flex w-full flex-col gap-4 px-5 py-5">
               <div className="flex items-center gap-2">
                 <span
                   className="inline-flex h-2 w-2 rounded-full bg-[var(--accent-sage)]"

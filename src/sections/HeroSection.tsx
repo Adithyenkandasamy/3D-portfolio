@@ -50,9 +50,9 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       aria-label="Hero introduction"
       className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip py-4 sm:py-6"
     >
-      <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-10">
-        {/* Balanced 48% / 52% editorial magazine grid */}
-        <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:gap-8">
+      <div className="flex w-full flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
+        {/* Full-width 50 / 50 editorial magazine grid */}
+        <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 xl:gap-14">
           {/* LEFT COLUMN (48%): Layers 1, 2, 5 & Actions */}
           <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
             {/* Layer 4 & 5: Top greeting badge + handwritten annotation */}
@@ -78,7 +78,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
 
             {/* Layer 1: Oversized Editorial Typography */}
             <div className="relative">
-              <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.85rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-charcoal)]">
+              <h1 className="font-display text-[clamp(2.2rem,4vw,4.5rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-charcoal)]">
                 <TextReveal
                   trigger="mount"
                   delay={0.05}
@@ -176,8 +176,8 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (52%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center py-2 sm:max-w-[430px] lg:max-w-[460px]">
+          {/* RIGHT COLUMN (50%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
+          <div className="relative mx-auto flex w-full max-w-[400px] items-center justify-center py-2 sm:max-w-[460px] lg:max-w-[520px] xl:max-w-[560px]">
             {/* Subtle paper backing card + cinematic ambient video behind portrait */}
             <div
               aria-hidden="true"
@@ -192,7 +192,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             </div>
 
             {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) */}
-            <div className="relative z-10 w-full max-w-[250px] sm:max-w-[275px] lg:max-w-[285px]">
+            <div className="relative z-10 w-full max-w-[260px] sm:max-w-[290px] lg:max-w-[310px]">
               <Polaroid
                 src={portraitSrc}
                 alt="Portrait of Adithyen playing guitar"

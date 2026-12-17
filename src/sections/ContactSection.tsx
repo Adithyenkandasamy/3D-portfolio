@@ -55,7 +55,7 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
       aria-label="Contact and Resume"
       className="scroll-mt-20 overflow-x-clip py-[var(--section-py)]"
     >
-      <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-14 px-5 sm:px-8 lg:px-12">
+      <div className="flex w-full flex-col gap-14 px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">

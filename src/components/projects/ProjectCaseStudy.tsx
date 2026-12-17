@@ -20,7 +20,7 @@ export interface ProjectCaseStudyProps {
 
 export function ProjectCaseStudy({ project, prev, next }: ProjectCaseStudyProps) {
   return (
-    <article className="mx-auto max-w-[var(--container-max)] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
+    <article className="w-full px-5 py-10 sm:px-8 lg:px-12 lg:py-16 xl:px-16">
       {/* Top Breadcrumb */}
       <div className="mb-8">
         <Link
