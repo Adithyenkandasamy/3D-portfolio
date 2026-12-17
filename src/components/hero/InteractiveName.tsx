@@ -40,9 +40,9 @@ export function InteractiveName() {
       >
         {/* Circular A Brand Emblem with circular formation effect */}
         <BrandEmblem
-          size="md"
+          size="sm"
           burstKey={burstKey}
-          className="mr-1 sm:mr-2"
+          className="mr-1 sm:mr-1.5"
         />
 
         {/* Character-by-character interactive letters */}

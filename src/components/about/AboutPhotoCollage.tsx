@@ -47,8 +47,8 @@ export function AboutPhotoCollage({
       <div className="relative z-10 w-full max-w-[290px] sm:max-w-[310px] lg:-ml-10">
         <Polaroid
           src={primaryPhotoSrc}
-          alt="Casual portrait of Adithyen — add owner photo in public/assets/photography/portraits/"
-          caption="building & exploring"
+          alt="Adithyen sitting on a boat at the beach"
+          caption="always exploring"
           rotation={-2.5}
           withTape
           aspect="portrait"

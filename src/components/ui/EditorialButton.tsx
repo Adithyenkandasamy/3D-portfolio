@@ -21,7 +21,7 @@ export function EditorialButton({
   const reducedMotion = useReducedMotion();
 
   const baseStyles =
-    "group relative inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-cream)]";
+    "group relative inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-cream)]";
 
   const variantStyles =
     variant === "primary"

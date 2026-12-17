@@ -48,18 +48,18 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip pt-4 pb-4 sm:pt-6 lg:pt-8"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip py-4 sm:py-6"
     >
-      <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12">
-        {/* Asymmetric 12-column editorial magazine grid */}
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* LEFT COLUMN: Layers 1, 2, 5 & Actions */}
-          <div className="relative z-10 flex flex-col gap-6 lg:col-span-7">
+      <div className="mx-auto flex w-full max-w-[var(--container-max)] flex-1 flex-col justify-between px-5 sm:px-8 lg:px-10">
+        {/* Balanced 48% / 52% editorial magazine grid */}
+        <div className="grid flex-1 items-center gap-8 lg:grid-cols-[minmax(0,48fr)_minmax(0,52fr)] lg:gap-8">
+          {/* LEFT COLUMN (48%): Layers 1, 2, 5 & Actions */}
+          <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
             {/* Layer 4 & 5: Top greeting badge + handwritten annotation */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3">
               <HeroSticker
                 id="hello-badge"
-                width={108}
+                width={88}
                 rotation={-5}
                 animationDelay={0.05}
                 pointerX={pointerX}
@@ -78,7 +78,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
 
             {/* Layer 1: Oversized Editorial Typography */}
             <div className="relative">
-              <h1 className="font-display text-4xl font-bold leading-[0.98] tracking-[-0.035em] text-[var(--text-charcoal)] sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem]">
+              <h1 className="font-display text-[clamp(2.1rem,3.6vw,3.85rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[var(--text-charcoal)]">
                 <TextReveal
                   trigger="mount"
                   delay={0.05}
@@ -116,7 +116,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             </div>
 
             {/* Layer 2: Introduction Copy */}
-            <div className="max-w-xl space-y-3">
+            <div className="max-w-lg space-y-2.5">
               <LineReveal
                 as="p"
                 trigger="mount"
@@ -126,7 +126,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                   "I BUILD DIGITAL EXPERIENCES, EXPLORE AI",
                   "AND TURN IDEAS INTO REALITY.",
                 ]}
-                className="font-display text-base font-semibold uppercase leading-snug tracking-[0.04em] text-[var(--text-charcoal)] sm:text-lg"
+                className="font-display text-sm font-semibold uppercase leading-snug tracking-[0.04em] text-[var(--text-charcoal)] sm:text-base"
               />
               <LineReveal
                 as="p"
@@ -137,7 +137,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                   "Software developer passionate about building useful products,",
                   "exploring emerging technologies and solving real-world problems.",
                 ]}
-                className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-[1.0625rem]"
+                className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]"
               />
             </div>
 
@@ -176,12 +176,12 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center py-3 lg:col-span-5 lg:max-w-none lg:py-4">
+          {/* RIGHT COLUMN (52%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
+          <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center py-2 sm:max-w-[430px] lg:max-w-[460px]">
             {/* Subtle paper backing card + cinematic ambient video behind portrait */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-8 inset-y-6 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)] sm:inset-x-10"
+              className="absolute inset-x-10 inset-y-4 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
             >
               <CinematicVideo
                 src="/assets/videos/hero-ambient-loop.mp4"
@@ -192,23 +192,22 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
             </div>
 
             {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) */}
-            <div className="relative z-10 w-full max-w-[310px] sm:max-w-[340px]">
+            <div className="relative z-10 w-full max-w-[250px] sm:max-w-[275px] lg:max-w-[285px]">
               <Polaroid
                 src={portraitSrc}
-                alt="Portrait of Adithyen — place owner photograph in public/assets/photography/portraits/"
-                caption="always exploring"
+                alt="Portrait of Adithyen playing guitar"
+                caption="building & exploring"
                 rotation={2}
                 withTape
                 aspect="portrait"
               />
             </div>
 
-            {/* Layer 4: Desktop & Tablet Floating Sticker Collage */}
-            {/* Top-left: Interactive Laptop Code */}
-            <div className="absolute -left-2 top-2 z-20 hidden md:block lg:-left-6">
+            {/* Layer 4: Desktop & Tablet Floating Sticker Collage (contained within column) */}
+            <div className="absolute left-2 top-2 z-20 hidden md:block">
               <InteractiveSticker
                 id="laptop-code"
-                width={92}
+                width={76}
                 rotation={-10}
                 animationDelay={0.2}
                 hoverLabel="BUILD MODE"
@@ -216,69 +215,65 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            {/* Subtle Parallax Ringed Planet */}
             <ParallaxElement
-              offset={18}
-              className="pointer-events-none absolute -left-8 top-1/2 z-0 hidden xl:block"
+              offset={14}
+              className="pointer-events-none absolute left-0 top-1/2 z-0 hidden lg:block"
             >
               <HeroSticker
                 id="ringed-planet"
-                width={64}
+                width={52}
                 rotation={-14}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={12}
-              />
-            </ParallaxElement>
-
-            {/* Top-right: Gemini AI + Blue Sparkle */}
-            <div className="pointer-events-none absolute right-0 top-4 z-20 hidden md:block lg:right-2">
-              <HeroSticker
-                id="gemini"
-                width={72}
-                rotation={8}
-                animationDelay={0.28}
-                floatDuration={5.4}
-                floatY={7}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={16}
-                priority
-              />
-            </div>
-
-            <div className="pointer-events-none absolute right-14 -top-2 z-20 hidden lg:block">
-              <HeroSticker
-                id="blue-sparkle"
-                width={44}
-                rotation={-12}
-                animationDelay={0.35}
                 pointerX={pointerX}
                 pointerY={pointerY}
                 parallaxStrength={10}
               />
+            </ParallaxElement>
+
+            <div className="pointer-events-none absolute right-2 top-3 z-20 hidden md:block">
+              <HeroSticker
+                id="gemini"
+                width={58}
+                rotation={8}
+                animationDelay={0.28}
+                floatDuration={5.4}
+                floatY={6}
+                pointerX={pointerX}
+                pointerY={pointerY}
+                parallaxStrength={12}
+                priority
+              />
             </div>
 
-            {/* Mid-right: Python & React */}
-            <div className="pointer-events-none absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 md:block lg:-right-4">
+            <div className="pointer-events-none absolute right-14 -top-1 z-20 hidden lg:block">
+              <HeroSticker
+                id="blue-sparkle"
+                width={38}
+                rotation={-12}
+                animationDelay={0.35}
+                pointerX={pointerX}
+                pointerY={pointerY}
+                parallaxStrength={8}
+              />
+            </div>
+
+            <div className="pointer-events-none absolute right-0 top-1/2 z-20 hidden -translate-y-1/2 md:block">
               <HeroSticker
                 id="react"
-                width={68}
+                width={56}
                 rotation={10}
                 animationDelay={0.32}
                 floatDuration={6.5}
                 floatY={5}
                 pointerX={pointerX}
                 pointerY={pointerY}
-                parallaxStrength={14}
+                parallaxStrength={10}
               />
             </div>
 
-            {/* Bottom-left: Interactive Coffee Cup */}
-            <div className="absolute bottom-2 left-0 z-20 hidden md:block lg:-left-4">
+            <div className="absolute bottom-2 left-2 z-20 hidden md:block">
               <InteractiveSticker
                 id="coffee-cup"
-                width={84}
+                width={70}
                 rotation={-7}
                 animationDelay={0.24}
                 hoverLabel="FUELLED BY IDEAS"
@@ -286,29 +281,28 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
               />
             </div>
 
-            {/* Bottom-right: Python + Hand-drawn arrow */}
-            <div className="pointer-events-none absolute bottom-6 right-2 z-20 hidden md:flex md:items-center md:gap-2">
+            <div className="pointer-events-none absolute bottom-4 right-2 z-20 hidden md:flex md:items-center md:gap-1.5">
               <DecorativeArrow
                 variant="straight"
-                width={58}
+                width={48}
                 rotation={-155}
                 animationDelay={0.36}
               />
               <HeroSticker
                 id="python"
-                width={66}
+                width={56}
                 rotation={6}
                 animationDelay={0.34}
                 pointerX={pointerX}
                 pointerY={pointerY}
-                parallaxStrength={10}
+                parallaxStrength={8}
               />
             </div>
           </div>
         </div>
 
         {/* Section 5: Bottom Editorial Information Strip */}
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-b border-[var(--border-hairline)] py-3.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-8">
+        <div className="mt-4 flex flex-col items-start justify-between gap-2.5 border-t border-b border-[var(--border-hairline)] py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-6">
           <span>SOFTWARE DEVELOPER / CREATIVE BUILDER</span>
           <span className="hidden md:inline text-[var(--text-charcoal)]">
             EXPLORING AI × ENGINEERING × PRODUCT

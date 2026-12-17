@@ -111,12 +111,9 @@ export type StickerId =
   | "isometric-cube"
   | "toroid-ring"
   | "hourglass"
-  | "thor-hero"
   | "thor-hammer"
   | "thor-standing"
-  | "thor-hammer-raised"
-  | "blue-thunder"
-  | "thunder-spark";
+  | "thor-hammer-raised";
 
 export interface AssetEntry {
   id: StickerId;

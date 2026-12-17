@@ -130,12 +130,9 @@ export const ASSET_REGISTRY: Record<StickerId, AssetEntry> = Object.fromEntries(
   defineAsset("isometric-cube", "objects", 192, 217, ""),
   defineAsset("toroid-ring", "objects", 209, 211, ""),
   defineAsset("hourglass", "objects", 146, 216, ""),
-  defineAsset("thor-hero", "objects", 402, 438, "Thor thunder hero sticker"),
   defineAsset("thor-hammer", "objects", 382, 424, "Thor hammer sticker"),
   defineAsset("thor-standing", "objects", 511, 618, "Thor standing pose"),
   defineAsset("thor-hammer-raised", "objects", 491, 648, "Thor raising Mjolnir"),
-  defineAsset("blue-thunder", "objects", 260, 428, ""),
-  defineAsset("thunder-spark", "objects", 420, 427, ""),
 ]) as Record<StickerId, AssetEntry>;
 
 export function getAsset(id: StickerId): AssetEntry {

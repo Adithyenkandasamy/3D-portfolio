@@ -26,7 +26,7 @@ export function ThorCharacter({
     <div
       ref={characterRef}
       aria-hidden="true"
-      className="pointer-events-none fixed bottom-4 right-4 z-[74] w-[155px] select-none sm:bottom-6 sm:right-10 sm:w-[210px] lg:right-16 lg:w-[250px]"
+      className="pointer-events-none fixed bottom-4 right-4 z-[74] w-[115px] select-none sm:bottom-6 sm:right-10 sm:w-[148px] lg:right-16 lg:w-[175px]"
     >
       <div className="relative aspect-[491/648] w-full">
         {/* Electrical glow behind Mjolnir when charging or impacted */}
