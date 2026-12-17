@@ -47,21 +47,34 @@ export function CinematicVideo({
     const video = videoRef.current;
     if (!video || !shouldRenderVideo) return;
 
+    let isInView = false;
+
+    const syncPlayback = () => {
+      if (isInView && !document.hidden) {
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
+          isInView = entry.isIntersecting;
         }
+        syncPlayback();
       },
       { threshold: 0.1 }
     );
 
     observer.observe(video);
-    return () => observer.disconnect();
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      video.pause();
+    };
   }, [shouldRenderVideo]);
 
   if (!shouldRenderVideo) {

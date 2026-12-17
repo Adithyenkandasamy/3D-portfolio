@@ -27,22 +27,33 @@ export function SectionColorTransition() {
     );
     if (sections.length === 0) return;
 
+    let currentMood = "hero";
+    const ratios = new Map<HTMLElement, number>();
+
     const observer = new IntersectionObserver(
       (entries) => {
-        // Pick the visible section with highest intersectionRatio
-        let best: IntersectionObserverEntry | null = null;
         for (const entry of entries) {
+          const target = entry.target as HTMLElement;
           if (entry.isIntersecting) {
-            if (!best || entry.intersectionRatio > best.intersectionRatio) {
-              best = entry;
-            }
+            ratios.set(target, entry.intersectionRatio);
+          } else {
+            ratios.delete(target);
           }
         }
-        if (best) {
-          const mood = (best.target as HTMLElement).dataset.sectionMood;
-          if (mood && MOOD_COLORS[mood]) {
-            root.style.setProperty("--page-bg", MOOD_COLORS[mood]);
+
+        let bestEl: HTMLElement | null = null;
+        let bestRatio = -1;
+        for (const [el, ratio] of ratios) {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestEl = el;
           }
+        }
+
+        const nextMood = bestEl?.dataset.sectionMood;
+        if (nextMood && nextMood !== currentMood && MOOD_COLORS[nextMood]) {
+          currentMood = nextMood;
+          root.style.setProperty("--page-bg", MOOD_COLORS[nextMood]);
         }
       },
       {

@@ -31,45 +31,81 @@ export function CustomStickerCursor() {
       return node instanceof Element ? node : node.parentElement;
     };
 
-    const onMove = (e: PointerEvent) => {
-      rawX.set(e.clientX);
-      rawY.set(e.clientY);
-      setVisible(true);
+    let rafId = 0;
+    let lastTarget: EventTarget | null = null;
+    let pendingTarget: EventTarget | null = null;
+    let isVisible = false;
+    let currentMode: CursorMode = "default";
 
-      const el = resolveElement(e.target);
+    const updateHitTest = () => {
+      rafId = 0;
+      const target = pendingTarget;
+      if (target === lastTarget) return;
+      lastTarget = target;
+
+      const el = resolveElement(target);
       if (!el) return;
+
       const isClickable = Boolean(
         el.closest("a, button, [role='tab'], [role='button'], input, select, textarea, label")
       );
       const isProject = Boolean(el.closest("[data-cursor='project']"));
-      const isSticker = Boolean(el.closest("[data-cursor='sticker']"));
 
+      let nextMode: CursorMode = "default";
       if (isClickable) {
-        setMode(isProject ? "project" : "link");
+        nextMode = isProject ? "project" : "link";
       } else if (isProject) {
-        setMode("project");
-      } else if (isSticker) {
-        setMode("sticker");
-      } else {
-        setMode("default");
+        nextMode = "project";
+      } else if (el.closest("[data-cursor='sticker']")) {
+        nextMode = "sticker";
+      }
+
+      if (nextMode !== currentMode) {
+        currentMode = nextMode;
+        setMode(nextMode);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      rawX.set(e.clientX);
+      rawY.set(e.clientY);
+
+      if (!isVisible) {
+        isVisible = true;
+        setVisible(true);
+      }
+
+      if (e.target !== lastTarget) {
+        pendingTarget = e.target;
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateHitTest);
+        }
       }
     };
 
     const onDown = () => setPressed(true);
     const onUp = () => setPressed(false);
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      if (isVisible) {
+        isVisible = false;
+        setVisible(false);
+      }
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("blur", onLeave);
     document.addEventListener("mouseleave", onLeave);
 
     return () => {
       window.clearTimeout(enableTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
       document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("blur", onLeave);
       document.removeEventListener("mouseleave", onLeave);
     };
   }, [rawX, rawY, reducedMotion]);

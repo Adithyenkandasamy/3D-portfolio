@@ -37,8 +37,8 @@ export function MjolnirButton({ visible, onClick }: MjolnirButtonProps) {
             }
       }
       whileTap={reducedMotion ? undefined : { scale: 0.94 }}
-      style={{ bottom: "max(5.5rem, calc(env(safe-area-inset-bottom) + 4.5rem))" }}
-      className="fixed right-4 z-40 inline-flex items-center gap-2 rounded-full border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] py-1.5 pl-2 pr-3.5 shadow-[var(--shadow-lifted)] transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:right-6"
+      style={{ bottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
+      className="fixed right-5 z-40 inline-flex items-center gap-2 rounded-full border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] py-1.5 pl-2 pr-3.5 shadow-[var(--shadow-lifted)] transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:right-6"
     >
       <motion.span
         animate={

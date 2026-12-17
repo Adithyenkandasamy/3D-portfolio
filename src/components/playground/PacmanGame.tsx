@@ -365,11 +365,11 @@ export function PacmanGame() {
       </div>
 
       {/* Main Split: Maze + Compact Controller */}
-      <div className="grid items-center gap-6 lg:grid-cols-12">
+      <div className="flex flex-col items-center justify-center gap-5 md:flex-row md:items-center md:justify-center md:gap-8">
         {/* Maze Board */}
-        <div className="flex justify-center lg:col-span-8">
+        <div className="flex w-full max-w-[440px] justify-center sm:max-w-[460px]">
           <div
-            className="relative aspect-square w-full max-w-[360px] overflow-hidden rounded-[var(--radius-md)] border-2 border-[var(--text-charcoal)] bg-[var(--bg-cream)] p-1 shadow-[var(--shadow-paper)]"
+            className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-md)] border-2 border-[var(--text-charcoal)] bg-[var(--bg-cream)] p-1 shadow-[var(--shadow-paper)]"
             style={{
               display: "grid",
               gridTemplateColumns: `repeat(${GRID_SIZE}, minmax(0, 1fr))`,
@@ -461,7 +461,7 @@ export function PacmanGame() {
         </div>
 
         {/* Compact Controller Panel */}
-        <div className="flex flex-col items-center gap-4 lg:col-span-4">
+        <div className="flex shrink-0 flex-col items-center gap-3.5">
           <div className="flex items-center gap-3">
             <InteractiveSticker
               id="gaming-controller"

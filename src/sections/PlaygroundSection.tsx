@@ -66,7 +66,7 @@ export function PlaygroundSection() {
         </div>
 
         {/* Interactive Pac-Man Arcade */}
-        <div className="space-y-4">
+        <div className="mx-auto w-full max-w-4xl space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <WordReveal
               as="h3"

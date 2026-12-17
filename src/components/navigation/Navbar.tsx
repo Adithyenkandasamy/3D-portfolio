@@ -42,7 +42,7 @@ export function Navbar() {
   const closeMenu = () => setMobileOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--page-bg,var(--bg-cream))]/90 backdrop-blur-[4px] transition-colors duration-700">
+    <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--page-bg,var(--bg-cream))]/95 transition-colors duration-700">
       <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
         {/* Left: Brand + Availability */}
         <div className="flex items-center gap-4">
@@ -84,7 +84,7 @@ export function Navbar() {
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-[1.5px] w-0 bg-[var(--accent-cobalt)] transition-all duration-200 group-hover:w-full"
+                    className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-[var(--accent-cobalt)] transition-transform duration-200 group-hover:scale-x-100"
                   />
                 </Link>
               </li>
