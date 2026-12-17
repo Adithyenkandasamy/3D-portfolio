@@ -56,10 +56,10 @@ export function Navbar() {
 
           <span
             aria-hidden="true"
-            className="hidden h-3.5 w-px bg-[var(--border-strong)] sm:inline-block"
+            className="hidden h-3.5 w-px bg-[var(--border-strong)] xl:inline-block"
           />
 
-          <div className="hidden items-center gap-2 sm:inline-flex">
+          <div className="hidden items-center gap-2 xl:inline-flex">
             <span className="relative flex h-2 w-2" aria-hidden="true">
               {!reducedMotion && AVAILABILITY_STATUS.isAvailable && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-sage)] opacity-75" />
@@ -74,7 +74,7 @@ export function Navbar() {
 
         {/* Center: Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-4 lg:gap-5 xl:gap-7">
+          <ul className="flex items-center gap-3.5 lg:gap-5 xl:gap-7">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
@@ -106,7 +106,7 @@ export function Navbar() {
                 className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-charcoal)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
               >
                 <SocialIcon label={social.label} />
-                <span className="hidden lg:inline">{social.label}</span>
+                <span className="hidden xl:inline">{social.label}</span>
               </a>
             ))}
           </div>

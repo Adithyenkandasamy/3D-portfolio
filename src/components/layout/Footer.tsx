@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-paper)]/80 py-12">
       <div className="flex w-full flex-col gap-10 px-5 sm:px-8 lg:px-12 xl:px-16">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-start">
           {/* Brand & Tagline */}
           <div className="space-y-3">
             <Link href="/#home" aria-label="ADITHYEN Home">
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           {/* Navigation Links */}
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2">
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-2 xl:gap-x-6">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}

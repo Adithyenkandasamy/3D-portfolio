@@ -202,7 +202,7 @@ export function JourneyTimeline() {
           return (
             <div
               key={milestone.id}
-              className="relative grid grid-cols-1 items-center gap-6 pl-10 md:grid-cols-12 md:gap-8 md:pl-0"
+              className="relative grid grid-cols-1 items-center gap-6 pl-10 md:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)] md:gap-0 md:pl-0"
             >
               {/* Timeline Node Dot */}
               <div
@@ -218,9 +218,9 @@ export function JourneyTimeline() {
 
               {/* Left Slot (Card or Oversized Date) */}
               <div
-                className={`md:col-span-5 ${
+                className={
                   isLeft ? "md:order-1" : "md:order-1 md:text-right"
-                }`}
+                }
               >
                 {isLeft ? (
                   <MilestoneCard
@@ -241,13 +241,13 @@ export function JourneyTimeline() {
               </div>
 
               {/* Center Spacer */}
-              <div className="hidden md:order-2 md:col-span-2 md:block" />
+              <div className="hidden md:order-2 md:block" />
 
               {/* Right Slot (Oversized Date or Card) */}
               <div
-                className={`md:col-span-5 ${
+                className={
                   isLeft ? "md:order-3 md:text-left" : "md:order-3"
-                }`}
+                }
               >
                 {!isLeft ? (
                   <MilestoneCard

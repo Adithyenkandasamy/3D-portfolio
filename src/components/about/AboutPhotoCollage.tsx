@@ -28,15 +28,15 @@ export function AboutPhotoCollage({
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[480px] flex-col items-center gap-6 py-4 lg:max-w-none lg:py-8">
+    <div className="relative mx-auto flex w-full max-w-[420px] flex-col px-3 py-4 sm:px-6 lg:max-w-none lg:px-6 lg:py-6">
       {/* Subtle torn-paper texture backing on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-4 top-8 hidden opacity-85 md:block"
+        className="pointer-events-none absolute left-2 top-6 hidden opacity-85 md:block"
       >
         <Sticker
           id="torn-cream-paper"
-          width={240}
+          width={220}
           rotation={-5}
           decorative
           interactive={false}
@@ -44,7 +44,7 @@ export function AboutPhotoCollage({
       </div>
 
       {/* Primary Polaroid Portrait */}
-      <div className="relative z-10 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-ml-16">
+      <div className="relative z-10 w-full max-w-[14rem] self-start sm:max-w-[15rem] lg:max-w-[13.5rem] xl:max-w-[15rem]">
         <Polaroid
           src={primaryPhotoSrc}
           alt="Adithyen sitting on a boat at the beach"
@@ -57,7 +57,7 @@ export function AboutPhotoCollage({
         {/* Floating coffee cup sticker */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-8 bottom-8 z-20 hidden sm:block"
+          className="pointer-events-none absolute -left-4 bottom-6 z-20 hidden sm:block"
           animate={reducedMotion ? undefined : { y: [0, -5, 0] }}
           transition={
             reducedMotion
@@ -65,12 +65,12 @@ export function AboutPhotoCollage({
               : { duration: 5.5, repeat: Infinity, ease: "easeInOut" }
           }
         >
-          <Sticker id="coffee-cup" width={76} rotation={-10} decorative />
+          <Sticker id="coffee-cup" width={68} rotation={-10} decorative />
         </motion.div>
       </div>
 
       {/* Secondary Tilted Polaroid */}
-      <div className="relative z-20 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-mt-16 lg:ml-28">
+      <div className="relative z-20 -mt-4 w-full max-w-[14rem] self-end sm:-mt-10 sm:max-w-[15rem] lg:-mt-16 lg:max-w-[13.5rem] xl:max-w-[15rem]">
         <Polaroid
           src={secondaryPhotoSrc}
           alt="Workspace or laptop photo — add owner photo in public/assets/photography/workspace/"
@@ -84,14 +84,14 @@ export function AboutPhotoCollage({
         {/* Paper clip & blue sparkle accents */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-5 -top-4 z-30 hidden sm:block"
+          className="pointer-events-none absolute -right-3 -top-4 z-30 hidden sm:block"
         >
-          <Sticker id="paper-clip" width={54} rotation={18} decorative />
+          <Sticker id="paper-clip" width={50} rotation={18} decorative />
         </div>
 
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-5 -right-6 z-30 hidden sm:block"
+          className="pointer-events-none absolute -bottom-4 -right-4 z-30 hidden sm:block"
           animate={reducedMotion ? undefined : { y: [0, -4, 0] }}
           transition={
             reducedMotion
@@ -99,13 +99,13 @@ export function AboutPhotoCollage({
               : { duration: 4.8, repeat: Infinity, ease: "easeInOut" }
           }
         >
-          <Sticker id="blue-sparkle" width={46} rotation={-12} decorative />
+          <Sticker id="blue-sparkle" width={42} rotation={-12} decorative />
         </motion.div>
       </div>
 
       {/* Optional Tertiary Lifestyle Polaroid */}
       {tertiaryPhotoSrc && (
-        <div className="relative z-10 w-full max-w-[16rem] sm:max-w-[17.5rem] lg:max-w-[18.5rem] lg:-mt-16 lg:-ml-20">
+        <div className="relative z-30 -mt-4 w-full max-w-[14rem] self-start sm:-mt-10 sm:max-w-[15rem] lg:-mt-16 lg:max-w-[13.5rem] xl:max-w-[15rem]">
           <Polaroid
             src={tertiaryPhotoSrc}
             alt="Adithyen lifestyle photograph"

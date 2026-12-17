@@ -22,7 +22,7 @@ export function NavbarMusicSticker() {
         type="button"
         onClick={togglePlay}
         aria-label={isPlaying ? `Pause ${currentTrack.title}` : `Play ${currentTrack.title}`}
-        className="group relative inline-flex items-center gap-1.5 rounded-full pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+        className="group relative inline-flex items-center gap-1.5 rounded-full sm:pr-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
       >
         <span className="relative flex items-center justify-center">
           <VinylRecord size={22} isPlaying={isPlaying} />
@@ -49,19 +49,6 @@ export function NavbarMusicSticker() {
             {currentTrack.title}
           </span>
         </span>
-      </button>
-
-      <button
-        type="button"
-        onClick={togglePlay}
-        aria-label={isPlaying ? "Pause music" : "Play music"}
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--text-charcoal)] text-[var(--bg-paper)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:hidden"
-      >
-        {isPlaying ? (
-          <Pause className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
-        ) : (
-          <Play className="h-2.5 w-2.5 translate-x-[0.5px] fill-current" aria-hidden="true" />
-        )}
       </button>
 
       <button

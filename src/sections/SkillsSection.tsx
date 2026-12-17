@@ -18,7 +18,7 @@ export function SkillsSection() {
       aria-label="Skills and Technology Ecosystem"
       className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
     >
-      <div className="flex w-full flex-col gap-16 px-5 sm:px-8 lg:gap-24 lg:px-12 xl:px-16">
+      <div className="flex w-full flex-col gap-12 px-5 sm:px-8 lg:gap-16 lg:px-12 xl:px-16">
         {/* Section Opening */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">

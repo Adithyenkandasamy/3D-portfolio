@@ -11,7 +11,6 @@ import { HeroAnnotation } from "@/components/hero/HeroAnnotations";
 import { InteractiveName } from "@/components/hero/InteractiveName";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
-import { ParallaxElement } from "@/components/motion/ParallaxElement";
 import { LineReveal } from "@/components/typography/LineReveal";
 import { TextReveal } from "@/components/typography/TextReveal";
 import { WordReveal } from "@/components/typography/WordReveal";
@@ -48,11 +47,11 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip pb-4 pt-2 sm:pb-6 sm:pt-3"
+      className="relative overflow-x-clip pb-6 pt-3 sm:pb-8 sm:pt-4"
     >
-      <div className="flex w-full flex-1 flex-col justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Full-width 50 / 50 editorial magazine grid */}
-        <div className="grid flex-1 items-start gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pt-4 xl:gap-14 xl:pt-5">
+        <div className="grid items-center gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pt-3 xl:gap-14">
           {/* LEFT COLUMN (48%): Layers 1, 2, 5 & Actions */}
           <div className="relative z-10 flex flex-col gap-4 sm:gap-5">
             {/* Layer 4 & 5: Top greeting badge + handwritten annotation */}
@@ -177,13 +176,13 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
           </div>
 
           {/* RIGHT COLUMN (50%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[25rem] items-center justify-center py-1 sm:max-w-[29rem] lg:max-w-[33rem] xl:max-w-[35rem]">
-            {/* Layer 3: Owner Portrait Slot (Polaroid / Cutout frame) + tight hugging backing card */}
-            <div className="relative z-10 w-full max-w-[18.5rem] sm:max-w-[21.5rem] lg:max-w-[24.5rem]">
-              {/* Subtle paper backing card + cinematic ambient video hugging the portrait */}
+          <div className="relative mx-auto flex w-full max-w-[26rem] items-center justify-center py-4 sm:max-w-[30rem] sm:py-6 lg:max-w-[32rem]">
+            {/* Symmetric stage: tilted paper backing frame + dead-center Polaroid + edge stickers */}
+            <div className="relative flex w-full max-w-[21.75rem] items-center justify-center p-6 sm:max-w-[22.75rem] sm:p-8 lg:max-w-[23.75rem] lg:p-10">
+              {/* Symmetric tilted paper backing frame + cinematic ambient video */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-3 -inset-y-2 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
+                className="pointer-events-none absolute inset-0 -rotate-3 overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] shadow-[var(--shadow-paper)]"
               >
                 <CinematicVideo
                   src="/assets/videos/hero-ambient-loop.mp4"
@@ -193,7 +192,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                 />
               </div>
 
-              <div className="relative z-10">
+              <div className="relative z-10 flex w-full max-w-[300px] items-center justify-center">
                 <Polaroid
                   src={portraitSrc}
                   alt="Portrait of Adithyen playing guitar"
@@ -203,108 +202,93 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                   aspect="portrait"
                 />
               </div>
-            </div>
 
-            {/* Layer 4: Desktop & Tablet Floating Sticker Collage (contained within column) */}
-            <div className="absolute left-0 top-1 z-20 hidden md:block">
-              <InteractiveSticker
-                id="laptop-code"
-                width={92}
-                rotation={-10}
-                animationDelay={0.2}
-                hoverLabel="BUILD MODE"
-                priority
-              />
-            </div>
+              {/* Layer 4: Desktop & Tablet Interactive Stickers along the edges of the backing frame */}
+              <div className="absolute -left-6 -top-5 z-20 hidden md:block">
+                <InteractiveSticker
+                  id="laptop-code"
+                  width={84}
+                  rotation={-10}
+                  animationDelay={0.2}
+                  hoverLabel="BUILD MODE"
+                  priority
+                />
+              </div>
 
-            <ParallaxElement
-              offset={14}
-              className="pointer-events-none absolute -left-2 top-1/2 z-0 hidden lg:block"
-            >
-              <HeroSticker
-                id="ringed-planet"
-                width={64}
-                rotation={-14}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={10}
-              />
-            </ParallaxElement>
+              <div className="absolute -left-8 top-1/2 z-20 hidden -translate-y-1/2 md:block">
+                <InteractiveSticker
+                  id="ringed-planet"
+                  width={62}
+                  rotation={-14}
+                  animationDelay={0.26}
+                  hoverLabel="CURIOSITY"
+                />
+              </div>
 
-            <div className="pointer-events-none absolute right-0 top-2 z-20 hidden md:block">
-              <HeroSticker
-                id="gemini"
-                width={72}
-                rotation={8}
-                animationDelay={0.28}
-                floatDuration={5.4}
-                floatY={6}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={12}
-                priority
-              />
-            </div>
+              <div className="absolute -right-5 top-2 z-20 hidden md:block">
+                <InteractiveSticker
+                  id="gemini"
+                  width={68}
+                  rotation={8}
+                  animationDelay={0.28}
+                  hoverLabel="AI EXPLORER"
+                  priority
+                />
+              </div>
 
-            <div className="pointer-events-none absolute right-14 -top-2 z-20 hidden lg:block">
-              <HeroSticker
-                id="blue-sparkle"
-                width={48}
-                rotation={-12}
-                animationDelay={0.35}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={8}
-              />
-            </div>
+              <div className="absolute -top-4 right-14 z-20 hidden md:block">
+                <InteractiveSticker
+                  id="blue-sparkle"
+                  width={46}
+                  rotation={-12}
+                  animationDelay={0.35}
+                  hoverLabel="SPARK"
+                />
+              </div>
 
-            <div className="pointer-events-none absolute -right-2 top-1/2 z-20 hidden -translate-y-1/2 md:block">
-              <HeroSticker
-                id="react"
-                width={70}
-                rotation={10}
-                animationDelay={0.32}
-                floatDuration={6.5}
-                floatY={5}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={10}
-              />
-            </div>
+              <div className="absolute -right-7 top-1/2 z-20 hidden -translate-y-1/2 md:block">
+                <InteractiveSticker
+                  id="react"
+                  width={66}
+                  rotation={10}
+                  animationDelay={0.32}
+                  hoverLabel="FRONTEND"
+                />
+              </div>
 
-            <div className="absolute bottom-1 left-0 z-20 hidden md:block">
-              <InteractiveSticker
-                id="coffee-cup"
-                width={84}
-                rotation={-7}
-                animationDelay={0.24}
-                hoverLabel="FUELLED BY IDEAS"
-                priority
-              />
-            </div>
+              <div className="absolute -bottom-5 -left-6 z-20 hidden md:block">
+                <InteractiveSticker
+                  id="coffee-cup"
+                  width={80}
+                  rotation={-7}
+                  animationDelay={0.24}
+                  hoverLabel="FUELLED BY IDEAS"
+                  priority
+                />
+              </div>
 
-            <div className="pointer-events-none absolute bottom-3 right-0 z-20 hidden md:flex md:items-center md:gap-1.5">
-              <DecorativeArrow
-                variant="straight"
-                width={54}
-                rotation={-155}
-                animationDelay={0.36}
-              />
-              <HeroSticker
-                id="python"
-                width={70}
-                rotation={6}
-                animationDelay={0.34}
-                pointerX={pointerX}
-                pointerY={pointerY}
-                parallaxStrength={8}
-              />
+              <div className="absolute -bottom-4 -right-5 z-20 hidden md:flex md:items-center md:gap-1">
+                <DecorativeArrow
+                  variant="straight"
+                  width={48}
+                  rotation={-155}
+                  animationDelay={0.36}
+                  className="pointer-events-none"
+                />
+                <InteractiveSticker
+                  id="python"
+                  width={66}
+                  rotation={6}
+                  animationDelay={0.34}
+                  hoverLabel="PYTHONIC"
+                />
+              </div>
             </div>
           </div>
         </div>
 
         {/* Section 5: Bottom Editorial Information Strip */}
-        <div className="mt-4 flex flex-col items-start justify-between gap-2.5 border-t border-b border-[var(--border-hairline)] py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-6">
+        <div className="mt-6 flex flex-col items-start justify-between gap-2.5 border-t border-b border-[var(--border-hairline)] py-3 text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)] sm:flex-row sm:items-center lg:mt-8">
           <span>SOFTWARE DEVELOPER / CREATIVE BUILDER</span>
           <span className="hidden md:inline text-[var(--text-charcoal)]">
             EXPLORING AI × ENGINEERING × PRODUCT
