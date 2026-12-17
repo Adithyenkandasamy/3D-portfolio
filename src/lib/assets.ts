@@ -1,0 +1,107 @@
+import type { AssetCategory, AssetEntry, StickerId } from "@/types/assets";
+
+function defineAsset(
+  id: StickerId,
+  category: AssetCategory,
+  width: number,
+  height: number,
+  defaultAlt: string
+): [StickerId, AssetEntry] {
+  return [
+    id,
+    {
+      id,
+      category,
+      src: `/assets/stickers/${category}/${id}.png`,
+      width,
+      height,
+      defaultAlt,
+    },
+  ];
+}
+
+export const ASSET_REGISTRY: Record<StickerId, AssetEntry> = Object.fromEntries([
+  // Technology (16)
+  defineAsset("python", "technology", 208, 211, "Python sticker"),
+  defineAsset("java", "technology", 196, 226, "Java sticker"),
+  defineAsset("javascript", "technology", 208, 210, "JavaScript sticker"),
+  defineAsset("typescript", "technology", 207, 210, "TypeScript sticker"),
+  defineAsset("react", "technology", 208, 211, "React sticker"),
+  defineAsset("nextjs", "technology", 208, 211, "Next.js sticker"),
+  defineAsset("react-native", "technology", 162, 220, "React Native sticker"),
+  defineAsset("fastapi", "technology", 209, 211, "FastAPI sticker"),
+  defineAsset("nodejs", "technology", 195, 214, "Node.js sticker"),
+  defineAsset("postgresql", "technology", 232, 204, "PostgreSQL sticker"),
+  defineAsset("redis", "technology", 207, 205, "Redis sticker"),
+  defineAsset("docker", "technology", 234, 194, "Docker sticker"),
+  defineAsset("kubernetes", "technology", 209, 210, "Kubernetes sticker"),
+  defineAsset("github", "technology", 209, 211, "GitHub sticker"),
+  defineAsset("linux", "technology", 191, 222, "Linux sticker"),
+  defineAsset("gemini", "technology", 207, 210, "Gemini AI sticker"),
+
+  // Developer Life (13)
+  defineAsset("laptop-code", "developer-life", 241, 220, "Laptop showing code"),
+  defineAsset("coffee-cup", "developer-life", 203, 222, "Ceramic coffee cup"),
+  defineAsset("mechanical-keyboard", "developer-life", 241, 176, "Custom mechanical keyboard"),
+  defineAsset("headphones", "developer-life", 196, 224, "Over-ear studio headphones"),
+  defineAsset("computer-mouse", "developer-life", 200, 183, "Wireless computer mouse"),
+  defineAsset("desktop-monitor", "developer-life", 220, 203, "Desktop studio monitor"),
+  defineAsset("smartphone", "developer-life", 203, 226, "Smartphone"),
+  defineAsset("notebook-pen", "developer-life", 227, 207, "Notebook and pen"),
+  defineAsset("camera", "developer-life", 221, 180, "Mirrorless camera"),
+  defineAsset("desk-lamp", "developer-life", 183, 226, "Articulated desk lamp"),
+  defineAsset("usb-drive", "developer-life", 218, 197, "USB flash drive"),
+  defineAsset("retro-computer", "developer-life", 200, 222, "Retro desktop computer"),
+  defineAsset("rocket", "developer-life", 196, 223, "Rocket illustration"),
+
+  // Gaming (3)
+  defineAsset("gaming-controller", "gaming", 229, 177, "Wireless gaming controller"),
+  defineAsset("gaming-console", "gaming", 150, 226, "Home gaming console"),
+  defineAsset("pixel-heart", "gaming", 206, 193, "3D pixel heart"),
+
+  // Decorative (12)
+  defineAsset("yellow-star", "decorative", 214, 211, ""),
+  defineAsset("blue-sparkle", "decorative", 198, 211, ""),
+  defineAsset("red-lightning-bolt", "decorative", 148, 212, ""),
+  defineAsset("pink-flower", "decorative", 213, 210, ""),
+  defineAsset("hand-drawn-arrow", "decorative", 222, 120, ""),
+  defineAsset("curved-arrow", "decorative", 226, 156, ""),
+  defineAsset("doodle-circle", "decorative", 240, 172, ""),
+  defineAsset("smiley-face", "decorative", 213, 213, ""),
+  defineAsset("paper-clip", "decorative", 192, 213, ""),
+  defineAsset("adhesive-tape", "decorative", 242, 124, ""),
+  defineAsset("speech-bubble", "decorative", 230, 192, ""),
+  defineAsset("hand-drawn-underline", "decorative", 240, 92, ""),
+
+  // Branding (4)
+  defineAsset("adithyen-stamp", "branding", 242, 139, "ADITHYEN® stamp"),
+  defineAsset("hello-badge", "branding", 238, 164, "HELLO! badge"),
+  defineAsset("builder-stamp", "branding", 242, 138, "BUILDER stamp"),
+  defineAsset("available-badge", "branding", 241, 106, "AVAILABLE badge"),
+
+  // Editorial (16)
+  defineAsset("torn-cream-paper", "editorial", 246, 195, ""),
+  defineAsset("torn-white-paper", "editorial", 245, 190, ""),
+  defineAsset("folded-paper", "editorial", 226, 226, ""),
+  defineAsset("crumpled-paper", "editorial", 246, 194, ""),
+  defineAsset("beige-sticky-note", "editorial", 234, 237, ""),
+  defineAsset("yellow-sticky-note", "editorial", 233, 236, ""),
+  defineAsset("pink-sticky-note", "editorial", 233, 235, ""),
+  defineAsset("blue-sticky-note", "editorial", 231, 233, ""),
+  defineAsset("vintage-postage-stamp-frame", "editorial", 241, 198, ""),
+  defineAsset("polaroid-frame", "editorial", 205, 240, ""),
+  defineAsset("film-frame", "editorial", 231, 211, ""),
+  defineAsset("photo-contact-sheet", "editorial", 240, 232, ""),
+  defineAsset("paper-texture-card", "editorial", 241, 178, ""),
+  defineAsset("notebook-paper", "editorial", 216, 243, ""),
+  defineAsset("grid-paper", "editorial", 199, 243, ""),
+  defineAsset("handwritten-note-card", "editorial", 241, 175, ""),
+]) as Record<StickerId, AssetEntry>;
+
+export function getAsset(id: StickerId): AssetEntry {
+  return ASSET_REGISTRY[id];
+}
+
+export function getAssetsByCategory(category: AssetCategory): AssetEntry[] {
+  return Object.values(ASSET_REGISTRY).filter((entry) => entry.category === category);
+}
