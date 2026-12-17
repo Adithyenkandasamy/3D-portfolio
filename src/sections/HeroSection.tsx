@@ -78,7 +78,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
 
             {/* Layer 1: Oversized Editorial Typography */}
             <div className="relative">
-              <h1 className="font-display text-[2.85rem] font-bold leading-[0.94] tracking-[-0.035em] text-[var(--text-charcoal)] sm:text-[4.25rem] md:text-[5rem] xl:text-[6.25rem]">
+              <h1 className="font-display text-[2.25rem] font-bold leading-[0.94] tracking-[-0.035em] text-[var(--text-charcoal)] min-[375px]:text-[2.65rem] sm:text-[4.25rem] md:text-[5rem] xl:text-[6.25rem]">
                 <TextReveal
                   trigger="mount"
                   delay={0.05}

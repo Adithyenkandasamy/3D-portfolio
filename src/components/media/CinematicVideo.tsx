@@ -1,8 +1,24 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+const DESKTOP_MEDIA = "(min-width: 768px)";
+
+function subscribeDesktop(cb: () => void) {
+  const mq = window.matchMedia(DESKTOP_MEDIA);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_MEDIA).matches;
+}
+
+function getDesktopServerSnapshot() {
+  return false;
+}
 
 export interface CinematicVideoProps {
   src: string;
@@ -19,10 +35,17 @@ export function CinematicVideo({
 }: CinematicVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
+  const isDesktopOrTablet = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot
+  );
+
+  const shouldRenderVideo = isDesktopOrTablet && !reducedMotion;
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reducedMotion) return;
+    if (!video || !shouldRenderVideo) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -39,9 +62,9 @@ export function CinematicVideo({
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, [reducedMotion]);
+  }, [shouldRenderVideo]);
 
-  if (reducedMotion) {
+  if (!shouldRenderVideo) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
         <Image

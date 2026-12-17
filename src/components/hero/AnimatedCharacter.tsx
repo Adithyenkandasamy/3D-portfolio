@@ -46,11 +46,14 @@ export function AnimatedCharacter({
 
     const mid = (total - 1) / 2;
     const offset = index - mid;
+    const isNarrow = typeof window !== "undefined" && window.innerWidth < 640;
+    const spreadX = isNarrow ? 7 : 14;
+    const spreadY = isNarrow ? 14 : 26;
 
     if (variation === "EXPLODE") {
       controls.start({
-        x: [0, offset * 14, 0],
-        y: [0, (index % 2 === 0 ? -1 : 1) * 26, 0],
+        x: [0, offset * spreadX, 0],
+        y: [0, (index % 2 === 0 ? -1 : 1) * spreadY, 0],
         rotateZ: [0, offset * 10, 0],
         rotateY: [0, offset * 28, 0],
         scale: [1, 1.12, 1],

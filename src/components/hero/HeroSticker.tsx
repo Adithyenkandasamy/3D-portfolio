@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, type MotionValue, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, motionValue, type MotionValue, useInView, useTransform } from "framer-motion";
 import { Sticker } from "@/components/stickers/Sticker";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { StickerId } from "@/types/assets";
@@ -34,15 +35,18 @@ export function HeroSticker({
   priority = false,
   className = "",
 }: HeroStickerProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.1 });
   const reducedMotion = useReducedMotion();
 
   const xOffset = useTransform(pointerX ?? FALLBACK_MV, [-0.5, 0.5], [-parallaxStrength, parallaxStrength]);
   const yOffset = useTransform(pointerY ?? FALLBACK_MV, [-0.5, 0.5], [-parallaxStrength, parallaxStrength]);
 
-  const shouldFloat = floatDuration > 0 && !reducedMotion;
+  const shouldFloat = floatDuration > 0 && !reducedMotion && inView;
 
   return (
     <motion.div
+      ref={ref}
       className={className}
       style={
         !reducedMotion && pointerX && pointerY
@@ -82,5 +86,4 @@ export function HeroSticker({
   );
 }
 
-import { motionValue } from "framer-motion";
 const FALLBACK_MV = motionValue(0);

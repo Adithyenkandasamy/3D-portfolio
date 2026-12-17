@@ -28,8 +28,9 @@
 - Maintain WCAG AA contrast (`#202020` on `#F5F0E8` / `#FFFDF8` / `#F5DB79`).
 
 ## 7. Next.js Performance Optimization
-- Set `priority` only on above-the-fold hero stickers and primary portrait; let all other images lazy-load by default.
-- Keep `src/app/layout.tsx` and `src/app/page.tsx` as Server Components, pushing `"use client"` down to leaf interactive components.
+- Set `priority` only on above-the-fold hero stickers and primary portrait; all other `Sticker` images lazy-load with responsive `sizes`.
+- Keep `src/app/layout.tsx` and `src/app/page.tsx` as Server Components, pushing `"use client"` down to leaf interactive components and code-splitting below-the-fold sections with `next/dynamic`.
+- Pause off-screen infinite float loops (`useInView`) and off-screen `CinematicVideo` playback (`IntersectionObserver`), and serve static poster images on `< 768px` mobile viewports.
 
 ## 8. Component Architecture
 - `src/components/stickers/` — Sticker primitives (`Sticker`, `StickerCluster`, `InteractiveSticker`, `FloatingSticker`)

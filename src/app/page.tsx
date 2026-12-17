@@ -1,12 +1,22 @@
 import fs from "fs";
 import path from "path";
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
-import { JourneySection } from "@/sections/JourneySection";
-import { ProjectsSection } from "@/sections/ProjectsSection";
-import { SkillsSection } from "@/sections/SkillsSection";
-import { PlaygroundSection } from "@/sections/PlaygroundSection";
+
+const JourneySection = dynamic(() =>
+  import("@/sections/JourneySection").then((m) => m.JourneySection)
+);
+const ProjectsSection = dynamic(() =>
+  import("@/sections/ProjectsSection").then((m) => m.ProjectsSection)
+);
+const SkillsSection = dynamic(() =>
+  import("@/sections/SkillsSection").then((m) => m.SkillsSection)
+);
+const PlaygroundSection = dynamic(() =>
+  import("@/sections/PlaygroundSection").then((m) => m.PlaygroundSection)
+);
 
 function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[] {
   const dir = path.join(process.cwd(), "public", "assets", "photography", subfolder);

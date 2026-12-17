@@ -82,7 +82,9 @@ export function Sticker({
         alt={resolvedAlt}
         width={resolvedWidth}
         height={resolvedHeight}
+        sizes={`(max-width: 640px) ${Math.min(resolvedWidth, 96)}px, ${resolvedWidth}px`}
         priority={priority}
+        loading={priority ? "eager" : "lazy"}
         draggable={false}
         className="h-auto w-full object-contain drop-shadow-[0_8px_18px_rgba(32,32,32,0.12)]"
       />
