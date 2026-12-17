@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -9,6 +9,15 @@ import { NavbarMusicSticker } from "@/components/music/NavbarMusicSticker";
 import { AVAILABILITY_STATUS, NAV_LINKS, SOCIAL_LINKS } from "@/data/navigation";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EASE_EDITORIAL } from "@/lib/motion";
+
+const SECTION_IDS = [
+  "home",
+  "about",
+  "journey",
+  "projects",
+  "playground",
+  "contact",
+] as const;
 
 function SocialIcon({ label }: { label: "GitHub" | "LinkedIn" }) {
   if (label === "GitHub") {
@@ -37,12 +46,84 @@ function SocialIcon({ label }: { label: "GitHub" | "LinkedIn" }) {
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
   const reducedMotion = useReducedMotion();
 
   const closeMenu = () => setMobileOpen(false);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+
+    if (sections.length === 0) {
+      return;
+    }
+
+    const visibility = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibility.set(
+            entry.target.id,
+            entry.isIntersecting ? entry.intersectionRatio : 0,
+          );
+        }
+
+        let bestId: string | null = null;
+        let bestRatio = 0;
+
+        for (const id of SECTION_IDS) {
+          const ratio = visibility.get(id) ?? 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+
+        if (bestId) {
+          setActiveSection(bestId);
+        }
+      },
+      {
+        rootMargin: "-18% 0px -58% 0px",
+        threshold: [0, 0.15, 0.35, 0.6],
+      },
+    );
+
+    for (const section of sections) {
+      observer.observe(section);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--page-bg,var(--bg-cream))]/95 transition-colors duration-700">
+    <header
+      className={`sticky top-0 z-50 border-b border-[rgba(32,32,32,0.09)] backdrop-blur-[16px] shadow-[0_4px_20px_rgba(32,32,32,0.06)] ${
+        reducedMotion ? "" : "transition-[background-color,box-shadow] duration-300 ease-out"
+      } ${
+        scrolled
+          ? "bg-[rgba(255,253,248,0.9)]"
+          : "bg-[rgba(255,253,248,0.72)]"
+      }`}
+    >
       <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
         {/* Left: Brand + Availability */}
         <div className="flex items-center gap-4">
@@ -75,20 +156,36 @@ export function Navbar() {
         {/* Center: Desktop Navigation */}
         <nav aria-label="Primary navigation" className="hidden md:block">
           <ul className="flex items-center gap-3.5 lg:gap-5 xl:gap-7">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group relative py-1 text-xs font-medium uppercase tracking-[0.09em] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-charcoal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-cream)]"
-                >
-                  {item.label}
-                  <span
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-[var(--accent-cobalt)] transition-transform duration-200 group-hover:scale-x-100"
-                  />
-                </Link>
-              </li>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const sectionId = item.href.replace(/^\/?#/, "");
+              const isActive = activeSection === sectionId;
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`group relative py-1 text-xs font-medium uppercase tracking-[0.09em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-cream)] ${
+                      isActive
+                        ? "text-[var(--text-charcoal)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-charcoal)]"
+                    }`}
+                  >
+                    {item.label}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[var(--accent-cobalt)] ${
+                        reducedMotion ? "" : "transition-transform duration-200"
+                      } ${
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-100"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -137,8 +234,12 @@ export function Navbar() {
             initial={reducedMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-            className="overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-paper)] md:hidden"
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: 0.25, ease: EASE_EDITORIAL }
+            }
+            className="overflow-hidden border-t border-[rgba(32,32,32,0.09)] bg-[rgba(255,253,248,0.92)] backdrop-blur-[16px] md:hidden"
           >
             <div className="flex w-full flex-col gap-4 px-5 py-5">
               <div className="flex items-center gap-2">
@@ -151,19 +252,37 @@ export function Navbar() {
                 </span>
               </div>
 
-              <ul className="flex flex-col divide-y divide-[var(--border-hairline)]">
-                {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      className="flex items-center justify-between py-3 text-sm font-semibold uppercase tracking-[0.08em] text-[var(--text-charcoal)] transition-colors hover:text-[var(--accent-cobalt)]"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
+              <ul className="flex flex-col divide-y divide-[rgba(32,32,32,0.09)]">
+                {NAV_LINKS.map((item) => {
+                  const sectionId = item.href.replace(/^\/?#/, "");
+                  const isActive = activeSection === sectionId;
+
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={closeMenu}
+                        aria-current={isActive ? "location" : undefined}
+                        className={`flex items-center justify-between py-3 text-sm font-semibold uppercase tracking-[0.08em] transition-colors ${
+                          isActive
+                            ? "text-[var(--accent-cobalt)]"
+                            : "text-[var(--text-charcoal)] hover:text-[var(--accent-cobalt)]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          {isActive && (
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-cobalt)]"
+                            />
+                          )}
+                          {item.label}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-[var(--text-secondary)]" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="flex items-center gap-3 pt-1">
@@ -174,7 +293,7 @@ export function Navbar() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={closeMenu}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-2 text-xs font-medium text-[var(--text-charcoal)]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(32,32,32,0.09)] bg-[rgba(255,253,248,0.85)] px-3.5 py-2 text-xs font-medium text-[var(--text-charcoal)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-yellow)]"
                   >
                     <SocialIcon label={social.label} />
                     {social.label}

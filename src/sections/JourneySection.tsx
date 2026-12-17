@@ -6,7 +6,6 @@ import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { JourneyTimeline } from "@/components/journey/JourneyTimeline";
-import { ExperienceShowcase } from "@/components/journey/ExperienceShowcase";
 import { HackathonsShowcase } from "@/components/journey/HackathonsShowcase";
 import { TechnicalActivities } from "@/components/journey/TechnicalActivities";
 
@@ -50,13 +49,10 @@ export function JourneySection() {
         {/* 1. Interactive Editorial Timeline */}
         <JourneyTimeline />
 
-        {/* 2. Professional Experience */}
-        <ExperienceShowcase />
-
-        {/* 3. Hackathons & Events */}
+        {/* 2. Hackathons & Events */}
         <HackathonsShowcase />
 
-        {/* 4. Other Technical Experiences */}
+        {/* 3. Other Technical Experiences */}
         <TechnicalActivities />
       </div>
     </section>
