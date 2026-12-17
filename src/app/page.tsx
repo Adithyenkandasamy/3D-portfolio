@@ -5,6 +5,7 @@ import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { JourneySection } from "@/sections/JourneySection";
 import { ProjectsSection } from "@/sections/ProjectsSection";
+import { SkillsSection } from "@/sections/SkillsSection";
 
 function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[] {
   const dir = path.join(process.cwd(), "public", "assets", "photography", subfolder);
@@ -50,6 +51,8 @@ export default function HomePage() {
         <JourneySection />
 
         <ProjectsSection />
+
+        <SkillsSection />
 
         {/* Anchor targets for upcoming phases (Phase 04+) */}
         <div className="mx-auto max-w-[var(--container-max)] px-5 pb-16 sm:px-8 lg:px-12">
