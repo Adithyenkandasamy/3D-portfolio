@@ -25,6 +25,7 @@ export interface CinematicVideoProps {
   poster: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 }
 
 export function CinematicVideo({
@@ -32,6 +33,7 @@ export function CinematicVideo({
   poster,
   alt,
   className = "",
+  priority = false,
 }: CinematicVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = useReducedMotion();
@@ -85,6 +87,8 @@ export function CinematicVideo({
           alt={alt}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
+          loading={priority ? "eager" : "lazy"}
+          priority={priority}
           className="object-cover"
         />
       </div>
