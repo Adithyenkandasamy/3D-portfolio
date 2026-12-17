@@ -1,0 +1,83 @@
+"use client";
+
+import {
+  PROJECTS_HEADER,
+  getFeaturedProjects,
+  getProjectCategories,
+  getPublishedProjects,
+} from "@/data/projects";
+import { SectionHeading } from "@/components/typography/SectionHeading";
+import { EditorialLabel } from "@/components/typography/EditorialLabel";
+import { WordReveal } from "@/components/typography/WordReveal";
+import { Sticker } from "@/components/stickers/Sticker";
+import { FeaturedProject } from "@/components/projects/FeaturedProject";
+import { ProjectFilter } from "@/components/projects/ProjectFilter";
+
+export function ProjectsSection() {
+  const published = getPublishedProjects();
+  const featured = getFeaturedProjects();
+  const categories = getProjectCategories();
+
+  return (
+    <section
+      id="projects"
+      aria-label="Selected Projects"
+      className="scroll-mt-20 overflow-x-clip border-b border-[var(--border-hairline)] py-[var(--section-py)]"
+    >
+      <div className="mx-auto flex max-w-[var(--container-max)] flex-col gap-16 px-5 sm:px-8 lg:gap-20 lg:px-12">
+        {/* Section Landing Header */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <SectionHeading
+              label={PROJECTS_HEADER.sectionLabel}
+              labelAccent="cobalt"
+              title={PROJECTS_HEADER.sectionTitle}
+              subtitle={PROJECTS_HEADER.subtitle}
+              withUnderline
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 self-start lg:self-end">
+            <EditorialLabel accent="yellow">
+              {published.length} Published Projects
+            </EditorialLabel>
+            <span className="font-handwritten text-xl text-[var(--text-secondary)] sm:text-2xl">
+              {PROJECTS_HEADER.annotation}
+            </span>
+            <Sticker
+              id="rocket"
+              width={52}
+              rotation={8}
+              decorative
+              interactive={false}
+            />
+          </div>
+        </div>
+
+        {/* Featured Editorial Showcases */}
+        <div className="space-y-12">
+          {featured.map((project, idx) => (
+            <FeaturedProject key={project.id} project={project} index={idx} />
+          ))}
+        </div>
+
+        {/* Interactive Category Filter & Archive */}
+        <div className="space-y-6 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <WordReveal
+              as="h3"
+              text="EXPLORE ALL PROJECTS."
+              stagger={0.045}
+              className="font-display text-2xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-3xl"
+            />
+            <span className="font-handwritten text-xl text-[var(--text-secondary)]">
+              filter by focus area
+            </span>
+          </div>
+
+          <ProjectFilter projects={published} categories={categories} />
+        </div>
+      </div>
+    </section>
+  );
+}

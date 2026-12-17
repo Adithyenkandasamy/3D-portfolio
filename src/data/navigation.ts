@@ -9,12 +9,12 @@ export interface SocialLinkItem {
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Journey", href: "#journey" },
-  { label: "Projects", href: "#projects" },
-  { label: "Playground", href: "#playground" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Journey", href: "/#journey" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Playground", href: "/#playground" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [
