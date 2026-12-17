@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -27,21 +26,30 @@ export function CustomStickerCursor() {
     const enableTimer = window.setTimeout(() => setEnabled(true), 0);
     document.documentElement.classList.add("custom-cursor-active");
 
+    const resolveElement = (node: EventTarget | null): Element | null => {
+      if (!node || !(node instanceof Node)) return null;
+      return node instanceof Element ? node : node.parentElement;
+    };
+
     const onMove = (e: PointerEvent) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
       setVisible(true);
-    };
 
-    const onOver = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      if (target.closest("[data-cursor='project']")) {
+      const el = resolveElement(e.target);
+      if (!el) return;
+      const isClickable = Boolean(
+        el.closest("a, button, [role='tab'], [role='button'], input, select, textarea, label")
+      );
+      const isProject = Boolean(el.closest("[data-cursor='project']"));
+      const isSticker = Boolean(el.closest("[data-cursor='sticker']"));
+
+      if (isClickable) {
+        setMode(isProject ? "project" : "link");
+      } else if (isProject) {
         setMode("project");
-      } else if (target.closest("[data-cursor='sticker']")) {
+      } else if (isSticker) {
         setMode("sticker");
-      } else if (target.closest("a, button, [role='tab'], [role='button']")) {
-        setMode("link");
       } else {
         setMode("default");
       }
@@ -52,7 +60,6 @@ export function CustomStickerCursor() {
     const onLeave = () => setVisible(false);
 
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerover", onOver, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.addEventListener("mouseleave", onLeave);
@@ -61,7 +68,6 @@ export function CustomStickerCursor() {
       window.clearTimeout(enableTimer);
       document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerover", onOver);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       document.removeEventListener("mouseleave", onLeave);
@@ -70,38 +76,48 @@ export function CustomStickerCursor() {
 
   if (!enabled || reducedMotion || !visible) return null;
 
+  const isHand = mode === "link" || mode === "project";
   const scale = pressed
-    ? 0.82
-    : mode === "link"
-      ? 1.2
+    ? 0.84
+    : isHand
+      ? 1.15
       : mode === "sticker"
-        ? 1.28
+        ? 1.24
         : 1;
 
-  const rotate = mode === "sticker" ? 12 : mode === "link" ? -6 : 0;
+  const rotate = mode === "sticker" ? 12 : isHand ? -4 : 0;
 
   return (
     <motion.div
       aria-hidden="true"
       style={{ x, y }}
-      className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-[5px] -translate-y-[5px] will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[9999] -translate-x-[6px] -translate-y-[5px] will-change-transform"
     >
       <motion.div
         animate={{ scale, rotate }}
         transition={{ type: "spring", stiffness: 420, damping: 24 }}
         className="relative flex items-start gap-2"
       >
-        <Image
-          src={
-            mode === "link"
-              ? "/assets/branding/pointer-hand.png"
-              : "/assets/branding/paper-cursor.png"
-          }
+        {/* Preload both cursor stickers so switching is instant */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/branding/paper-cursor.png"
           alt=""
-          width={30}
+          width={28}
           height={36}
-          priority
-          className="h-auto w-[28px] object-contain drop-shadow-[0_4px_10px_rgba(32,32,32,0.22)]"
+          className={`h-auto w-[28px] object-contain drop-shadow-[0_4px_10px_rgba(32,32,32,0.22)] ${
+            isHand ? "hidden" : "block"
+          }`}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/branding/pointer-hand.png"
+          alt=""
+          width={32}
+          height={36}
+          className={`h-auto w-[32px] object-contain drop-shadow-[0_4px_10px_rgba(32,32,32,0.22)] ${
+            isHand ? "block" : "hidden"
+          }`}
         />
 
         {mode === "project" && (

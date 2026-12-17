@@ -38,10 +38,10 @@ export function InteractiveName() {
         aria-label="ADITHYEN®, click to trigger interactive brand animation"
         className="group relative inline-flex cursor-pointer select-text flex-nowrap items-center gap-1.5 rounded-[var(--radius-md)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--bg-cream)] sm:gap-2"
       >
-        {/* Circular A Brand Emblem */}
+        {/* Circular A Brand Emblem with circular formation effect */}
         <BrandEmblem
           size="md"
-          active={burstKey > 0}
+          burstKey={burstKey}
           className="mr-1 sm:mr-2"
         />
 
@@ -114,10 +114,11 @@ export function InteractiveName() {
         )}
       </div>
 
-      {/* Hint removed after first interaction */}
-      <AnimatePresence>
-        {!hasInteracted && (
+      {/* Hint removed after first interaction; shows active variation pill briefly */}
+      <AnimatePresence mode="wait">
+        {!hasInteracted ? (
           <motion.span
+            key="hint"
             initial={reducedMotion ? false : { opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? undefined : { opacity: 0, y: -4 }}
@@ -125,6 +126,16 @@ export function InteractiveName() {
             className="font-handwritten mt-1.5 inline-flex items-center gap-1.5 text-lg text-[var(--accent-cobalt)] sm:text-xl"
           >
             <span>CLICK MY NAME ✳</span>
+          </motion.span>
+        ) : (
+          <motion.span
+            key={`mode-${burstKey}`}
+            initial={reducedMotion ? false : { opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2 }}
+            className="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--accent-cobalt)]"
+          >
+            <span>Mode: {activeVariation} · Click again</span>
           </motion.span>
         )}
       </AnimatePresence>
