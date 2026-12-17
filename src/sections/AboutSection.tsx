@@ -2,7 +2,6 @@
 
 import { AboutIntroduction } from "@/components/about/AboutIntroduction";
 import { AboutBuilder } from "@/components/about/AboutBuilder";
-import { AboutInterests } from "@/components/about/AboutInterests";
 
 export interface AboutSectionProps {
   primaryPhotoSrc?: string;
@@ -33,8 +32,6 @@ export function AboutSection({
         />
 
         <AboutBuilder />
-
-        <AboutInterests />
       </div>
     </section>
   );

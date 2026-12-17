@@ -16,13 +16,19 @@ export function InitialLoader() {
     if (reducedMotion) return;
     try {
       if (sessionStorage.getItem(SESSION_KEY)) return;
-      sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       return;
     }
 
-    const showTimer = window.setTimeout(() => setVisible(true), 0);
-    const hideTimer = window.setTimeout(() => setVisible(false), 480);
+    const showTimer = window.setTimeout(() => {
+      setVisible(true);
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        // ignore storage errors
+      }
+    }, 0);
+    const hideTimer = window.setTimeout(() => setVisible(false), 520);
 
     return () => {
       window.clearTimeout(showTimer);

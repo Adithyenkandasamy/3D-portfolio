@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
 import { FastForward, Pause, Play, RotateCcw } from "lucide-react";
 import { IntroLogo } from "@/components/one-piece-intro/IntroLogo";
 import { LuffyDialogue } from "@/components/one-piece-intro/LuffyDialogue";
@@ -43,18 +44,20 @@ export function OnePieceIntro({
     const root = rootRef.current;
     if (!root) return;
 
-    const tl = buildIntroTimeline({
-      root,
-      reducedMotion,
-      onPhaseChange: (phase) => setActiveScene(phase),
-      onComplete: () => setIsPlaying(false),
-    });
+    const ctx = gsap.context(() => {
+      const tl = buildIntroTimeline({
+        root,
+        reducedMotion,
+        onPhaseChange: (phase) => setActiveScene(phase),
+        onComplete: () => setIsPlaying(false),
+      });
 
-    timelineRef.current = tl;
-    tl.play(0);
+      timelineRef.current = tl;
+      tl.play(0);
+    }, root);
 
     return () => {
-      tl.kill();
+      ctx.revert();
       timelineRef.current = null;
     };
   }, [reducedMotion]);

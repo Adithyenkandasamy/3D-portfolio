@@ -65,7 +65,7 @@ export const ABOUT_INTRO = {
     "ALWAYS EXPLORING",
     "IDEAS → IMPLEMENTATION",
     "BUILT WITH CURIOSITY",
-    "LEARNING BY BUILDING",
+    "JUST LISTEN TO THE SONG",
   ] as const,
   headline: "HEY, I'M ADITHYEN.",
   paragraphs: [
