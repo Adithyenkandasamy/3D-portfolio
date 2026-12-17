@@ -6,6 +6,7 @@ import {
   getPublishedProjects,
 } from "@/data/projects";
 import { Navbar } from "@/components/navigation/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { ProjectCaseStudy } from "@/components/projects/ProjectCaseStudy";
 
 interface PageProps {
@@ -59,6 +60,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       <main>
         <ProjectCaseStudy project={project} prev={prev} next={next} />
       </main>
+      <Footer />
     </div>
   );
 }

@@ -19,7 +19,7 @@ export const NAV_LINKS: NavLinkItem[] = [
 
 export const SOCIAL_LINKS: SocialLinkItem[] = [
   { label: "GitHub", href: "https://github.com/Adithyenkandasamy" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/adithyen" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/adithyen-k/" },
 ];
 
 export const AVAILABILITY_STATUS = {

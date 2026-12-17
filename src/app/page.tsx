@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import dynamic from "next/dynamic";
 import { Navbar } from "@/components/navigation/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
 
@@ -17,6 +18,9 @@ const SkillsSection = dynamic(() =>
 const PlaygroundSection = dynamic(() =>
   import("@/sections/PlaygroundSection").then((m) => m.PlaygroundSection)
 );
+const ContactSection = dynamic(() =>
+  import("@/sections/ContactSection").then((m) => m.ContactSection)
+);
 
 function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[] {
   const dir = path.join(process.cwd(), "public", "assets", "photography", subfolder);
@@ -31,14 +35,24 @@ function listPhotos(subfolder: "portraits" | "workspace" | "lifestyle"): string[
   }
 }
 
-const UPCOMING_SECTIONS = [
-  { id: "contact", label: "Contact" },
-] as const;
+function resolveResumePdf(): string | undefined {
+  const resumeDir = path.join(process.cwd(), "public", "assets", "resume");
+  try {
+    const pdfs = fs
+      .readdirSync(resumeDir)
+      .filter((f) => /\.pdf$/i.test(f))
+      .sort();
+    return pdfs[0] ? `/assets/resume/${pdfs[0]}` : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export default function HomePage() {
   const portraits = listPhotos("portraits");
   const workspacePhotos = listPhotos("workspace");
   const lifestylePhotos = listPhotos("lifestyle");
+  const resumeHref = resolveResumePdf();
 
   const heroPortraitSrc =
     portraits.find((p) => p.includes("portrait-professional")) ?? portraits[0];
@@ -47,7 +61,7 @@ export default function HomePage() {
   const aboutSecondaryPhotoSrc = workspacePhotos[0] ?? lifestylePhotos[0];
 
   return (
-    <div className="min-h-screen bg-[var(--bg-cream)] text-[var(--text-charcoal)]">
+    <div className="min-h-screen bg-[var(--page-bg,var(--bg-cream))] text-[var(--text-charcoal)] transition-colors duration-700">
       <Navbar />
 
       <main>
@@ -66,23 +80,10 @@ export default function HomePage() {
 
         <PlaygroundSection />
 
-        {/* Anchor targets for upcoming phases (Phase 04+) */}
-        <div className="mx-auto max-w-[var(--container-max)] px-5 pb-16 sm:px-8 lg:px-12">
-          {UPCOMING_SECTIONS.map((sec) => (
-            <section
-              key={sec.id}
-              id={sec.id}
-              data-section-mood={sec.id}
-              aria-label={sec.label}
-              className="scroll-mt-20 border-b border-[var(--border-hairline)] py-8 last:border-b-0"
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-secondary)]">
-                {sec.label} — Coming in next phase
-              </p>
-            </section>
-          ))}
-        </div>
+        <ContactSection resumeHref={resumeHref} />
       </main>
+
+      <Footer />
     </div>
   );
 }

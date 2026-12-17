@@ -6,6 +6,7 @@ import {
   getPublishedExperiments,
 } from "@/data/experiments";
 import { Navbar } from "@/components/navigation/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { ExperimentDetail } from "@/components/playground/ExperimentDetail";
 
 interface PageProps {
@@ -59,6 +60,7 @@ export default async function ExperimentDetailPage({ params }: PageProps) {
       <main>
         <ExperimentDetail experiment={experiment} prev={prev} next={next} />
       </main>
+      <Footer />
     </div>
   );
 }
