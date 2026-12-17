@@ -22,7 +22,8 @@
 - Keep editorial whitespace generous so scrapbook layers breathe.
 
 ## Asset Usage Rules
-- **64 Extracted Assets**: All stickers, branding stamps, and paper elements live in `public/assets/stickers/` and are documented in `public/assets/ASSET_MANIFEST.md`.
+- **Expanded Sticker Library**: All stickers, branding stamps, creative/object assets, and paper elements live in `public/assets/stickers/` and `public/assets/branding/` (registered in `src/lib/assets.ts`).
+- **Music Assets**: Personal audio tracks (`.mp3`) and album covers go in `public/assets/music/` per `public/assets/music/README.md` and `src/data/music.ts`. No large music console or popup is permitted; keep the player as a compact collectible sticker.
 - **Photography**: Owner-supplied photographs go in `public/assets/photography/` per `public/assets/photography/README.md`. **Never** generate or substitute AI people for the portfolio owner.
 
 ## Accessibility & Performance Requirements

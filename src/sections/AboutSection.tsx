@@ -11,6 +11,7 @@ import { WordReveal } from "@/components/typography/WordReveal";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
+import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 
 export interface AboutSectionProps {
   primaryPhotoSrc?: string;
@@ -33,15 +34,18 @@ export function AboutSection({
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-6 lg:col-span-7">
             <AboutIntro />
-            <div className="flex flex-wrap items-center gap-4">
-              <InteractiveSticker
-                id="lightbulb"
-                width={58}
-                rotation={-6}
-                hoverLabel="RANDOM IDEAS"
-              />
-              <FloatingSticker id="curious-badge" width={110} rotation={3} floatY={4} />
-              <FloatingSticker id="paintbrush" width={68} rotation={-8} floatY={5} floatDuration={6.2} />
+            <div className="flex flex-wrap items-center gap-5 pt-2">
+              <StickerMusicPlayer />
+              <div className="flex flex-wrap items-center gap-4">
+                <InteractiveSticker
+                  id="lightbulb"
+                  width={58}
+                  rotation={-6}
+                  hoverLabel="RANDOM IDEAS"
+                />
+                <FloatingSticker id="curious-badge" width={110} rotation={3} floatY={4} />
+                <FloatingSticker id="paintbrush" width={68} rotation={-8} floatY={5} floatDuration={6.2} />
+              </div>
             </div>
           </div>
           <div className="relative lg:col-span-5">

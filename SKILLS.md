@@ -32,7 +32,11 @@
 - Keep `src/app/layout.tsx` and `src/app/page.tsx` as Server Components, pushing `"use client"` down to leaf interactive components.
 
 ## 8. Component Architecture
-- `src/components/stickers/` — Sticker primitives (`Sticker`, `StickerCluster`)
+- `src/components/stickers/` — Sticker primitives (`Sticker`, `StickerCluster`, `InteractiveSticker`, `FloatingSticker`)
 - `src/components/scrapbook/` — Tactile paper surfaces (`PaperCard`, `Polaroid`, `ScrapbookNote`, `DecorativeArrow`)
-- `src/components/typography/` — Editorial headings and tags (`SectionHeading`, `EditorialLabel`)
-- `src/components/layout/` — Providers and structural shells (`SmoothScrollProvider`)
+- `src/components/typography/` — Editorial headings, tags, and text reveal primitives (`SplitText`, `TextReveal`, `WordReveal`, `CharacterReveal`, `LineReveal`, `ScrollTextReveal`)
+- `src/components/hero/` — Interactive brand typography (`InteractiveName`, `AnimatedCharacter`, `NameAnimationController`, `BrandEmblem`)
+- `src/components/music/` — Persistent sticker music player (`MusicPlaybackController`, `VinylRecord`, `StickerMusicPlayer`, `FloatingMusicSticker`)
+- `src/components/cursor/` — Desktop paper-sticker cursor (`CustomStickerCursor`)
+- `src/components/media/` — Viewport-aware looping video (`CinematicVideo`)
+- `src/components/layout/` — Providers, color transitions, and structural shells (`SmoothScrollProvider`, `SectionColorTransition`, `InitialLoader`)

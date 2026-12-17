@@ -4,22 +4,35 @@
 
 ```text
 src/
-├── app/                    # Next.js App Router entrypoints (layout, page, globals.css)
+├── app/                    # Next.js App Router entrypoints (layout, page, /projects/[slug], /playground/[slug])
 ├── components/
-│   ├── layout/             # SmoothScrollProvider and structural wrappers
+│   ├── cursor/             # CustomStickerCursor (desktop paper pointer)
+│   ├── hero/               # InteractiveName, AnimatedCharacter, BrandEmblem, HeroSticker
+│   ├── layout/             # SmoothScrollProvider, SectionColorTransition, InitialLoader
+│   ├── media/              # CinematicVideo (viewport-aware loop + poster fallback)
+│   ├── music/              # MusicPlaybackController, VinylRecord, StickerMusicPlayer, FloatingMusicSticker
+│   ├── navigation/         # Navbar
+│   ├── projects/           # FeaturedProject, ProjectGallery, ProjectFilter, ProjectCaseStudy
+│   ├── playground/         # StickerPlayground, FeaturedExperiment, ExperimentDetail
 │   ├── scrapbook/          # PaperCard, Polaroid, ScrapbookNote, DecorativeArrow
-│   ├── stickers/           # Sticker, StickerCluster
-│   └── typography/         # EditorialLabel, SectionHeading
+│   ├── skills/             # TechnologyWall, TechnologyCategoryExplorer, DevelopmentWorkflow
+│   ├── stickers/           # Sticker, StickerCluster, InteractiveSticker, FloatingSticker
+│   ├── typography/         # SplitText, WordReveal, CharacterReveal, LineReveal, ScrollTextReveal
+│   └── ui/                 # BrandMark, EditorialButton, GitHubIcon
+├── data/                   # Typed content modules (about, journey, projects, skills, experiments, music, navigation)
 ├── hooks/                  # useReducedMotion, useSmoothScroll
-├── lib/                    # assets.ts (64-asset registry), motion.ts (shared presets)
+├── lib/                    # assets.ts (centralized sticker registry), motion.ts
+├── sections/               # HeroSection, AboutSection, JourneySection, ProjectsSection, SkillsSection, PlaygroundSection
 ├── styles/                 # tokens.css (CSS variables)
 └── types/                  # assets.ts (StickerId, AssetCategory, AssetEntry)
 
 public/
 └── assets/
-    ├── stickers/           # 64 extracted transparent PNGs in 6 categories
+    ├── branding/           # adithyen-emblem.png, paper-cursor.png, pointer-hand.png
+    ├── music/              # Owner-supplied .mp3 tracks + covers/ + README.md
     ├── photography/        # Owner-supplied photo slots + README.md
-    ├── backgrounds/        # Paper/texture/pattern slots
+    ├── stickers/           # Extracted transparent PNGs across 8 categories
+    ├── videos/             # Seamless looping MP4 clips + static PNG posters
     └── source/             # Original 4x4 sprite sheets, previews, extraction scripts
 ```
 

@@ -8,14 +8,14 @@ import { Polaroid } from "@/components/scrapbook/Polaroid";
 import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { HeroSticker } from "@/components/hero/HeroSticker";
 import { HeroAnnotation } from "@/components/hero/HeroAnnotations";
+import { InteractiveName } from "@/components/hero/InteractiveName";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { CinematicVideo } from "@/components/media/CinematicVideo";
 import { ParallaxElement } from "@/components/motion/ParallaxElement";
-import { CharacterReveal } from "@/components/typography/CharacterReveal";
 import { LineReveal } from "@/components/typography/LineReveal";
 import { TextReveal } from "@/components/typography/TextReveal";
 import { WordReveal } from "@/components/typography/WordReveal";
-import { EDITORIAL_REVEAL, SPRING_PLAYFUL } from "@/lib/motion";
+import { EDITORIAL_REVEAL } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export interface HeroSectionProps {
@@ -95,30 +95,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                     duration={0.5}
                     className="mr-[0.22em]"
                   />
-                  <span className="inline-flex items-start transition-[letter-spacing] duration-300 hover:tracking-[-0.02em]">
-                    <CharacterReveal
-                      text="ADITHYEN"
-                      trigger="mount"
-                      delay={0.22}
-                      stagger={0.032}
-                      duration={0.55}
-                    />
-                    <motion.sup
-                      initial={reducedMotion ? false : { opacity: 0, scale: 0.5, y: 6 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      transition={
-                        reducedMotion
-                          ? { duration: 0 }
-                          : { ...SPRING_PLAYFUL, delay: 0.56 }
-                      }
-                      className="ml-1 mt-2 text-[0.22em] font-bold tracking-normal text-[var(--accent-cobalt)]"
-                    >
-                      ®
-                    </motion.sup>
-                    <TextReveal trigger="mount" inline delay={0.5}>
-                      .
-                    </TextReveal>
-                  </span>
+                  <InteractiveName />
                 </span>
               </h1>
 

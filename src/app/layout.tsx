@@ -4,6 +4,8 @@ import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { InitialLoader } from "@/components/layout/InitialLoader";
 import { CustomStickerCursor } from "@/components/cursor/CustomStickerCursor";
 import { SectionColorTransition } from "@/components/layout/SectionColorTransition";
+import { MusicPlaybackController } from "@/components/music/MusicPlaybackController";
+import { FloatingMusicSticker } from "@/components/music/FloatingMusicSticker";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -49,10 +51,13 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
     >
       <body className="paper-grain antialiased">
-        <InitialLoader />
-        <SectionColorTransition />
-        <CustomStickerCursor />
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <MusicPlaybackController>
+          <InitialLoader />
+          <SectionColorTransition />
+          <CustomStickerCursor />
+          <SmoothScrollProvider>{children}</SmoothScrollProvider>
+          <FloatingMusicSticker />
+        </MusicPlaybackController>
       </body>
     </html>
   );
