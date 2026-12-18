@@ -53,7 +53,7 @@ export function Sticker({
 
   return (
     <motion.div
-      className={`inline-block select-none will-change-transform ${className}`}
+      className={`inline-block select-none ${className}`}
       style={{ rotate: rotation, ...style }}
       variants={reducedMotion ? undefined : STICKER_ENTRANCE}
       initial={reducedMotion ? false : "hidden"}

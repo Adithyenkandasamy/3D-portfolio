@@ -84,7 +84,7 @@ export function SplitText({
             }`}
           >
             <motion.span
-              className={`inline-block will-change-transform ${itemClassName}`}
+              className={`inline-block ${itemClassName}`}
               initial={{ x: offset.x, y: offset.y, opacity: 0 }}
               animate={
                 trigger === "mount" ? { x: 0, y: 0, opacity: 1 } : undefined

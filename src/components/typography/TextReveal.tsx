@@ -33,7 +33,7 @@ export function TextReveal({
       className={`overflow-hidden py-[0.06em] -my-[0.06em] ${inline ? "inline-block align-top" : "block"} ${className}`}
     >
       <motion.span
-        className="block will-change-transform"
+        className="block"
         initial={{ x: offset.x, y: offset.y, opacity: 0 }}
         animate={trigger === "mount" ? { x: 0, y: 0, opacity: 1 } : undefined}
         whileInView={trigger === "inView" ? { x: 0, y: 0, opacity: 1 } : undefined}

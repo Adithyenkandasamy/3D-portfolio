@@ -117,12 +117,12 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b border-[rgba(32,32,32,0.09)] backdrop-blur-[16px] shadow-[0_4px_20px_rgba(32,32,32,0.06)] ${
+        className={`fixed inset-x-0 top-0 z-50 border-b border-[rgba(32,32,32,0.09)] shadow-[0_4px_20px_rgba(32,32,32,0.06)] ${
           reducedMotion ? "" : "transition-[background-color,box-shadow] duration-300 ease-out"
         } ${
           scrolled
-            ? "bg-[rgba(255,253,248,0.9)]"
-            : "bg-[rgba(255,253,248,0.72)]"
+            ? "bg-[rgba(255,253,248,0.97)]"
+            : "bg-[rgba(255,253,248,0.92)]"
         }`}
       >
       <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
@@ -240,7 +240,7 @@ export function Navbar() {
                 ? { duration: 0 }
                 : { duration: 0.25, ease: EASE_EDITORIAL }
             }
-            className="overflow-hidden border-t border-[rgba(32,32,32,0.09)] bg-[rgba(255,253,248,0.92)] backdrop-blur-[16px] md:hidden"
+            className="overflow-hidden border-t border-[rgba(32,32,32,0.09)] bg-[rgba(255,253,248,0.98)] md:hidden"
           >
             <div className="flex w-full flex-col gap-4 px-5 py-5">
               <div className="flex items-center gap-2">
