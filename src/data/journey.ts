@@ -220,16 +220,16 @@ export const HACKATHONS: Hackathon[] = [
   },
   {
     id: "bit-hackathon",
-    eventName: "BIT Hackathon",
-    organizer: "BIT",
-    date: "2025",
-    sortDate: "2025-08",
+    eventName: "LUNARA’26 Hackathon (BIT)",
+    organizer: "Bannari Amman Institute of Technology",
+    date: "10 Apr 2026",
+    sortDate: "2026-04",
     projectName: "Learning Agent (VS Code Extension)",
     result: "Participant",
     description:
       "Built an AI developer learning agent as a VS Code extension using context chunking to support developer learning workflows.",
     technologies: ["TypeScript", "VS Code Extension", "Context Chunking", "AI"],
-    certificateSrc: "/assets/hackathons/BIT hackathon certificate image.png",
+    certificateSrc: "/assets/hackathons/bit-lunara26-certificate.jpg",
     photoSrc: "/assets/hackathons/bithackathongroup image.jpeg",
   },
 ];
