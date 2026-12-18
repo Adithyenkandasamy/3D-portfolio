@@ -11,7 +11,7 @@ import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
-import { FeaturedProject } from "@/components/projects/FeaturedProject";
+import { DeathNoteProjectBook } from "@/components/projects/DeathNoteProjectBook";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 
 export function ProjectsSection() {
@@ -56,21 +56,8 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Featured Editorial Showcases — Sticky Paper-Clip Stack on Desktop */}
-        <div className="relative space-y-10 pb-6 lg:space-y-16">
-          {featured.map((project, idx) => (
-            <div
-              key={project.id}
-              className="lg:sticky"
-              style={{
-                top: `calc(5rem + ${idx * 1.15}rem)`,
-                zIndex: idx + 1,
-              }}
-            >
-              <FeaturedProject project={project} index={idx} />
-            </div>
-          ))}
-        </div>
+        {/* Featured Editorial Showcases — Death Note of Projects (Scroll-Driven Book) */}
+        <DeathNoteProjectBook projects={featured} />
 
         {/* Interactive Category Filter & Archive */}
         <div className="space-y-6 pt-4">
