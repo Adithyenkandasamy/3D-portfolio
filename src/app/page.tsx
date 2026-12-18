@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { Testimonials } from "@/components/about/Testimonials";
+import { getRecentLetterboxdFilms } from "@/lib/letterboxd";
 
 const JourneySection = dynamic(() =>
   import("@/sections/JourneySection").then((m) => m.JourneySection)
@@ -59,12 +60,13 @@ function resolveResumePdf(): string | undefined {
   }
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const portraits = listPhotos("portraits");
   const workspacePhotos = listPhotos("workspace");
   const lifestylePhotos = listPhotos("lifestyle");
   const myImages = listMyImages();
   const resumeHref = resolveResumePdf();
+  const recentFilms = await getRecentLetterboxdFilms(6);
 
   const findMyImage = (keyword: string) =>
     myImages.find((p) => p.toLowerCase().includes(keyword));
@@ -118,7 +120,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <ContactSection resumeHref={resumeHref} />
+        <ContactSection resumeHref={resumeHref} recentFilms={recentFilms} />
       </main>
 
       <Footer />

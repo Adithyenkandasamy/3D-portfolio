@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, ExternalLink, Mail } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
+import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
+import { LetterboxdStrip } from "@/components/contact/LetterboxdStrip";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
@@ -34,9 +36,13 @@ function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" }) {
 
 export interface ContactSectionProps {
   resumeHref?: string;
+  recentFilms?: LetterboxdFilm[];
 }
 
-export function ContactSection({ resumeHref }: ContactSectionProps) {
+export function ContactSection({
+  resumeHref,
+  recentFilms = [],
+}: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -86,6 +92,9 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
             />
           </div>
         </div>
+
+        {/* Recent Cinema Strip (Letterboxd RSS) */}
+        <LetterboxdStrip films={recentFilms} />
 
         {/* Main Scrapbook Contact Spread */}
         <div className="grid items-start gap-8 lg:grid-cols-12">
@@ -169,9 +178,14 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
           {/* Right: Social Channels & Note */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             <PaperCard variant="cream" rotation={0.6} className="flex flex-1 flex-col justify-between gap-5 p-6 sm:p-7">
-              <div className="flex items-center justify-between">
-                <EditorialLabel accent="sage">Elsewhere</EditorialLabel>
-                <Sticker id="paper-clip" width={40} rotation={12} decorative interactive={false} />
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <EditorialLabel accent="sage">Elsewhere</EditorialLabel>
+                  <Sticker id="paper-clip" width={40} rotation={12} decorative interactive={false} />
+                </div>
+                <p className="pt-1 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+                  Software builder. AI explorer. Cinema lover.
+                </p>
               </div>
 
               <div className="flex flex-col gap-3">
@@ -194,6 +208,23 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
                     </span>
                   </a>
                 ))}
+
+                <a
+                  href={LETTERBOXD_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Watched Films on Letterboxd (opens in new tab)"
+                  className="group flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-4 py-3 text-sm font-semibold text-[var(--text-charcoal)] shadow-[var(--shadow-paper)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+                >
+                  <span className="flex items-center gap-3">
+                    <Film className="h-4 w-4" aria-hidden="true" />
+                    <span>WATCHED FILMS →</span>
+                  </span>
+                  <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-charcoal)]">
+                    <span>i_adhii</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </a>
               </div>
             </PaperCard>
 
@@ -203,6 +234,21 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
               </p>
             </ScrapbookNote>
           </div>
+        </div>
+
+        {/* Final Cinema Closing Copy */}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border-hairline)] pt-8 sm:flex-row sm:items-end">
+          <div className="space-y-1">
+            <h3 className="font-display text-xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-2xl">
+              LET&apos;S BUILD SOMETHING WORTH WATCHING.
+            </h3>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Open to thoughtful projects, useful systems, and new ideas.
+            </p>
+          </div>
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+            Software builder · AI explorer · Cinema lover
+          </p>
         </div>
       </div>
     </section>

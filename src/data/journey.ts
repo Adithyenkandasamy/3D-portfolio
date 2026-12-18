@@ -39,6 +39,7 @@ export interface Hackathon {
   result?: string;
   description: string;
   technologies: string[];
+  certificateSrc?: string;
   photoSrc?: string;
   externalUrl?: string;
 }
@@ -169,6 +170,8 @@ export const HACKATHONS: Hackathon[] = [
     description:
       "Won first place with RESQ, an emergency coordination platform featuring real-time hospital matching, concurrency-safe bed reservations, emergency coordination, and AI-assisted handovers.",
     technologies: ["FastAPI", "React", "PostgreSQL", "Socket.IO", "Groq AI"],
+    certificateSrc: "/assets/hackathons/Cryptoracetificate image.jpeg",
+    photoSrc: "/assets/hackathons/Cryptora hackathon group photo.jpeg",
   },
   {
     id: "code-cubicle-5",
@@ -181,6 +184,8 @@ export const HACKATHONS: Hackathon[] = [
     description:
       "Selected among the top 250 students nationwide. Built a real-time streaming pipeline using Pathway.",
     technologies: ["Python", "Pathway", "Streaming Pipelines"],
+    certificateSrc: "/assets/hackathons/CodeCubical.jpeg",
+    photoSrc: "/assets/hackathons/codecubical group image.jpeg",
   },
   {
     id: "dev-jams-26",
@@ -194,6 +199,8 @@ export const HACKATHONS: Hackathon[] = [
     description:
       "Participated in a 48-hour hackathon and built a satellite thermal analysis tool using NASA open APIs to identify thermal anomalies.",
     technologies: ["Python", "NASA Open APIs", "Thermal Analysis"],
+    certificateSrc: "/assets/hackathons/Dev jams hackathon certificate image.png",
+    photoSrc: "/assets/hackathons/devjamsgroup image.jpeg",
   },
   {
     id: "visa-iit-madras",
@@ -207,6 +214,7 @@ export const HACKATHONS: Hackathon[] = [
     description:
       "Presented an AI/ML insurance inspection system for automated vehicle damage assessment.",
     technologies: ["Python", "Computer Vision", "AI / ML"],
+    certificateSrc: "/assets/hackathons/visahackathoncertificateimage.png",
   },
   {
     id: "bit-hackathon",
@@ -219,6 +227,8 @@ export const HACKATHONS: Hackathon[] = [
     description:
       "Built an AI developer learning agent as a VS Code extension using context chunking to support developer learning workflows.",
     technologies: ["TypeScript", "VS Code Extension", "Context Chunking", "AI"],
+    certificateSrc: "/assets/hackathons/BIT hackathon certificate image.png",
+    photoSrc: "/assets/hackathons/bithackathongroup image.jpeg",
   },
 ];
 
@@ -266,6 +276,7 @@ const RAW_MILESTONES: JourneyMilestone[] = [
     stickerId: "python",
     accent: "orange",
     side: "right",
+    certificateUrl: "/assets/magizhintership1.jpeg",
   },
   {
     id: "milestone-sns-hub",
@@ -286,6 +297,7 @@ const RAW_MILESTONES: JourneyMilestone[] = [
     stickerId: "nextjs",
     accent: "cobalt",
     side: "left",
+    certificateUrl: "/assets/snsinternshp.jpeg",
   },
 ];
 

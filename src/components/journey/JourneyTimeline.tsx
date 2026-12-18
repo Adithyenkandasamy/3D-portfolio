@@ -8,6 +8,10 @@ import { JOURNEY_MILESTONES, type JourneyMilestone } from "@/data/journey";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
 import { Sticker } from "@/components/stickers/Sticker";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
+import {
+  ImageLightboxModal,
+  type LightboxImage,
+} from "@/components/ui/ImageLightboxModal";
 import { EASE_EDITORIAL, EDITORIAL_REVEAL, SPRING_PLAYFUL } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -15,11 +19,13 @@ function MilestoneCard({
   milestone,
   isExpanded,
   onToggle,
+  onOpenImage,
   index,
 }: {
   milestone: JourneyMilestone;
   isExpanded: boolean;
   onToggle: () => void;
+  onOpenImage: (img: LightboxImage) => void;
   index: number;
 }) {
   const reducedMotion = useReducedMotion();
@@ -140,21 +146,37 @@ function MilestoneCard({
 
                 {milestone.category === "internship" && (
                   <div className="grid gap-3 pt-2 sm:grid-cols-2">
-                    {/* Internship Certificate Slot */}
+                    {/* Internship Certificate Sticker */}
                     <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
                       <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-cobalt)]">
                         <FileBadge className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Verified Internships</span>
+                        <span>Verified Certificate</span>
                       </div>
                       {milestone.certificateUrl ? (
-                        <a
-                          href={milestone.certificateUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs font-semibold text-[var(--text-charcoal)] underline underline-offset-2 hover:text-[var(--accent-cobalt)]"
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenImage({
+                              src: milestone.certificateUrl!,
+                              alt: `${milestone.organization} internship certificate`,
+                              caption: `${milestone.title} — ${milestone.organization}`,
+                            })
+                          }
+                          className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-1.5 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
                         >
-                          View Certificate
-                        </a>
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[var(--bg-cream)]">
+                            <Image
+                              src={milestone.certificateUrl}
+                              alt={`${milestone.organization} internship certificate`}
+                              fill
+                              sizes="240px"
+                              className="object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
+                          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--accent-cobalt)]">
+                            Tap to inspect certificate →
+                          </span>
+                        </button>
                       ) : (
                         <p className="text-[11px] font-medium text-[var(--text-secondary)]">
                           [INTERNSHIP CERTIFICATES WILL BE ADDED HERE]
@@ -197,6 +219,7 @@ function MilestoneCard({
 
 export function JourneyTimeline() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -253,6 +276,7 @@ export function JourneyTimeline() {
                     onToggle={() =>
                       setExpandedId(isExpanded ? null : milestone.id)
                     }
+                    onOpenImage={setLightbox}
                     index={index}
                   />
                 ) : (
@@ -280,6 +304,7 @@ export function JourneyTimeline() {
                     onToggle={() =>
                       setExpandedId(isExpanded ? null : milestone.id)
                     }
+                    onOpenImage={setLightbox}
                     index={index}
                   />
                 ) : (
@@ -294,6 +319,11 @@ export function JourneyTimeline() {
           );
         })}
       </div>
+
+      <ImageLightboxModal
+        image={lightbox}
+        onClose={() => setLightbox(null)}
+      />
     </div>
   );
 }

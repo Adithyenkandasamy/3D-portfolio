@@ -1,13 +1,21 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
+import { Award, Camera } from "lucide-react";
 import { HACKATHONS } from "@/data/journey";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
-import { Polaroid } from "@/components/scrapbook/Polaroid";
 import { Sticker } from "@/components/stickers/Sticker";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
+import {
+  ImageLightboxModal,
+  type LightboxImage,
+} from "@/components/ui/ImageLightboxModal";
 
 export function HackathonsShowcase() {
+  const [lightbox, setLightbox] = useState<LightboxImage | null>(null);
+
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -27,25 +35,27 @@ export function HackathonsShowcase() {
           />
         </div>
         <span className="font-handwritten text-xl text-[var(--text-secondary)]">
-          hackathons &amp; sprint challenges
+          hackathons &amp; sprint challenges · tap certificates to inspect
         </span>
       </div>
 
-      {HACKATHONS.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2">
-          {HACKATHONS.map((event, idx) => (
-            <PaperCard
-              key={event.id}
-              variant="paper"
-              rotation={idx % 2 === 0 ? -1.2 : 1.2}
-              withTape
-            >
+      <div className="grid gap-6 md:grid-cols-2">
+        {HACKATHONS.map((event, idx) => (
+          <PaperCard
+            key={event.id}
+            variant="paper"
+            rotation={idx % 2 === 0 ? -0.9 : 0.9}
+            withTape
+            className="flex flex-col justify-between gap-4"
+          >
+            <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <EditorialLabel accent="coral">{event.date}</EditorialLabel>
                 {event.result && (
                   <EditorialLabel accent="yellow">{event.result}</EditorialLabel>
                 )}
               </div>
+
               <h4 className="font-display mt-3 text-xl font-bold text-[var(--text-charcoal)]">
                 {event.eventName}
               </h4>
@@ -59,43 +69,76 @@ export function HackathonsShowcase() {
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {event.description}
               </p>
-              {event.photoSrc && (
-                <div className="mt-4">
-                  <Polaroid
-                    src={event.photoSrc}
-                    alt={`${event.eventName} photograph`}
-                    caption={event.projectName}
-                    aspect="square"
-                    withTape={false}
-                  />
-                </div>
-              )}
-            </PaperCard>
-          ))}
-        </div>
-      ) : (
-        <PaperCard
-          variant="cream"
-          rotation={-0.6}
-          className="flex flex-col items-start justify-between gap-6 border-dashed sm:flex-row sm:items-center"
-        >
-          <div className="space-y-2">
-            <EditorialLabel accent="coral">Event Pass Slot</EditorialLabel>
-            <h4 className="font-display text-xl font-bold text-[var(--text-charcoal)]">
-              Hackathon &amp; Innovation Event Passes
-            </h4>
-            <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Verified hackathon entries, project outcomes, and event photographs can be
-              added to <code className="rounded bg-[var(--bg-paper)] px-1.5 py-0.5 text-xs">src/data/journey.ts</code>{" "}
-              (<code className="text-xs">HACKATHONS</code>) without changing layout code.
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-3">
-            <Sticker id="vintage-postage-stamp-frame" width={78} rotation={-6} decorative />
-            <Sticker id="camera" width={70} rotation={8} decorative />
-          </div>
-        </PaperCard>
-      )}
+            </div>
+
+            {/* Interactive Sticker-Framed Certificate & Group Photo Thumbnails */}
+            {(event.certificateSrc || event.photoSrc) && (
+              <div className="grid grid-cols-2 gap-3 border-t border-dashed border-[var(--border-hairline)] pt-4">
+                {event.certificateSrc && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({
+                        src: event.certificateSrc!,
+                        alt: `${event.eventName} certificate`,
+                        caption: `${event.eventName} — Certificate (${event.projectName})`,
+                      })
+                    }
+                    className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-cream)] p-2 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-1 hover:-rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--bg-paper)]">
+                      <Image
+                        src={event.certificateSrc}
+                        alt={`${event.eventName} certificate`}
+                        fill
+                        sizes="(max-width: 768px) 45vw, 240px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--accent-cobalt)]">
+                      <Award className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>Certificate</span>
+                    </span>
+                  </button>
+                )}
+
+                {event.photoSrc && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setLightbox({
+                        src: event.photoSrc!,
+                        alt: `${event.eventName} team group photograph`,
+                        caption: `${event.eventName} — Team Photo`,
+                      })
+                    }
+                    className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-cream)] p-2 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-1 hover:rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-[var(--bg-paper)]">
+                      <Image
+                        src={event.photoSrc}
+                        alt={`${event.eventName} team photograph`}
+                        fill
+                        sizes="(max-width: 768px) 45vw, 240px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-charcoal)]">
+                      <Camera className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>Team Photo</span>
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
+          </PaperCard>
+        ))}
+      </div>
+
+      <ImageLightboxModal
+        image={lightbox}
+        onClose={() => setLightbox(null)}
+      />
     </div>
   );
 }
