@@ -12,7 +12,6 @@ import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { ExperimentFilters } from "@/components/playground/ExperimentFilters";
-import { PacmanGame } from "@/components/playground/PacmanGame";
 
 export function PlaygroundSection() {
   const published = getPublishedExperiments();
@@ -60,22 +59,6 @@ export function PlaygroundSection() {
               interactive={false}
             />
           </div>
-        </div>
-
-        {/* Interactive Pac-Man Arcade */}
-        <div className="mx-auto w-full max-w-4xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <WordReveal
-              as="h3"
-              text="PAC-MAN ARCADE."
-              stagger={0.045}
-              className="font-display text-2xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-3xl"
-            />
-            <span className="font-handwritten text-xl text-[var(--text-secondary)]">
-              eat the pellets &amp; dodge the ghosts
-            </span>
-          </div>
-          <PacmanGame />
         </div>
 
         {/* Filterable Experiment Archive */}

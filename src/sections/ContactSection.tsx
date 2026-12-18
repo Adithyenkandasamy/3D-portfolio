@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, ExternalLink, Film, Mail, Stamp } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
 import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
 import { CompactCinemaBox } from "@/components/contact/CompactCinemaBox";
+import { DinoGame } from "@/components/contact/DinoGame";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
@@ -182,30 +183,55 @@ export function ContactSection({
             </PaperCard>
 
             <div className="grid w-full grid-cols-1 gap-4 pt-1 sm:grid-cols-3 sm:items-stretch">
-              <div className="min-w-0 w-full">
-                <StickerMusicPlayer className="h-full w-full justify-between" />
+              <div className="min-w-0 w-full sm:aspect-square">
+                <StickerMusicPlayer className="h-full w-full justify-between p-3" />
               </div>
-              <div className="min-w-0 w-full">
+              <div className="min-w-0 w-full sm:aspect-square">
                 <CompactCinemaBox films={recentFilms} />
               </div>
-              <div className="min-w-0 w-full">
-                <div className="relative flex h-full w-full rotate-1 flex-col justify-between gap-2 rounded-[12px] border-2 border-dashed border-[var(--accent-cobalt)]/55 bg-[var(--bg-paper)] p-3.5 shadow-[var(--shadow-paper)]">
+              <div className="min-w-0 w-full sm:aspect-square">
+                <PaperCard
+                  variant="cream"
+                  rotation={1.1}
+                  withTape
+                  className="flex h-full w-full flex-col justify-between gap-2 p-3"
+                >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-yellow)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[var(--text-charcoal)]">
-                      <Stamp className="h-2.5 w-2.5" aria-hidden="true" />
-                      <span>OFF CODE</span>
+                    <EditorialLabel accent="yellow">OFF CODE</EditorialLabel>
+                    <Sticker
+                      id="paper-clip"
+                      width={26}
+                      rotation={12}
+                      decorative
+                      interactive={false}
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <h3 className="font-display text-sm font-bold leading-tight tracking-tight text-[var(--text-charcoal)]">
+                      Cinema &amp; Curiosity
+                    </h3>
+                    <p className="text-[11px] leading-snug text-[var(--text-secondary)]">
+                      Not just code — music, series, anime &amp; cinema keep the
+                      mind fresh. Got my spark for coding &amp; AI from{" "}
+                      <span className="font-semibold text-[var(--text-charcoal)]">
+                        Avengers
+                      </span>{" "}
+                      😊
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-dashed border-[var(--border-strong)] pt-1.5">
+                    <span className="font-handwritten text-sm text-[var(--accent-cobalt)]">
+                      always inspired
                     </span>
                     <div className="flex items-center gap-1.5">
-                      <Sticker id="headphones" width={26} rotation={-8} decorative />
-                      <Sticker id="yellow-star" width={24} rotation={12} decorative />
+                      <Sticker id="camera" width={22} rotation={-8} decorative />
+                      <Sticker id="headphones" width={22} rotation={8} decorative />
+                      <Sticker id="yellow-star" width={20} rotation={14} decorative />
                     </div>
                   </div>
-                  <p className="text-[11px] leading-snug text-[var(--text-charcoal)]">
-                    Not just code — music &amp; cinema keep the mind fresh.
-                    Honestly, I got my spark for coding &amp; AI from movies
-                    like <span className="font-bold">Avengers</span> 😊
-                  </p>
-                </div>
+                </PaperCard>
               </div>
             </div>
           </div>
@@ -248,12 +274,12 @@ export function ContactSection({
                   href={LETTERBOXD_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Watched Films on Letterboxd (opens in new tab)"
+                  aria-label="Letterboxd (opens in new tab)"
                   className="group flex items-center justify-between gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)] px-4 py-3 text-sm font-semibold text-[var(--text-charcoal)] shadow-[var(--shadow-paper)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
                 >
                   <span className="flex items-center gap-3">
                     <Film className="h-4 w-4" aria-hidden="true" />
-                    <span>WATCHED FILMS →</span>
+                    <span>Letterboxd</span>
                   </span>
                   <span className="flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-charcoal)]">
                     <span>i_adhii</span>
@@ -268,6 +294,8 @@ export function ContactSection({
                 always up for building something meaningful.
               </p>
             </ScrapbookNote>
+
+            <DinoGame />
           </div>
         </div>
 

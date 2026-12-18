@@ -17,6 +17,7 @@ const MINI_ROTATIONS = [-3, 2.5, -2, 3] as const;
 
 export function CompactCinemaBox({ films }: CompactCinemaBoxProps) {
   const reducedMotion = useReducedMotion();
+  const visibleFilms = films.slice(0, 8);
 
   return (
     <div
@@ -59,10 +60,10 @@ export function CompactCinemaBox({ films }: CompactCinemaBoxProps) {
           </a>
         </div>
 
-        {/* All Watched Movie Prints (compact mini scrollable tray) */}
-        {films.length > 0 ? (
-          <div className="grid max-h-[130px] grid-cols-4 gap-1.5 overflow-y-auto py-0.5 pr-1 sm:grid-cols-5">
-            {films.map((film, idx) => (
+        {/* Clean Non-Scrolling Grid of Small Separated Movie Prints */}
+        {visibleFilms.length > 0 ? (
+          <div className="my-auto grid grid-cols-4 gap-1.5">
+            {visibleFilms.map((film, idx) => (
               <motion.a
                 key={film.id}
                 href={film.link}
