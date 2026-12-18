@@ -15,6 +15,7 @@ export function IntroLogo({ hasLogoAsset }: IntroLogoProps) {
   return (
     <div
       data-scene-logo
+      style={{ opacity: 0, visibility: "hidden" }}
       className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6"
     >
       <div className="relative flex items-center justify-center">

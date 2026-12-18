@@ -17,7 +17,11 @@ export function ShipTransition({ hasShipAsset }: ShipTransitionProps) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden"
     >
-      <div data-ship-track className="will-change-transform">
+      <div
+        data-ship-track
+        style={{ transform: "translateX(-90vw)", opacity: 0, visibility: "hidden" }}
+        className="will-change-transform"
+      >
         <GoingMerry hasShipAsset={hasShipAsset} />
       </div>
     </div>

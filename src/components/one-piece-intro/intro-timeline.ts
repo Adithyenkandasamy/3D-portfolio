@@ -170,10 +170,10 @@ export function buildIntroTimeline({
       dialogueMask,
       {
         clipPath: "inset(0% 0% 0% 100%)",
-        duration: 2.15,
+        duration: 2.45,
         ease: "power1.inOut",
       },
-      4.05
+      3.75
     );
 
   // Scene 04: Portfolio Wipe Reveal (6.8s -> 9.2s)

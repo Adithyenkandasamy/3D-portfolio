@@ -63,6 +63,11 @@
   }
 }
 
+/* Prevent SSR flash of One Piece intro on page refreshes within the same tab */
+html[data-intro-seen="1"] [data-onepiece-curtain] {
+  display: none !important;
+}
+
 /* Custom desktop sticker cursor — hides native cursor only when active on fine pointers */
 @media (pointer: fine) and (hover: hover) {
   html.custom-cursor-active,

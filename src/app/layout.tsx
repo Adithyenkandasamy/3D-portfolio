@@ -101,6 +101,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${inter.variable} ${caveat.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem("adithyen_onepiece_intro_seen")==="1"){document.documentElement.dataset.introSeen="1";}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="paper-grain antialiased">
         <a
           href="#main-content"

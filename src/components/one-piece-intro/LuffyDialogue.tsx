@@ -24,7 +24,7 @@ export function LuffyDialogue({ hasLuffyAsset }: LuffyDialogueProps) {
   return (
     <div
       data-dialogue-mask
-      style={{ clipPath: "inset(0% 0% 0% 0%)" }}
+      style={{ opacity: 0, visibility: "hidden", clipPath: "inset(0% 0% 0% 0%)" }}
       className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-8"
     >
       <div
