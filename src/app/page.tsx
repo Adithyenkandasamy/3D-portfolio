@@ -17,9 +17,6 @@ const ProjectsSection = dynamic(() =>
 const PlaygroundSection = dynamic(() =>
   import("@/sections/PlaygroundSection").then((m) => m.PlaygroundSection)
 );
-const CinemaSection = dynamic(() =>
-  import("@/sections/CinemaSection").then((m) => m.CinemaSection)
-);
 const ContactSection = dynamic(() =>
   import("@/sections/ContactSection").then((m) => m.ContactSection)
 );
@@ -69,7 +66,7 @@ export default async function HomePage() {
   const lifestylePhotos = listPhotos("lifestyle");
   const myImages = listMyImages();
   const resumeHref = resolveResumePdf();
-  const recentFilms = await getRecentLetterboxdFilms(6);
+  const recentFilms = await getRecentLetterboxdFilms(50);
 
   const findMyImage = (keyword: string) =>
     myImages.find((p) => p.toLowerCase().includes(keyword));
@@ -122,8 +119,6 @@ export default async function HomePage() {
             <Testimonials />
           </div>
         </section>
-
-        <CinemaSection films={recentFilms} />
 
         <ContactSection resumeHref={resumeHref} recentFilms={recentFilms} />
       </main>

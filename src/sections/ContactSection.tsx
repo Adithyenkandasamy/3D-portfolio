@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Film, Mail, Stamp } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
 import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
 import { CompactCinemaBox } from "@/components/contact/CompactCinemaBox";
@@ -181,12 +181,31 @@ export function ContactSection({
               </div>
             </PaperCard>
 
-            <div className="grid gap-5 pt-1 sm:grid-cols-12 sm:items-stretch">
-              <div className="sm:col-span-5">
+            <div className="grid gap-4 pt-1 sm:grid-cols-12 sm:items-stretch">
+              <div className="sm:col-span-4">
                 <StickerMusicPlayer className="h-full max-w-none justify-between" />
               </div>
-              <div className="sm:col-span-7">
+              <div className="sm:col-span-4">
                 <CompactCinemaBox films={recentFilms} />
+              </div>
+              <div className="sm:col-span-4">
+                <div className="relative flex h-full rotate-1 flex-col justify-between gap-2 rounded-[12px] border-2 border-dashed border-[var(--accent-cobalt)]/55 bg-[var(--bg-paper)] p-3.5 shadow-[var(--shadow-paper)]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-yellow)] px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[var(--text-charcoal)]">
+                      <Stamp className="h-2.5 w-2.5" aria-hidden="true" />
+                      <span>OFF CODE</span>
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <Sticker id="headphones" width={26} rotation={-8} decorative />
+                      <Sticker id="yellow-star" width={24} rotation={12} decorative />
+                    </div>
+                  </div>
+                  <p className="text-[11px] leading-snug text-[var(--text-charcoal)]">
+                    Not just code — music &amp; cinema keep the mind fresh.
+                    Honestly, I got my spark for coding &amp; AI from movies
+                    like <span className="font-bold">Avengers</span> 😊
+                  </p>
+                </div>
               </div>
             </div>
           </div>
