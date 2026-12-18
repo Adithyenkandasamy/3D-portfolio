@@ -19,6 +19,8 @@ export interface OnePieceIntroProps {
   hasLogoAsset: boolean;
   hasLuffyAsset: boolean;
   hasShipAsset: boolean;
+  mode?: "standalone" | "overlay";
+  onCompleteOverlay?: () => void;
 }
 
 const SCENE_BUTTONS: { key: IntroSceneKey; label: string }[] = [
@@ -32,9 +34,12 @@ export function OnePieceIntro({
   hasLogoAsset,
   hasLuffyAsset,
   hasShipAsset,
+  mode = "standalone",
+  onCompleteOverlay,
 }: OnePieceIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const finishTimerRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
 
   const [activeScene, setActiveScene] = useState<IntroSceneKey>("logo");
@@ -49,7 +54,14 @@ export function OnePieceIntro({
         root,
         reducedMotion,
         onPhaseChange: (phase) => setActiveScene(phase),
-        onComplete: () => setIsPlaying(false),
+        onComplete: () => {
+          setIsPlaying(false);
+          if (mode === "overlay" && onCompleteOverlay) {
+            finishTimerRef.current = window.setTimeout(() => {
+              onCompleteOverlay();
+            }, 750);
+          }
+        },
       });
 
       timelineRef.current = tl;
@@ -57,10 +69,14 @@ export function OnePieceIntro({
     }, root);
 
     return () => {
+      if (finishTimerRef.current !== null) {
+        window.clearTimeout(finishTimerRef.current);
+        finishTimerRef.current = null;
+      }
       ctx.revert();
       timelineRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, mode, onCompleteOverlay]);
 
   const handleReplay = () => {
     const tl = timelineRef.current;
@@ -70,11 +86,19 @@ export function OnePieceIntro({
   };
 
   const handleSkip = () => {
+    if (finishTimerRef.current !== null) {
+      window.clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = null;
+    }
     const tl = timelineRef.current;
-    if (!tl) return;
-    tl.progress(1).pause();
+    if (tl) {
+      tl.progress(1).pause();
+    }
     setActiveScene("reveal");
     setIsPlaying(false);
+    if (mode === "overlay" && onCompleteOverlay) {
+      onCompleteOverlay();
+    }
   };
 
   const handleTogglePlay = () => {
@@ -134,7 +158,7 @@ export function OnePieceIntro({
       <ShipTransition hasShipAsset={hasShipAsset} />
 
       {/* Scene 04: Cinematic Portfolio Wipe Reveal */}
-      <PortfolioReveal />
+      <PortfolioReveal mode={mode} />
 
       {/* Top-right Skip button */}
       <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
@@ -148,58 +172,60 @@ export function OnePieceIntro({
         </button>
       </div>
 
-      {/* Bottom Prototype & Scene Debug Controls */}
-      <div
-        style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
-        className="fixed inset-x-4 z-50 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#202020]/15 bg-[#FFFDF8]/92 px-3 py-2.5 text-[#202020] shadow-lg backdrop-blur-md sm:rounded-full sm:px-4"
-      >
-        <button
-          type="button"
-          onClick={handleReplay}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#202020] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFFDF8] transition-colors hover:bg-[#4B69F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+      {/* Bottom Prototype & Scene Debug Controls (standalone prototype only) */}
+      {mode === "standalone" && (
+        <div
+          style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+          className="fixed inset-x-4 z-50 mx-auto flex max-w-3xl flex-wrap items-center justify-center gap-2 rounded-2xl border border-[#202020]/15 bg-[#FFFDF8]/92 px-3 py-2.5 text-[#202020] shadow-lg backdrop-blur-md sm:rounded-full sm:px-4"
         >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Replay</span>
-        </button>
+          <button
+            type="button"
+            onClick={handleReplay}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#202020] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#FFFDF8] transition-colors hover:bg-[#4B69F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Replay</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={handleTogglePlay}
-          aria-label={isPlaying ? "Pause animation" : "Play animation"}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#202020]/15 bg-[#F5F0E8] text-[#202020] transition-colors hover:bg-[#F5DB79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
-        >
-          {isPlaying ? (
-            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <Play className="ml-0.5 h-3.5 w-3.5" aria-hidden="true" />
-          )}
-        </button>
+          <button
+            type="button"
+            onClick={handleTogglePlay}
+            aria-label={isPlaying ? "Pause animation" : "Play animation"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#202020]/15 bg-[#F5F0E8] text-[#202020] transition-colors hover:bg-[#F5DB79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+          >
+            {isPlaying ? (
+              <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <Play className="ml-0.5 h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
 
-        <span
-          aria-hidden="true"
-          className="hidden h-4 w-px bg-[#202020]/15 sm:inline-block"
-        />
+          <span
+            aria-hidden="true"
+            className="hidden h-4 w-px bg-[#202020]/15 sm:inline-block"
+          />
 
-        <div className="flex flex-wrap items-center justify-center gap-1.5">
-          {SCENE_BUTTONS.map((btn) => {
-            const isCurrent = activeScene === btn.key;
-            return (
-              <button
-                key={btn.key}
-                type="button"
-                onClick={() => handleJumpScene(btn.key)}
-                className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0] ${
-                  isCurrent
-                    ? "bg-[#4B69F0] text-[#FFFDF8]"
-                    : "bg-[#F5F0E8] text-[#5E5A54] hover:bg-[#EBE4D8] hover:text-[#202020]"
-                }`}
-              >
-                {btn.label}
-              </button>
-            );
-          })}
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
+            {SCENE_BUTTONS.map((btn) => {
+              const isCurrent = activeScene === btn.key;
+              return (
+                <button
+                  key={btn.key}
+                  type="button"
+                  onClick={() => handleJumpScene(btn.key)}
+                  className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0] ${
+                    isCurrent
+                      ? "bg-[#4B69F0] text-[#FFFDF8]"
+                      : "bg-[#F5F0E8] text-[#5E5A54] hover:bg-[#EBE4D8] hover:text-[#202020]"
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 
+export interface PortfolioRevealProps {
+  mode?: "standalone" | "overlay";
+}
+
 /**
  * Scene 04: Cinematic paper-wipe reveal introducing ADITHYEN'S PLAYGROUND.
- * Standalone prototype screen — intentionally not connected to the real portfolio loader.
  */
-export function PortfolioReveal() {
+export function PortfolioReveal({ mode = "standalone" }: PortfolioRevealProps) {
   return (
     <div
       data-portfolio-reveal
@@ -20,7 +23,7 @@ export function PortfolioReveal() {
           className="inline-flex items-center gap-2 rounded-full border border-[#202020]/15 bg-[#FFFDF8] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#4B69F0] shadow-sm"
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          Prototype Sequence Complete
+          {mode === "overlay" ? "ADITHYEN® — 2026" : "Prototype Sequence Complete"}
         </span>
 
         <h2
@@ -30,23 +33,34 @@ export function PortfolioReveal() {
           WELCOME TO ADITHYEN&apos;S PLAYGROUND.
         </h2>
 
-        <p
-          data-reveal-item
-          className="mx-auto max-w-xl text-sm leading-relaxed text-[#5E5A54] sm:text-base"
-        >
-          Standalone One Piece intro prototype ready for review. Use the controls
-          below to replay the full sequence or jump to individual scenes.
-        </p>
+        {mode === "standalone" ? (
+          <>
+            <p
+              data-reveal-item
+              className="mx-auto max-w-xl text-sm leading-relaxed text-[#5E5A54] sm:text-base"
+            >
+              Standalone One Piece intro prototype ready for review. Use the controls
+              below to replay the full sequence or jump to individual scenes.
+            </p>
 
-        <div data-reveal-item className="pt-2">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#202020] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFDF8] transition-colors hover:bg-[#4B69F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+            <div data-reveal-item className="pt-2">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-full bg-[#202020] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#FFFDF8] transition-colors hover:bg-[#4B69F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+              >
+                <span>Return to Portfolio</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </>
+        ) : (
+          <p
+            data-reveal-item
+            className="mx-auto max-w-md text-xs font-semibold uppercase tracking-[0.14em] text-[#5E5A54]"
           >
-            <span>Return to Portfolio</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
+            Entering Digital Playground...
+          </p>
+        )}
       </div>
     </div>
   );
