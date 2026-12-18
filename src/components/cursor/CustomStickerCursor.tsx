@@ -18,13 +18,21 @@ export function CustomStickerCursor() {
   const x = useSpring(rawX, { stiffness: 450, damping: 32, mass: 0.45 });
   const y = useSpring(rawY, { stiffness: 450, damping: 32, mass: 0.45 });
 
+  // Only hide the native cursor while our custom sticker cursor is actively visible
+  useEffect(() => {
+    const active = enabled && visible && !reducedMotion;
+    document.documentElement.classList.toggle("custom-cursor-active", active);
+    return () => {
+      document.documentElement.classList.remove("custom-cursor-active");
+    };
+  }, [enabled, visible, reducedMotion]);
+
   useEffect(() => {
     if (reducedMotion) return;
-    const mq = window.matchMedia("(pointer: fine) and (hover: hover)");
+    const mq = window.matchMedia("(any-pointer: fine) and (any-hover: hover)");
     if (!mq.matches) return;
 
     const enableTimer = window.setTimeout(() => setEnabled(true), 0);
-    document.documentElement.classList.add("custom-cursor-active");
 
     const resolveElement = (node: EventTarget | null): Element | null => {
       if (!node || !(node instanceof Node)) return null;
@@ -47,7 +55,9 @@ export function CustomStickerCursor() {
       if (!el) return;
 
       const isClickable = Boolean(
-        el.closest("a, button, [role='tab'], [role='button'], input, select, textarea, label")
+        el.closest(
+          "a, button, [role='tab'], [role='button'], input, select, textarea, label"
+        )
       );
       const isProject = Boolean(el.closest("[data-cursor='project']"));
 
@@ -66,13 +76,17 @@ export function CustomStickerCursor() {
       }
     };
 
-    const onMove = (e: PointerEvent) => {
-      rawX.set(e.clientX);
-      rawY.set(e.clientY);
+    const onMove = (e: MouseEvent | PointerEvent) => {
+      if ("pointerType" in e && e.pointerType === "touch") return;
 
       if (!isVisible) {
+        rawX.jump(e.clientX);
+        rawY.jump(e.clientY);
         isVisible = true;
         setVisible(true);
+      } else {
+        rawX.set(e.clientX);
+        rawY.set(e.clientY);
       }
 
       if (e.target !== lastTarget) {
@@ -93,6 +107,7 @@ export function CustomStickerCursor() {
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     window.addEventListener("blur", onLeave);
@@ -101,8 +116,8 @@ export function CustomStickerCursor() {
     return () => {
       window.clearTimeout(enableTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
-      document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("mousemove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("blur", onLeave);
