@@ -56,10 +56,19 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Featured Editorial Showcases */}
-        <div className="space-y-12">
+        {/* Featured Editorial Showcases — Sticky Paper-Clip Stack on Desktop */}
+        <div className="relative space-y-10 pb-6 lg:space-y-16">
           {featured.map((project, idx) => (
-            <FeaturedProject key={project.id} project={project} index={idx} />
+            <div
+              key={project.id}
+              className="lg:sticky"
+              style={{
+                top: `calc(5rem + ${idx * 1.15}rem)`,
+                zIndex: idx + 1,
+              }}
+            >
+              <FeaturedProject project={project} index={idx} />
+            </div>
           ))}
         </div>
 

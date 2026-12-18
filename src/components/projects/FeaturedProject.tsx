@@ -36,8 +36,21 @@ export function FeaturedProject({ project, index }: FeaturedProjectProps) {
         variant={index % 2 === 0 ? "paper" : "cream"}
         rotation={index % 2 === 0 ? -0.4 : 0.4}
         withTape
-        className="p-6 sm:p-8 lg:p-10"
+        className="relative p-6 shadow-[var(--shadow-sticker)] sm:p-8 lg:p-10"
       >
+        {/* Decorative paper-clip pin on each stacked sheet */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-4 left-5 z-20 hidden sm:block"
+        >
+          <Sticker
+            id="paper-clip"
+            width={44}
+            rotation={index % 2 === 0 ? -14 : 14}
+            decorative
+            interactive={false}
+          />
+        </div>
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Visual / Gallery Column */}
           <div
