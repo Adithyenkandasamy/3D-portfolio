@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   motion,
@@ -369,25 +370,20 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
               totalLeaves={totalLeaves}
               progress={smoothProgress}
               front={
-                <div className="relative flex h-full w-full flex-col items-center justify-between bg-[#141417] p-8 text-center text-[#F5F0E8]">
-                  <div className="flex w-full items-center justify-between text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
-                    <span>ADITHYEN®</span>
-                    <span>EDITION 003</span>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="mx-auto h-px w-24 bg-white/25" />
-                    <h3 className="font-serif text-5xl font-black tracking-[0.12em] text-white drop-shadow-[0_2px_12px_rgba(255,255,255,0.18)] xl:text-6xl">
-                      DEATH NOTE
-                    </h3>
-                    <p className="font-display text-sm font-bold uppercase tracking-[0.34em] text-[#ED665B]">
-                      OF PROJECTS
-                    </p>
-                    <div className="mx-auto h-px w-24 bg-white/25" />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] uppercase tracking-[0.16em] text-white/60">
+                <div className="relative flex h-full w-full flex-col items-center justify-end bg-[#141417] p-6 text-center text-[#F5F0E8]">
+                  <Image
+                    src="/assets/branding/death-note-cover.webp"
+                    alt="Death Note of Projects leather hardcover"
+                    fill
+                    sizes="(max-width: 1280px) 530px, 580px"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/45 to-transparent"
+                  />
+                  <div className="relative z-10 space-y-1 pb-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
                       Scroll smoothly to open &amp; turn pages ↓
                     </p>
                     <p className="font-handwritten text-base text-[#F5DB79]">
