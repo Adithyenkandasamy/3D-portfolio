@@ -144,70 +144,130 @@ function MilestoneCard({
                   ))}
                 </div>
 
-                {milestone.category === "internship" && (
-                  <div className="grid gap-3 pt-2 sm:grid-cols-2">
-                    {/* Internship Certificate Sticker */}
-                    <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
-                      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-cobalt)]">
-                        <FileBadge className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Verified Certificate</span>
-                      </div>
-                      {milestone.certificateUrl ? (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            onOpenImage({
-                              src: milestone.certificateUrl!,
-                              alt: `${milestone.organization} internship certificate`,
-                              caption: `${milestone.title} — ${milestone.organization}`,
-                            })
-                          }
-                          className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-1.5 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
-                        >
-                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[var(--bg-cream)]">
-                            <Image
-                              src={milestone.certificateUrl}
-                              alt={`${milestone.organization} internship certificate`}
-                              fill
-                              sizes="240px"
-                              className="object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
+                {milestone.category === "internship" &&
+                  (milestone.certificateUrl || milestone.teamPhotoSrc ? (
+                    <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                      {/* Internship Certificate Sticker */}
+                      {milestone.certificateUrl && (
+                        <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
+                          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-cobalt)]">
+                            <FileBadge className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Verified Certificate</span>
                           </div>
-                          <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--accent-cobalt)]">
-                            Tap to inspect certificate →
-                          </span>
-                        </button>
-                      ) : (
-                        <p className="text-[11px] font-medium text-[var(--text-secondary)]">
-                          [INTERNSHIP CERTIFICATES WILL BE ADDED HERE]
-                        </p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenImage({
+                                src: milestone.certificateUrl!,
+                                alt: `${milestone.organization} internship certificate`,
+                                caption: `${milestone.title} — ${milestone.organization}`,
+                              })
+                            }
+                            className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-1.5 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-0.5 hover:rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                          >
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[var(--bg-cream)]">
+                              <Image
+                                src={milestone.certificateUrl}
+                                alt={`${milestone.organization} internship certificate`}
+                                fill
+                                sizes="240px"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            </div>
+                            <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--accent-cobalt)]">
+                              Tap to inspect certificate →
+                            </span>
+                          </button>
+                        </div>
                       )}
-                    </div>
 
-                    {/* Team Working Photo Slot */}
-                    <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
-                      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-charcoal)]">
-                        <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Team Working Photo</span>
-                      </div>
+                      {/* Team Working Photo Slot (or Stickers when no group photo) */}
                       {milestone.teamPhotoSrc ? (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm">
-                          <Image
-                            src={milestone.teamPhotoSrc}
-                            alt={`${milestone.organization} team working photo`}
-                            fill
-                            sizes="240px"
-                            className="object-cover"
-                          />
+                        <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
+                          <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-charcoal)]">
+                            <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Team Working Photo</span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onOpenImage({
+                                src: milestone.teamPhotoSrc!,
+                                alt: `${milestone.organization} team working photo`,
+                                caption: `${milestone.organization} — Team Photo`,
+                              })
+                            }
+                            className="group relative flex flex-col gap-1.5 rounded-[var(--radius-sm)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-1.5 text-left shadow-[var(--shadow-sticker)] transition-transform duration-200 hover:-translate-y-0.5 hover:-rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                          >
+                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-[var(--bg-cream)]">
+                              <Image
+                                src={milestone.teamPhotoSrc}
+                                alt={`${milestone.organization} team working photo`}
+                                fill
+                                sizes="240px"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                            </div>
+                            <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-charcoal)]">
+                              Tap to inspect photo →
+                            </span>
+                          </button>
                         </div>
                       ) : (
-                        <p className="text-[11px] font-medium text-[var(--text-secondary)]">
-                          Team working photograph slot
-                        </p>
+                        <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/60 p-4 text-center">
+                          <div className="flex items-center gap-3">
+                            <Sticker
+                              id="laptop-code"
+                              width={44}
+                              rotation={-8}
+                              decorative
+                            />
+                            <Sticker
+                              id="headphones"
+                              width={40}
+                              rotation={10}
+                              decorative
+                            />
+                            <Sticker
+                              id="coffee-cup"
+                              width={36}
+                              rotation={-5}
+                              decorative
+                            />
+                          </div>
+                          <span className="font-handwritten text-base text-[var(--text-secondary)]">
+                            heads-down building &amp; shipping
+                          </span>
+                        </div>
                       )}
                     </div>
-                  </div>
-                )}
+                  ) : (
+                    <div className="flex items-center justify-between gap-4 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/60 px-4 py-2.5">
+                      <span className="font-handwritten text-base text-[var(--text-secondary)]">
+                        heads-down building &amp; shipping
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <Sticker
+                          id="laptop-code"
+                          width={40}
+                          rotation={-8}
+                          decorative
+                        />
+                        <Sticker
+                          id="headphones"
+                          width={36}
+                          rotation={10}
+                          decorative
+                        />
+                        <Sticker
+                          id="coffee-cup"
+                          width={34}
+                          rotation={-5}
+                          decorative
+                        />
+                      </div>
+                    </div>
+                  ))}
               </div>
             </motion.div>
           )}

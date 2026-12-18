@@ -112,6 +112,7 @@ export const EXPERIENCES: Experience[] = [
     accent: "cobalt",
     rotation: -1.1,
     stickerId: "laptop-code",
+    photoSrc: "/assets/snsinterhsipgroupimage.jpeg",
   },
   {
     id: "magizh-technologies",
@@ -215,6 +216,7 @@ export const HACKATHONS: Hackathon[] = [
       "Presented an AI/ML insurance inspection system for automated vehicle damage assessment.",
     technologies: ["Python", "Computer Vision", "AI / ML"],
     certificateSrc: "/assets/hackathons/visahackathoncertificateimage.png",
+    photoSrc: "/assets/hackathons/visahackathongroupimage.jpeg",
   },
   {
     id: "bit-hackathon",
@@ -298,6 +300,7 @@ const RAW_MILESTONES: JourneyMilestone[] = [
     accent: "cobalt",
     side: "left",
     certificateUrl: "/assets/snsinternshp.jpeg",
+    teamPhotoSrc: "/assets/snsinterhsipgroupimage.jpeg",
   },
 ];
 
