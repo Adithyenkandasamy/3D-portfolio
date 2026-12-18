@@ -138,6 +138,10 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                 ]}
                 className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.95rem]"
               />
+              <p className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-charcoal)] shadow-[var(--shadow-paper)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--accent-sage)]" aria-hidden="true" />
+                <span>Open to Full-Stack &amp; AI/ML Roles · Python · FastAPI · Next.js</span>
+              </p>
             </div>
 
             {/* Hero Actions + Handwritten Annotation */}

@@ -5,6 +5,24 @@ export const CONTACT_INFO = {
     "Have an interesting idea, want to collaborate, or simply want to talk technology? My inbox is open.",
   email: "adithyen1@gmail.com",
   mailto: "mailto:adithyen1@gmail.com",
+  hiringSummary: [
+    {
+      label: "Target Roles",
+      value: "Full-Stack Developer · AI/ML & Backend Engineer",
+    },
+    {
+      label: "Experience",
+      value: "Internships at SNS Square Hub & Magizh Technologies",
+    },
+    {
+      label: "Education",
+      value: "B.E. Computer Science & Engineering · SNS College of Technology",
+    },
+    {
+      label: "Core Stack",
+      value: "Python · FastAPI · Next.js · React · TypeScript · PostgreSQL · Docker",
+    },
+  ] as const,
   socials: [
     {
       id: "github",

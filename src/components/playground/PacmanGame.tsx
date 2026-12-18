@@ -343,7 +343,7 @@ export function PacmanGame() {
       ref={boardRef}
       tabIndex={0}
       aria-label="Retro Scrapbook Pac-Man Arcade"
-      className="relative rounded-[var(--radius-lg)] border-2 border-[var(--border-strong)] bg-[var(--bg-paper)] p-4 shadow-[var(--shadow-sticker)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:p-6"
+      className="relative mx-auto w-full max-w-[740px] rounded-[var(--radius-lg)] border-2 border-[var(--border-strong)] bg-[var(--bg-paper)] p-4 shadow-[var(--shadow-sticker)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:p-6"
     >
       {/* Top Status Bar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--border-hairline)] pb-3">
@@ -365,9 +365,9 @@ export function PacmanGame() {
       </div>
 
       {/* Main Split: Maze + Compact Controller */}
-      <div className="flex flex-col items-center justify-center gap-5 md:flex-row md:items-center md:justify-center md:gap-8">
+      <div className="flex flex-col items-center justify-center gap-5 md:flex-row md:items-center md:justify-center md:gap-6">
         {/* Maze Board */}
-        <div className="flex w-full max-w-[440px] justify-center sm:max-w-[460px]">
+        <div className="flex w-full max-w-[400px] justify-center sm:w-[420px]">
           <div
             className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-md)] border-2 border-[var(--text-charcoal)] bg-[var(--bg-cream)] p-1 shadow-[var(--shadow-paper)]"
             style={{

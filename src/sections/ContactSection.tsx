@@ -115,6 +115,20 @@ export function ContactSection({
                     {CONTACT_INFO.email}
                   </a>
                 </div>
+
+                {/* Clear Recruiter / Hiring Snapshot */}
+                <dl className="grid gap-3 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-cream)]/75 p-4 sm:grid-cols-2">
+                  {CONTACT_INFO.hiringSummary.map((item) => (
+                    <div key={item.label} className="space-y-0.5">
+                      <dt className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-cobalt)]">
+                        {item.label}
+                      </dt>
+                      <dd className="text-xs font-medium leading-snug text-[var(--text-charcoal)]">
+                        {item.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
 
               {/* Action Buttons */}
