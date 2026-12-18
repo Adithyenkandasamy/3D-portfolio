@@ -5,7 +5,6 @@ import { SectionHeading } from "@/components/typography/SectionHeading";
 import { Sticker } from "@/components/stickers/Sticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { TechnologyWall } from "@/components/skills/TechnologyWall";
-import { TechnologyCategoryExplorer } from "@/components/skills/TechnologyCategoryExplorer";
 import { CurrentlyLearning } from "@/components/skills/CurrentlyLearning";
 import { DevelopmentWorkflow } from "@/components/skills/DevelopmentWorkflow";
 import { TechnologyConnections } from "@/components/skills/TechnologyConnections";
@@ -49,10 +48,7 @@ export function SkillsSection() {
         {/* 1. The Tech Wall Centerpiece */}
         <TechnologyWall />
 
-        {/* 2. Interactive Category Explorer */}
-        <TechnologyCategoryExplorer />
-
-        {/* 3. Currently Exploring */}
+        {/* 2. Currently Exploring */}
         <CurrentlyLearning />
 
         {/* 4. Engineering Workflow */}
