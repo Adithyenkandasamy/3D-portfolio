@@ -11,7 +11,6 @@ import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { TechnologyList } from "@/components/projects/TechnologyList";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { EDITORIAL_REVEAL } from "@/lib/motion";
 
 export interface PinnedProjectSpotlightProps {
   projects: Project[];
@@ -208,11 +207,28 @@ export function PinnedProjectSpotlight({
         >
           <motion.article
             data-cursor="project"
-            variants={reducedMotion ? undefined : EDITORIAL_REVEAL}
-            initial={reducedMotion ? false : "hidden"}
-            whileInView={reducedMotion ? undefined : "visible"}
-            viewport={{ once: true, amount: 0.12 }}
-            custom={0.05}
+            initial={
+              reducedMotion
+                ? false
+                : {
+                    opacity: 0,
+                    x: idx % 2 === 0 ? -96 : 96,
+                    y: 28,
+                    rotate: idx % 2 === 0 ? -5 : 5,
+                    scale: 0.96,
+                  }
+            }
+            whileInView={
+              reducedMotion
+                ? undefined
+                : { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }
+            }
+            viewport={{ once: true, amount: 0.14 }}
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
+            }
           >
             <ProjectPosterCard
               project={project}
