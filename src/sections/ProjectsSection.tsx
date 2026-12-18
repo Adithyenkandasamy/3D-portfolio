@@ -12,6 +12,7 @@ import { WordReveal } from "@/components/typography/WordReveal";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { DeathNoteProjectBook } from "@/components/projects/DeathNoteProjectBook";
+import { ProjectsDeskShowcase } from "@/components/projects/ProjectsDeskShowcase";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 
 export function ProjectsSection() {
@@ -58,6 +59,9 @@ export function ProjectsSection() {
 
         {/* Featured Editorial Showcases — Death Note of Projects (Scroll-Driven Book) */}
         <DeathNoteProjectBook projects={featured} />
+
+        {/* Interactive Spider-Man & Avengers Desk Monitor Showcase */}
+        <ProjectsDeskShowcase projects={published} />
 
         {/* Interactive Category Filter & Archive */}
         <div id="projects-archive" className="space-y-6 scroll-mt-24 pt-4">
