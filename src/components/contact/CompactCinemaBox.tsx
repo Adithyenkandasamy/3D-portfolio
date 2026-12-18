@@ -61,7 +61,7 @@ export function CompactCinemaBox({ films }: CompactCinemaBoxProps) {
 
         {/* All Watched Movie Prints (compact mini scrollable tray) */}
         {films.length > 0 ? (
-          <div className="grid max-h-[116px] grid-cols-3 gap-1.5 overflow-y-auto py-0.5 pr-1">
+          <div className="grid max-h-[130px] grid-cols-4 gap-1.5 overflow-y-auto py-0.5 pr-1 sm:grid-cols-5">
             {films.map((film, idx) => (
               <motion.a
                 key={film.id}

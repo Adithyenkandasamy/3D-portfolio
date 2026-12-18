@@ -50,7 +50,7 @@ export function StickerMusicPlayer({ className = "" }: StickerMusicPlayerProps) 
       layoutId="vinyl-music-sticker"
       aria-label="Collectible music sticker player"
       transition={reducedMotion ? { duration: 0 } : SPRING_PLAYFUL}
-      className={`relative inline-flex w-full max-w-[300px] -rotate-1 flex-col justify-between gap-2.5 rounded-[12px] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-3.5 shadow-[var(--shadow-sticker)] ${className}`}
+      className={`relative flex w-full -rotate-1 flex-col justify-between gap-2.5 rounded-[12px] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-3.5 shadow-[var(--shadow-sticker)] ${className || "max-w-[300px]"}`}
     >
       {/* Decorative adhesive tape on top */}
       <div className="pointer-events-none absolute -top-3 left-1/2 -translate-x-1/2">
