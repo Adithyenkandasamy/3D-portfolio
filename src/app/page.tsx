@@ -13,9 +13,6 @@ const JourneySection = dynamic(() =>
 const ProjectsSection = dynamic(() =>
   import("@/sections/ProjectsSection").then((m) => m.ProjectsSection)
 );
-const SkillsSection = dynamic(() =>
-  import("@/sections/SkillsSection").then((m) => m.SkillsSection)
-);
 const PlaygroundSection = dynamic(() =>
   import("@/sections/PlaygroundSection").then((m) => m.PlaygroundSection)
 );
@@ -108,8 +105,6 @@ export default function HomePage() {
         <JourneySection />
 
         <ProjectsSection />
-
-        <SkillsSection />
 
         <PlaygroundSection />
 

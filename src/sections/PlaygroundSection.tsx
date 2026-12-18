@@ -3,7 +3,6 @@
 import {
   PLAYGROUND_HEADER,
   getExperimentCategories,
-  getFeaturedExperiments,
   getPublishedExperiments,
 } from "@/data/experiments";
 import { SectionHeading } from "@/components/typography/SectionHeading";
@@ -12,13 +11,11 @@ import { WordReveal } from "@/components/typography/WordReveal";
 import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
-import { FeaturedExperiment } from "@/components/playground/FeaturedExperiment";
 import { ExperimentFilters } from "@/components/playground/ExperimentFilters";
 import { PacmanGame } from "@/components/playground/PacmanGame";
 
 export function PlaygroundSection() {
   const published = getPublishedExperiments();
-  const featured = getFeaturedExperiments();
   const categories = getExperimentCategories();
 
   return (
@@ -79,27 +76,6 @@ export function PlaygroundSection() {
             </span>
           </div>
           <PacmanGame />
-        </div>
-
-        {/* Featured Experiments */}
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <WordReveal
-              as="h3"
-              text="FEATURED EXPERIMENTS."
-              stagger={0.045}
-              className="font-display text-2xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-3xl"
-            />
-            <span className="font-handwritten text-xl text-[var(--text-secondary)]">
-              prototypes &amp; curiosity builds
-            </span>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-2">
-            {featured.map((exp, idx) => (
-              <FeaturedExperiment key={exp.id} experiment={exp} index={idx} />
-            ))}
-          </div>
         </div>
 
         {/* Filterable Experiment Archive */}

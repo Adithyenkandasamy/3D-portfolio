@@ -2,61 +2,44 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import type { Project } from "@/data/projects";
+import { ArrowRight, ExternalLink, Lock } from "lucide-react";
+import type { FeaturedBuildItem } from "@/data/featuredBuilds";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
 import { Sticker } from "@/components/stickers/Sticker";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
-import { ProjectGallery } from "@/components/projects/ProjectGallery";
-import { TechnologyList } from "@/components/projects/TechnologyList";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export interface PinnedProjectSpotlightProps {
-  projects: Project[];
+  builds: FeaturedBuildItem[];
 }
 
-function isProjectSpecificRepo(url?: string): url is string {
-  if (!url) return false;
-  const trimmed = url.replace(/\/+$/, "");
-  return trimmed !== "https://github.com/Adithyenkandasamy";
-}
-
-function formatCounter(index: number, total: number): string {
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(index + 1)} / ${pad(total)}`;
-}
-
-function getProcessSteps(project: Project): { label: string; detail: string }[] {
-  if (project.architecture?.layers && project.architecture.layers.length > 0) {
-    return project.architecture.layers;
-  }
-  return project.features.map((f) => ({
-    label: f.title,
-    detail: f.description,
-  }));
-}
-
-function ProjectPosterCard({
-  project,
+function BuildPosterCard({
+  build,
   index,
   total,
 }: {
-  project: Project;
+  build: FeaturedBuildItem;
   index: number;
   total: number;
 }) {
   const isReversed = index % 2 === 1;
-  const steps = getProcessSteps(project);
-  const hasSpecificRepo = isProjectSpecificRepo(project.githubUrl);
+  const counter = `${build.number} / ${String(total).padStart(2, "0")}`;
 
   return (
     <PaperCard
       variant={index % 2 === 0 ? "paper" : "cream"}
       rotation={index % 2 === 0 ? -0.45 : 0.45}
       withTape
-      className="relative p-6 shadow-[var(--shadow-sticker)] sm:p-8 lg:p-10"
+      className="relative overflow-hidden p-6 shadow-[var(--shadow-sticker)] sm:p-8 lg:p-10"
     >
+      {/* Subtle per-project tint wash */}
+      <div
+        aria-hidden="true"
+        style={{ backgroundColor: build.bgTint }}
+        className="pointer-events-none absolute inset-0 z-0"
+      />
+
       {/* Paper-clip pin holding the stacked poster */}
       <div
         aria-hidden="true"
@@ -71,38 +54,50 @@ function ProjectPosterCard({
         />
       </div>
 
-      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        {/* Visual Poster Preview + Real Process Flow */}
+      <div className="relative z-10 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* Process Flow & Contribution Column */}
         <div
           className={`flex flex-col gap-4 lg:col-span-6 ${
             isReversed ? "lg:order-2" : "lg:order-1"
           }`}
         >
-          <ProjectGallery
-            projectName={project.name}
-            screenshots={project.screenshots}
-            fallbackStickerId={project.stickerId}
-            defaultDevice={project.mockupDevice}
-          />
-
-          <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-paper)]/80 p-3.5">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--text-secondary)]">
-              {project.architecture ? "System Pipeline" : "Core Capabilities"}
-            </p>
-            <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--text-charcoal)]">
-              {steps.map((step, sIdx) => (
-                <span key={step.label} className="inline-flex items-center gap-1.5">
-                  <span className="rounded bg-[var(--bg-cream)] px-2 py-0.5 border border-[var(--border-hairline)]">
-                    {step.label}
-                  </span>
-                  {sIdx < steps.length - 1 && (
-                    <span aria-hidden="true" className="text-[var(--accent-cobalt)]">
-                      →
-                    </span>
-                  )}
-                </span>
-              ))}
+          <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-paper)]/90 p-4 sm:p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+                Working Process &amp; Flow
+              </p>
+              <span className="font-handwritten text-base text-[var(--text-secondary)]">
+                {build.annotation}
+              </span>
             </div>
+
+            <ol className="flex flex-wrap items-center gap-2">
+              {build.processNodes.map((node, nIdx) => (
+                <li key={node} className="inline-flex items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-cream)] px-3 py-1.5 text-xs font-semibold text-[var(--text-charcoal)] shadow-[var(--shadow-paper)]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--text-charcoal)] text-[9px] font-bold text-[var(--bg-paper)]">
+                      {nIdx + 1}
+                    </span>
+                    <span>{node}</span>
+                  </span>
+                  {nIdx < build.processNodes.length - 1 && (
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--accent-cobalt)]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-paper)]/85 p-4">
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
+              Adithyen&apos;s Contribution
+            </p>
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+              {build.contribution}
+            </p>
           </div>
         </div>
 
@@ -114,18 +109,20 @@ function ProjectPosterCard({
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display rounded-full border border-[var(--border-strong)] bg-[var(--bg-cream)] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[var(--text-charcoal)]">
-                {formatCounter(index, total)}
+              <span className="font-display rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-3 py-1 text-xs font-bold tracking-[0.14em] text-[var(--text-charcoal)]">
+                {counter}
               </span>
-              <EditorialLabel accent={project.accentColor}>
-                {project.category}
+              <EditorialLabel accent={build.accent}>
+                {build.category}
               </EditorialLabel>
-              <EditorialLabel accent="neutral">{project.status}</EditorialLabel>
+              <EditorialLabel accent="neutral">
+                {build.statusLabel}
+              </EditorialLabel>
             </div>
 
             <Sticker
-              id={project.stickerId}
-              width={52}
+              id={build.stickerId}
+              width={54}
               rotation={index % 2 === 0 ? -6 : 6}
               decorative
               interactive={false}
@@ -134,47 +131,52 @@ function ProjectPosterCard({
 
           <div className="space-y-2">
             <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--text-charcoal)] sm:text-3xl lg:text-4xl">
-              {project.name}
+              {build.name}
             </h3>
-            <p className="text-sm font-semibold text-[var(--accent-cobalt)] sm:text-base">
-              {project.tagline}
-            </p>
-            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.96rem]">
-              {project.description}
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+              {build.purpose}
             </p>
           </div>
 
-          <TechnologyList groups={project.technologies} />
-
+          {/* Verified Actions */}
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--text-charcoal)] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
-            >
-              <span>Case Study</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            {build.isPrivate && build.privateNotice && (
+              <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{build.privateNotice}</span>
+              </span>
+            )}
 
-            {hasSpecificRepo && (
+            {build.caseStudyHref && (
+              <Link
+                href={build.caseStudyHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--text-charcoal)] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+              >
+                <span>Case Study</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+
+            {build.githubUrl && (
               <a
-                href={project.githubUrl}
+                href={build.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.name} GitHub repository (opens in new tab)`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-2.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--bg-cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                aria-label={`${build.name} GitHub repository (opens in new tab)`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-2.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
               >
                 <GitHubIcon className="h-3.5 w-3.5" />
                 <span>GitHub</span>
               </a>
             )}
 
-            {project.liveUrl && (
+            {build.liveUrl && (
               <a
-                href={project.liveUrl}
+                href={build.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${project.name} live demo (opens in new tab)`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-2.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--bg-cream)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                aria-label={`${build.name} live demo (opens in new tab)`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-4 py-2.5 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Live Demo</span>
@@ -188,20 +190,20 @@ function ProjectPosterCard({
 }
 
 export function PinnedProjectSpotlight({
-  projects,
+  builds,
 }: PinnedProjectSpotlightProps) {
   const reducedMotion = useReducedMotion();
 
-  if (projects.length === 0) return null;
+  if (builds.length === 0) return null;
 
   return (
-    <div className="relative space-y-8 pb-6 md:space-y-14">
-      {projects.map((project, idx) => (
+    <div className="relative space-y-8 pb-6 md:space-y-12">
+      {builds.map((build, idx) => (
         <div
-          key={project.id}
+          key={build.id}
           className="md:sticky"
           style={{
-            top: `calc(5rem + ${idx * 1.15}rem)`,
+            top: `calc(4.75rem + ${idx * 0.9}rem)`,
             zIndex: idx + 1,
           }}
         >
@@ -230,10 +232,10 @@ export function PinnedProjectSpotlight({
                 : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
             }
           >
-            <ProjectPosterCard
-              project={project}
+            <BuildPosterCard
+              build={build}
               index={idx}
-              total={projects.length}
+              total={builds.length}
             />
           </motion.article>
         </div>
