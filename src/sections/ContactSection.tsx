@@ -11,6 +11,7 @@ import { DecorativeArrow } from "@/components/scrapbook/DecorativeArrow";
 import { Sticker } from "@/components/stickers/Sticker";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
+import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 
 function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" }) {
@@ -88,8 +89,8 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
 
         {/* Main Scrapbook Contact Spread */}
         <div className="grid items-start gap-8 lg:grid-cols-12">
-          {/* Left: Primary Email & Actions Card */}
-          <div className="lg:col-span-7">
+          {/* Left: Primary Email, Actions & Music Sticker */}
+          <div className="flex flex-col gap-6 lg:col-span-7">
             <PaperCard variant="paper" rotation={-0.5} withTape className="flex flex-col gap-5 p-6 sm:p-8">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -159,6 +160,10 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
                 )}
               </div>
             </PaperCard>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
+              <StickerMusicPlayer />
+            </div>
           </div>
 
           {/* Right: Social Channels & Note */}

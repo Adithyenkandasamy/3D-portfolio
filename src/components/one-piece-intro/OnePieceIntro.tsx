@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { FastForward, Pause, Play, RotateCcw } from "lucide-react";
 import { IntroLogo } from "@/components/one-piece-intro/IntroLogo";
@@ -136,13 +135,11 @@ export function OnePieceIntro({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
-        <Image
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/assets/one-piece/ocean-bg.webp"
           alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
+          className="h-full w-full object-cover"
         />
         {/* Subtle cinematic vignette for dialogue & logo contrast */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#091828]/35 via-transparent to-[#091828]/55" />
