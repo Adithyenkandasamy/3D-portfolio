@@ -1,18 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
+import { ChevronDown, FileBadge, ImageIcon } from "lucide-react";
 import { JOURNEY_MILESTONES, type JourneyMilestone } from "@/data/journey";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
 import { Sticker } from "@/components/stickers/Sticker";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { EASE_EDITORIAL, EDITORIAL_REVEAL, SPRING_PLAYFUL } from "@/lib/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function MilestoneCard({
   milestone,
@@ -140,6 +137,55 @@ function MilestoneCard({
                     </span>
                   ))}
                 </div>
+
+                {milestone.category === "internship" && (
+                  <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                    {/* Internship Certificate Slot */}
+                    <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
+                      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent-cobalt)]">
+                        <FileBadge className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Verified Internships</span>
+                      </div>
+                      {milestone.certificateUrl ? (
+                        <a
+                          href={milestone.certificateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-[var(--text-charcoal)] underline underline-offset-2 hover:text-[var(--accent-cobalt)]"
+                        >
+                          View Certificate
+                        </a>
+                      ) : (
+                        <p className="text-[11px] font-medium text-[var(--text-secondary)]">
+                          [INTERNSHIP CERTIFICATES WILL BE ADDED HERE]
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Team Working Photo Slot */}
+                    <div className="flex flex-col justify-between gap-2 rounded-[var(--radius-sm)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-cream)]/75 p-3">
+                      <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-charcoal)]">
+                        <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Team Working Photo</span>
+                      </div>
+                      {milestone.teamPhotoSrc ? (
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm">
+                          <Image
+                            src={milestone.teamPhotoSrc}
+                            alt={`${milestone.organization} team working photo`}
+                            fill
+                            sizes="240px"
+                            className="object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <p className="text-[11px] font-medium text-[var(--text-secondary)]">
+                          Team working photograph slot
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </motion.div>
           )}
@@ -152,45 +198,23 @@ function MilestoneCard({
 export function JourneyTimeline() {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    const container = timelineRef.current;
-    const line = lineRef.current;
-    if (!container || !line || reducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        line,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: container,
-            start: "top 78%",
-            end: "bottom 70%",
-            scrub: true,
-          },
-        }
-      );
-    }, container);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 80%", "end 70%"],
+  });
 
   return (
     <div ref={timelineRef} className="relative py-4">
       {/* Desktop Center Line Track & Scroll-Drawn Progress Line */}
       <div
         aria-hidden="true"
-        className="absolute bottom-4 left-4 top-4 w-px bg-[var(--border-hairline)] md:left-1/2 md:-translate-x-1/2"
+        className="absolute bottom-4 left-4 top-4 w-[2px] bg-[var(--border-strong)] md:left-1/2 md:-translate-x-1/2"
       >
-        <div
-          ref={lineRef}
+        <motion.div
           className="h-full w-full origin-top bg-[var(--accent-cobalt)]"
-          style={reducedMotion ? undefined : { transform: "scaleY(0)" }}
+          style={reducedMotion ? undefined : { scaleY: scrollYProgress }}
         />
       </div>
 

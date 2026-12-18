@@ -102,7 +102,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "coral",
     mockupDevice: "browser",
@@ -134,6 +134,148 @@ export const PROJECTS: Project[] = [
         description: "Generates structured patient handover context using Groq AI.",
       },
     ],
+  },
+  {
+    id: "url-shortener-hld",
+    slug: "url-shortener-hld",
+    name: "URL Shortener",
+    tagline: "Asynchronous, horizontally scalable URL shortener with Redis & Kubernetes.",
+    description:
+      "Asynchronous, horizontally scalable URL shortener built with FastAPI, PostgreSQL 16, SQLAlchemy Async, Redis 7, Docker, Kubernetes, and Nginx following Clean Architecture and SOLID principles.",
+    problem:
+      "High-read URL redirection workloads require low-latency caching, protection against repeated missing-key lookups, rate limiting, and decoupled click analytics.",
+    solution:
+      "Implemented Clean Architecture with Redis cache-aside lookups, negative caching, rate limiting, Redis Streams analytics with a separate analytics worker, Kubernetes HPA manifests, and Docker Compose.",
+    contributions: [
+      "Designed the Clean Architecture FastAPI + SQLAlchemy Async service with PostgreSQL 16.",
+      "Implemented Redis 7 cache-aside, negative caching, rate limiting, and Redis Streams analytics worker.",
+      "Added Kubernetes HPA manifests, health probes, Nginx config, Docker Compose, GitHub Actions, and load tests.",
+    ],
+    category: "Backend",
+    technologies: [
+      {
+        group: "Backend & Data",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "PostgreSQL 16", stickerId: "postgresql" },
+          { name: "Redis 7", stickerId: "redis" },
+          { name: "SQLAlchemy Async" },
+        ],
+      },
+      {
+        group: "Infra & DevOps",
+        items: [
+          { name: "Docker", stickerId: "docker" },
+          { name: "Kubernetes", stickerId: "kubernetes" },
+          { name: "Nginx" },
+        ],
+      },
+    ],
+    status: "Completed",
+    featured: true,
+    published: true,
+    accentColor: "cobalt",
+    mockupDevice: "terminal",
+    stickerId: "redis",
+    screenshots: [
+      {
+        alt: "URL Shortener HLD architecture and API preview",
+        caption: "Clean Architecture + Redis Streams worker (screenshot slot)",
+        device: "terminal",
+      },
+    ],
+    architecture: {
+      summary:
+        "Nginx-fronted async FastAPI service backed by Redis 7 cache-aside/rate-limiting, PostgreSQL 16, and a decoupled Redis Streams analytics worker.",
+      layers: [
+        { label: "Edge & Scaling", detail: "Nginx reverse proxy + Kubernetes HPA manifests" },
+        { label: "API Service", detail: "FastAPI + SQLAlchemy Async (Clean Architecture)" },
+        { label: "Cache & Limits", detail: "Redis 7 cache-aside, negative caching & rate limiting" },
+        { label: "Analytics", detail: "Redis Streams + separate analytics worker + PostgreSQL 16" },
+      ],
+    },
+    features: [
+      {
+        title: "Cache-Aside & Negative Caching",
+        description: "Reduces database reads for both hot short links and missing keys using Redis 7.",
+      },
+      {
+        title: "Decoupled Streams Analytics",
+        description: "Publishes click events to Redis Streams processed by a separate worker.",
+      },
+    ],
+    githubUrl: "https://github.com/Adithyenkandasamy/Url_Shortner_HLD",
+  },
+  {
+    id: "social-media-platform-hld",
+    slug: "social-media-platform-hld",
+    name: "Social Media Platform HLD",
+    tagline: "Modular-monolith developer social platform with FastAPI, Next.js & Redis.",
+    description:
+      "Developer-focused social networking platform built with FastAPI, Next.js, TypeScript, Tailwind, PostgreSQL, Redis, and Docker Compose using a modular-monolith architecture.",
+    problem:
+      "Building a structured developer social platform requires clean domain boundaries, secure token rotation, CSRF protection, and media/profile management.",
+    solution:
+      "Architected a modular monolith across API, service, repository, domain, and infrastructure layers with refresh-token rotation, CSRF protection, rate limiting, profiles, posts, and media storage.",
+    contributions: [
+      "Structured the FastAPI modular-monolith backend (API, service, repository, domain, infrastructure layers).",
+      "Implemented authentication flows with refresh-token rotation, CSRF protection, and Redis rate limiting.",
+      "Built Next.js + TypeScript + Tailwind views for developer profiles, skills, experience, posts, and project showcases.",
+    ],
+    category: "Full Stack",
+    technologies: [
+      {
+        group: "Backend & Data",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "PostgreSQL", stickerId: "postgresql" },
+          { name: "Redis", stickerId: "redis" },
+          { name: "Docker", stickerId: "docker" },
+        ],
+      },
+      {
+        group: "Frontend",
+        items: [
+          { name: "Next.js", stickerId: "nextjs" },
+          { name: "TypeScript", stickerId: "typescript" },
+          { name: "Tailwind CSS" },
+        ],
+      },
+    ],
+    status: "Prototype",
+    featured: true,
+    published: true,
+    accentColor: "orange",
+    mockupDevice: "browser",
+    stickerId: "nextjs",
+    screenshots: [
+      {
+        alt: "Social Media Platform HLD architecture preview",
+        caption: "Modular-monolith developer platform (screenshot slot)",
+        device: "browser",
+      },
+    ],
+    architecture: {
+      summary:
+        "Modular-monolith FastAPI backend and Next.js TypeScript frontend containerized with Docker Compose, PostgreSQL, and Redis.",
+      layers: [
+        { label: "Frontend", detail: "Next.js + TypeScript + Tailwind CSS UI" },
+        { label: "Security", detail: "Refresh-token rotation, CSRF protection & rate limiting" },
+        { label: "Modular Monolith", detail: "API, service, repository, domain & infrastructure layers" },
+        { label: "Data & Media", detail: "PostgreSQL, Redis & media storage" },
+      ],
+    },
+    features: [
+      {
+        title: "Layered Modular Monolith",
+        description: "Separates API, service, repository, domain, and infrastructure responsibilities.",
+      },
+      {
+        title: "Auth Hardening & Profiles",
+        description: "Refresh-token rotation, CSRF protection, developer profiles, posts, and showcases.",
+      },
+    ],
+    githubUrl: "https://github.com/Adithyenkandasamy/Social_Media_Platform_HLD",
   },
   {
     id: "oneforall-ai",
@@ -172,7 +314,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "cobalt",
     mockupDevice: "terminal",
@@ -240,7 +382,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "orange",
     mockupDevice: "browser",

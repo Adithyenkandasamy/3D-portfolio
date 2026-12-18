@@ -74,6 +74,8 @@ export interface JourneyMilestone {
   stickerId: StickerId;
   accent: LabelAccent;
   side: "left" | "right";
+  certificateUrl?: string;
+  teamPhotoSrc?: string;
 }
 
 export const JOURNEY_HEADER = {
