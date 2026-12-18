@@ -115,15 +115,16 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b border-[rgba(32,32,32,0.09)] backdrop-blur-[16px] shadow-[0_4px_20px_rgba(32,32,32,0.06)] ${
-        reducedMotion ? "" : "transition-[background-color,box-shadow] duration-300 ease-out"
-      } ${
-        scrolled
-          ? "bg-[rgba(255,253,248,0.9)]"
-          : "bg-[rgba(255,253,248,0.72)]"
-      }`}
-    >
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 border-b border-[rgba(32,32,32,0.09)] backdrop-blur-[16px] shadow-[0_4px_20px_rgba(32,32,32,0.06)] ${
+          reducedMotion ? "" : "transition-[background-color,box-shadow] duration-300 ease-out"
+        } ${
+          scrolled
+            ? "bg-[rgba(255,253,248,0.9)]"
+            : "bg-[rgba(255,253,248,0.72)]"
+        }`}
+      >
       <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
         {/* Left: Brand + Availability */}
         <div className="flex items-center gap-4">
@@ -304,6 +305,8 @@ export function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+      </header>
+      <div aria-hidden="true" className="h-14 w-full sm:h-16" />
+    </>
   );
 }
