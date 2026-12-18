@@ -275,12 +275,14 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
     restDelta: 0.001,
   });
 
-  // Cover opens first (0 -> 0.22), then pages flip
-  const totalLeaves = 1 + Math.max(0, projects.length - 1);
+  // Cover opens first (0), then each project spread flips to reveal the End Page
+  const totalLeaves = 1 + projects.length;
 
   useMotionValueEvent(smoothProgress, "change", (latest) => {
-    if (latest < 0.14) {
+    if (latest < 0.12) {
       setActiveIndex(0);
+    } else if (latest > 0.78) {
+      setActiveIndex(projects.length + 1);
     } else {
       const idx = Math.min(
         projects.length,
@@ -299,7 +301,9 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
     const ratio =
       targetIdx === 0
         ? 0
-        : Math.min(0.92, (targetIdx / (projects.length + 0.2)) * 0.85);
+        : targetIdx > projects.length
+        ? 0.94
+        : Math.min(0.84, (targetIdx / (projects.length + 0.5)) * 0.82);
     window.scrollTo({
       top: docTop + maxScroll * ratio,
       behavior: reducedMotion ? "auto" : "smooth",
@@ -308,6 +312,7 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
 
   if (projects.length === 0) return null;
 
+  const isMobileEndPage = mobilePage >= projects.length;
   const currentMobileProject =
     projects[Math.max(0, Math.min(projects.length - 1, mobilePage))];
 
@@ -317,7 +322,7 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
       <div
         ref={trackRef}
         className="relative hidden lg:block"
-        style={{ height: `${(projects.length + 1) * 72}vh` }}
+        style={{ height: `${(projects.length + 2) * 64}vh` }}
       >
         <div className="sticky top-20 flex flex-col items-center gap-4">
           {/* 3D Book Stage */}
@@ -356,12 +361,47 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
               </div>
             </div>
 
-            {/* Static Right Base (Final Project Right Page) */}
-            <div className="absolute inset-y-0 right-0 w-1/2 overflow-hidden rounded-r-[14px] border border-[#202020]/20 shadow-2xl">
-              <ProjectPageRight
-                project={projects[projects.length - 1]}
-                pageNumber={projects.length}
+            {/* Static Right Base (End Page — Closing Spread) */}
+            <div
+              style={RULED_PAPER_STYLE}
+              className="absolute inset-y-0 right-0 flex w-1/2 flex-col justify-between overflow-hidden rounded-r-[14px] border border-[#202020]/20 bg-[#FAF6EC] p-8 text-[#202020] shadow-2xl"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#141417]/14 to-transparent"
               />
+              <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em] text-[#5E5A54]">
+                <span>End of Featured Chapter</span>
+                <span>FIN</span>
+              </div>
+
+              <div className="space-y-4">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.2em] text-[#ED665B]">
+                  Death Note of Projects
+                </p>
+                <h4 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-[#141417]">
+                  EVERY BUILD STARTS WITH CURIOSITY.
+                </h4>
+                <p className="text-sm leading-relaxed text-[#3E3B36]">
+                  You&apos;ve reached the final featured page — keep scrolling or
+                  jump below to filter through the full archive of published
+                  systems, AI tools, and experiments.
+                </p>
+                <div className="pt-2">
+                  <a
+                    href="#projects-archive"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#141417] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.09em] text-[#FAF6EC] transition-colors hover:bg-[#4B69F0]"
+                  >
+                    <span>Explore Full Archive</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between border-t border-[#202020]/10 pt-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5E5A54]">
+                <span>ADITHYEN®</span>
+                <span>To be continued...</span>
+              </div>
             </div>
 
             {/* Leaf 0: Front Leather Cover (Front = DEATH NOTE Cover, Back = Project 1 Left Page) */}
@@ -395,24 +435,50 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
               back={<ProjectPageLeft project={projects[0]} pageNumber={1} />}
             />
 
-            {/* Intermediate Project Leaves (Front = Project i Right Page, Back = Project i+1 Left Page) */}
-            {projects.slice(0, -1).map((project, idx) => (
-              <FlippingLeaf
-                key={project.id}
-                index={idx + 1}
-                totalLeaves={totalLeaves}
-                progress={smoothProgress}
-                front={
-                  <ProjectPageRight project={project} pageNumber={idx + 1} />
-                }
-                back={
-                  <ProjectPageLeft
-                    project={projects[idx + 1]}
-                    pageNumber={idx + 2}
-                  />
-                }
-              />
-            ))}
+            {/* Project Leaves (Front = Project i Right Page, Back = Next Project Left Page or Closing Inside Cover) */}
+            {projects.map((project, idx) => {
+              const nextProject = projects[idx + 1];
+              return (
+                <FlippingLeaf
+                  key={project.id}
+                  index={idx + 1}
+                  totalLeaves={totalLeaves}
+                  progress={smoothProgress}
+                  front={
+                    <ProjectPageRight project={project} pageNumber={idx + 1} />
+                  }
+                  back={
+                    nextProject ? (
+                      <ProjectPageLeft
+                        project={nextProject}
+                        pageNumber={idx + 2}
+                      />
+                    ) : (
+                      <div className="relative flex h-full w-full flex-col justify-between bg-[#141417] p-8 text-[#FAF6EC]">
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">
+                          ADITHYEN® · ARCHIVE
+                        </span>
+                        <div className="space-y-3 border border-white/10 p-6">
+                          <p className="font-serif text-3xl font-black tracking-[0.1em] text-white">
+                            DEATH NOTE
+                          </p>
+                          <p className="text-xs font-bold uppercase tracking-[0.26em] text-[#ED665B]">
+                            END OF FEATURED PAGES
+                          </p>
+                          <p className="pt-2 text-xs leading-relaxed text-[#CFC8BA]">
+                            More projects, experiments, and architecture notes
+                            await in the archive right below.
+                          </p>
+                        </div>
+                        <p className="font-handwritten text-lg text-[#F5DB79]">
+                          &ldquo;Still building, still learning.&rdquo;
+                        </p>
+                      </div>
+                    )
+                  }
+                />
+              );
+            })}
           </div>
 
           {/* Interactive Page Jump Strip */}
@@ -446,6 +512,17 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
                 0{idx + 1} · {p.name.split(" ")[0]}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => scrollToSpread(projects.length + 1)}
+              className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em] transition-colors ${
+                activeIndex === projects.length + 1
+                  ? "bg-[#141417] text-[#FAF6EC]"
+                  : "text-[var(--text-secondary)] hover:bg-[var(--bg-cream)]"
+              }`}
+            >
+              End
+            </button>
           </div>
         </div>
       </div>
@@ -468,7 +545,8 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
                 aria-label="Previous project page"
                 onClick={() =>
                   setMobilePage(
-                    (prev) => (prev - 1 + projects.length) % projects.length
+                    (prev) =>
+                      (prev - 1 + (projects.length + 1)) % (projects.length + 1)
                   )
                 }
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10"
@@ -476,13 +554,13 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
               <span className="px-1.5 text-xs font-bold">
-                {mobilePage + 1}/{projects.length}
+                {isMobileEndPage ? "End" : `${mobilePage + 1}/${projects.length}`}
               </span>
               <button
                 type="button"
                 aria-label="Next project page"
                 onClick={() =>
-                  setMobilePage((prev) => (prev + 1) % projects.length)
+                  setMobilePage((prev) => (prev + 1) % (projects.length + 1))
                 }
                 className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white hover:bg-white/10"
               >
@@ -491,16 +569,41 @@ export function DeathNoteProjectBook({ projects }: DeathNoteProjectBookProps) {
             </div>
           </div>
 
-          <div className="divide-y divide-[#202020]/10 bg-[#FAF6EC]">
-            <ProjectPageLeft
-              project={currentMobileProject}
-              pageNumber={mobilePage + 1}
-            />
-            <ProjectPageRight
-              project={currentMobileProject}
-              pageNumber={mobilePage + 1}
-            />
-          </div>
+          {isMobileEndPage ? (
+            <div
+              style={RULED_PAPER_STYLE}
+              className="space-y-4 bg-[#FAF6EC] p-6 text-[#202020]"
+            >
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#ED665B]">
+                End of Featured Chapter
+              </p>
+              <h4 className="font-display text-2xl font-extrabold text-[#141417]">
+                EVERY BUILD STARTS WITH CURIOSITY.
+              </h4>
+              <p className="text-sm text-[#3E3B36]">
+                Explore the full archive below for all published systems, AI
+                tools, and experiments.
+              </p>
+              <a
+                href="#projects-archive"
+                className="inline-flex items-center gap-2 rounded-full bg-[#141417] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.09em] text-[#FAF6EC]"
+              >
+                <span>Explore Full Archive</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#202020]/10 bg-[#FAF6EC]">
+              <ProjectPageLeft
+                project={currentMobileProject}
+                pageNumber={mobilePage + 1}
+              />
+              <ProjectPageRight
+                project={currentMobileProject}
+                pageNumber={mobilePage + 1}
+              />
+            </div>
+          )}
         </div>
       </div>
     </div>

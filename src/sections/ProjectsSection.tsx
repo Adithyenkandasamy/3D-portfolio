@@ -60,7 +60,7 @@ export function ProjectsSection() {
         <DeathNoteProjectBook projects={featured} />
 
         {/* Interactive Category Filter & Archive */}
-        <div className="space-y-6 pt-4">
+        <div id="projects-archive" className="space-y-6 scroll-mt-24 pt-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <WordReveal
               as="h3"
