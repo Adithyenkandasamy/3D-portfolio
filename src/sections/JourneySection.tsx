@@ -52,7 +52,24 @@ export function JourneySection() {
         {/* 2. Hackathons & Events */}
         <HackathonsShowcase />
 
-        {/* 3. Other Technical Experiences */}
+        {/* 3. Verified Internship Certificates Slot */}
+        <div className="rounded-[var(--radius-md)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-paper)]/80 p-6 shadow-[var(--shadow-paper)] sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
+                VERIFIED INTERNSHIPS
+              </p>
+              <h3 className="font-display text-lg font-bold text-[var(--text-charcoal)] sm:text-xl">
+                CERTIFICATES &amp; EXPERIENCE
+              </h3>
+            </div>
+            <span className="rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
+              [INTERNSHIP CERTIFICATES WILL BE ADDED HERE]
+            </span>
+          </div>
+        </div>
+
+        {/* 4. Other Technical Experiences */}
         <TechnicalActivities />
       </div>
     </section>

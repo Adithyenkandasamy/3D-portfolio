@@ -155,7 +155,70 @@ export const EXPERIENCES: Experience[] = [
  *   technologies: ["Next.js", "Python"],
  * }
  */
-export const HACKATHONS: Hackathon[] = [];
+export const HACKATHONS: Hackathon[] = [
+  {
+    id: "cryptora-26",
+    eventName: "Cryptora’26 Hackathon",
+    organizer: "Cryptora’26",
+    date: "2026",
+    sortDate: "2026-03",
+    projectName: "RESQ",
+    result: "Winner (1st Place)",
+    description:
+      "Won first place with RESQ, an emergency coordination platform featuring real-time hospital matching, concurrency-safe bed reservations, emergency coordination, and AI-assisted handovers.",
+    technologies: ["FastAPI", "React", "PostgreSQL", "Socket.IO", "Groq AI"],
+  },
+  {
+    id: "code-cubicle-5",
+    eventName: "Code Cubicle 5.0",
+    organizer: "Code Cubicle",
+    date: "2025",
+    sortDate: "2025-11",
+    projectName: "Real-Time Streaming Pipeline",
+    result: "National Finalist (Top 250 Nationwide)",
+    description:
+      "Selected among the top 250 students nationwide. Built a real-time streaming pipeline using Pathway.",
+    technologies: ["Python", "Pathway", "Streaming Pipelines"],
+  },
+  {
+    id: "dev-jams-26",
+    eventName: "Dev Jams’26",
+    organizer: "VIT Vellore",
+    date: "2026",
+    sortDate: "2026-01",
+    location: "VIT Vellore",
+    projectName: "Satellite Thermal Analysis Tool",
+    result: "48-Hour Hackathon Participant",
+    description:
+      "Participated in a 48-hour hackathon and built a satellite thermal analysis tool using NASA open APIs to identify thermal anomalies.",
+    technologies: ["Python", "NASA Open APIs", "Thermal Analysis"],
+  },
+  {
+    id: "visa-iit-madras",
+    eventName: "VISA × IIT Madras Hackathon",
+    organizer: "VISA & IIT Madras",
+    date: "2025",
+    sortDate: "2025-09",
+    location: "IIT Madras",
+    projectName: "AI/ML Insurance Inspection System",
+    result: "Participant",
+    description:
+      "Presented an AI/ML insurance inspection system for automated vehicle damage assessment.",
+    technologies: ["Python", "Computer Vision", "AI / ML"],
+  },
+  {
+    id: "bit-hackathon",
+    eventName: "BIT Hackathon",
+    organizer: "BIT",
+    date: "2025",
+    sortDate: "2025-08",
+    projectName: "Learning Agent (VS Code Extension)",
+    result: "Participant",
+    description:
+      "Built an AI developer learning agent as a VS Code extension using context chunking to support developer learning workflows.",
+    technologies: ["TypeScript", "VS Code Extension", "Context Chunking", "AI"],
+  },
+];
 
 /**
  * TODO: Add verified workshops, mentoring, or community activities here as they are confirmed.

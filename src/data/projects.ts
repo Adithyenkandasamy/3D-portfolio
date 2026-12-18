@@ -68,6 +68,279 @@ export const PROJECTS_HEADER = {
 
 export const PROJECTS: Project[] = [
   {
+    id: "resq-emergency-coordination",
+    slug: "resq-emergency-coordination",
+    name: "RESQ — Emergency Response Coordination System",
+    tagline: "Real-time coordination linking response crews, hospitals, and dispatchers.",
+    description:
+      "Hackathon-winning emergency coordination platform connecting response crews, hospitals, and dispatchers with live tracking, hospital matching, concurrency-safe bed reservations, and AI-assisted clinical handovers.",
+    problem:
+      "Emergency response teams and hospital dispatchers often rely on fragmented phone updates, causing delays in hospital matching and uncertainty around live bed availability.",
+    solution:
+      "Built a full-stack real-time coordination platform with Socket.IO live tracking, PostgreSQL-backed concurrency-safe bed reservations, hospital matching, and Groq AI-assisted clinical handovers.",
+    contributions: [
+      "Built the FastAPI backend with concurrency-safe PostgreSQL bed reservation flows.",
+      "Implemented real-time dispatcher, crew, and hospital synchronization over Socket.IO.",
+      "Integrated Groq AI for structured clinical handover summaries.",
+    ],
+    category: "Full Stack",
+    technologies: [
+      {
+        group: "Backend & Realtime",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "PostgreSQL", stickerId: "postgresql" },
+          { name: "Socket.IO" },
+        ],
+      },
+      {
+        group: "Frontend & AI",
+        items: [
+          { name: "React", stickerId: "react" },
+          { name: "Groq AI", stickerId: "gemini" },
+        ],
+      },
+    ],
+    status: "Completed",
+    featured: true,
+    published: true,
+    accentColor: "coral",
+    mockupDevice: "browser",
+    stickerId: "red-lightning-bolt",
+    screenshots: [
+      {
+        alt: "RESQ Emergency Response Coordination dashboard preview",
+        caption: "Hospital matching & live coordination view (screenshot slot)",
+        device: "browser",
+      },
+    ],
+    architecture: {
+      summary:
+        "Real-time emergency dispatch pipeline connecting field crews, hospital capacity state, and AI clinical handover generation.",
+      layers: [
+        { label: "Field & Dispatch", detail: "React crew and dispatcher coordination views" },
+        { label: "Live Sync", detail: "Socket.IO real-time tracking & status events" },
+        { label: "Reservations", detail: "FastAPI + PostgreSQL concurrency-safe bed locking" },
+        { label: "AI Handover", detail: "Groq AI clinical handover summarization" },
+      ],
+    },
+    features: [
+      {
+        title: "Concurrency-Safe Bed Reservations",
+        description: "Prevents double-booking hospital beds during simultaneous emergency dispatches.",
+      },
+      {
+        title: "AI-Assisted Clinical Handovers",
+        description: "Generates structured patient handover context using Groq AI.",
+      },
+    ],
+  },
+  {
+    id: "oneforall-ai",
+    slug: "oneforall-ai-inventory-intelligence",
+    name: "OneForAll AI — Inventory Intelligence Service",
+    tagline: "AI backend turning Google Sheets into a multi-tenant inventory assistant.",
+    description:
+      "AI backend that turns Google Sheets into an intelligent inventory assistant with natural-language queries, stock-risk detection, procurement insights, Supabase authentication, audit logs, and analysis history.",
+    problem:
+      "Teams managing inventory in spreadsheets lack fast natural-language querying, automated stock-risk detection, and multi-tenant auditability.",
+    solution:
+      "Built a FastAPI service connecting Google Sheets via MCP with Groq (Llama 3.3 70B), Supabase JWT authentication, audit logs, and persisted analysis history.",
+    contributions: [
+      "Engineered the FastAPI backend and Google Sheets MCP tool integration.",
+      "Connected Groq Llama 3.3 70B for natural-language inventory queries and stock-risk insights.",
+      "Implemented multi-tenant Supabase JWT authentication, audit logs, and analysis history.",
+    ],
+    category: "AI / ML",
+    technologies: [
+      {
+        group: "AI & Protocol",
+        items: [
+          { name: "Groq", stickerId: "gemini" },
+          { name: "Llama 3.3 70B" },
+          { name: "Google Sheets MCP" },
+        ],
+      },
+      {
+        group: "Backend & Auth",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "Python", stickerId: "python" },
+          { name: "Supabase" },
+          { name: "JWT" },
+        ],
+      },
+    ],
+    status: "Completed",
+    featured: true,
+    published: true,
+    accentColor: "cobalt",
+    mockupDevice: "terminal",
+    stickerId: "fastapi",
+    screenshots: [
+      {
+        alt: "OneForAll AI inventory query pipeline preview",
+        caption: "Natural-language inventory & stock-risk analysis (screenshot slot)",
+        device: "terminal",
+      },
+    ],
+    architecture: {
+      summary:
+        "Multi-tenant FastAPI + MCP intelligence layer querying Google Sheets and persisting audited insights in Supabase.",
+      layers: [
+        { label: "Auth & Tenants", detail: "Supabase JWT verification & audit logging" },
+        { label: "API Layer", detail: "FastAPI query & analysis endpoints" },
+        { label: "Sheet Bridge", detail: "Google Sheets MCP data connector" },
+        { label: "Intelligence", detail: "Groq Llama 3.3 70B risk & procurement analysis" },
+      ],
+    },
+    features: [
+      {
+        title: "Natural-Language Inventory Queries",
+        description: "Query live spreadsheet inventory and surface stock risks conversationally.",
+      },
+      {
+        title: "Multi-Tenant Audit & History",
+        description: "Supabase authentication with per-tenant audit logs and analysis history.",
+      },
+    ],
+  },
+  {
+    id: "magizhcode-dsa",
+    slug: "magizhcode-dsa-platform",
+    name: "MagizhCode — DSA Learning Platform",
+    tagline: "Interactive DSA roadmaps, progress tracking, and Python execution tracing.",
+    description:
+      "DSA learning platform with structured roadmaps, progress tracking, and interactive code visualization powered by a Python execution engine using AST validation and sys.settrace.",
+    problem:
+      "Learners studying data structures and algorithms often struggle to visualize how Python code executes step by step inside memory.",
+    solution:
+      "Built a full-stack learning platform with FastAPI, React, TypeScript, and SQLAlchemy featuring a Python execution tracer built on AST validation and sys.settrace.",
+    contributions: [
+      "Built the Python execution tracing engine using AST validation and sys.settrace.",
+      "Designed FastAPI endpoints and SQLAlchemy models for roadmaps and progress tracking.",
+      "Developed interactive React + TypeScript visualization views.",
+    ],
+    category: "Developer Tools",
+    technologies: [
+      {
+        group: "Backend & Engine",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "Python", stickerId: "python" },
+          { name: "SQLAlchemy" },
+        ],
+      },
+      {
+        group: "Frontend",
+        items: [
+          { name: "React", stickerId: "react" },
+          { name: "TypeScript", stickerId: "typescript" },
+        ],
+      },
+    ],
+    status: "Completed",
+    featured: true,
+    published: true,
+    accentColor: "orange",
+    mockupDevice: "browser",
+    stickerId: "python",
+    screenshots: [
+      {
+        alt: "MagizhCode DSA execution visualizer preview",
+        caption: "AST validation & sys.settrace step visualizer (screenshot slot)",
+        device: "browser",
+      },
+    ],
+    architecture: {
+      summary:
+        "Safe Python AST validation and sys.settrace execution tracer paired with React + TypeScript step-by-step visualization.",
+      layers: [
+        { label: "UI & Roadmaps", detail: "React + TypeScript interactive code visualizer" },
+        { label: "API & Progress", detail: "FastAPI + SQLAlchemy roadmap tracking" },
+        { label: "Safety Check", detail: "Python AST static validation before execution" },
+        { label: "Dynamic Tracer", detail: "sys.settrace step-by-step state capture" },
+      ],
+    },
+    features: [
+      {
+        title: "Dynamic Execution Tracing",
+        description: "Captures line-by-line variable and call-stack state via sys.settrace.",
+      },
+      {
+        title: "Roadmaps & Progress Tracking",
+        description: "Structured DSA tracks backed by SQLAlchemy persistence.",
+      },
+    ],
+  },
+  {
+    id: "medicare-ai",
+    slug: "medicare-ai-mediguide",
+    name: "MediCareAI / MediGuide AI",
+    tagline: "AI medical assistant prototype with Redis rate limiting & Calendar integration.",
+    description:
+      "AI medical assistant prototype featuring conversational analysis powered by Gemini, MongoDB storage, Redis rate limiting, and Google Calendar integration.",
+    problem:
+      "Exploring how conversational AI prototypes can organize health-related queries and appointment scheduling while enforcing API rate limits.",
+    solution:
+      "Prototyped a FastAPI and React assistant integrating Gemini for conversational analysis, MongoDB for persistence, Redis for rate limiting, and Google Calendar.",
+    contributions: [
+      "Built the FastAPI backend integrating Gemini conversational analysis and MongoDB.",
+      "Added Redis-backed rate limiting and Google Calendar scheduling integration.",
+    ],
+    category: "AI / ML",
+    technologies: [
+      {
+        group: "Backend & Data",
+        items: [
+          { name: "FastAPI", stickerId: "fastapi" },
+          { name: "MongoDB", stickerId: "mongodb" },
+          { name: "Redis", stickerId: "redis" },
+        ],
+      },
+      {
+        group: "Frontend & AI",
+        items: [
+          { name: "React", stickerId: "react" },
+          { name: "Gemini", stickerId: "gemini" },
+        ],
+      },
+    ],
+    status: "Prototype",
+    featured: false,
+    published: true,
+    accentColor: "sage",
+    mockupDevice: "browser",
+    stickerId: "gemini",
+    screenshots: [
+      {
+        alt: "MediCareAI conversational assistant prototype preview",
+        caption: "Conversational analysis & scheduling prototype (screenshot slot)",
+        device: "browser",
+      },
+    ],
+    architecture: {
+      summary:
+        "FastAPI + Gemini conversational assistant prototype protected by Redis rate limiting with MongoDB and Google Calendar.",
+      layers: [
+        { label: "Interface", detail: "React conversational UI" },
+        { label: "Rate Limiter", detail: "Redis request throttling" },
+        { label: "AI & Storage", detail: "Gemini analysis + MongoDB persistence" },
+        { label: "Scheduling", detail: "Google Calendar API integration" },
+      ],
+    },
+    features: [
+      {
+        title: "Conversational Analysis Prototype",
+        description: "Explores structured medical query analysis via Gemini.",
+      },
+      {
+        title: "Redis Rate Limiting & Calendar",
+        description: "Protects endpoints with Redis and connects to Google Calendar.",
+      },
+    ],
+  },
+  {
     id: "realtime-voice-chat",
     slug: "realtime-voice-chat-web-app",
     name: "Real-Time Voice Chat Web App",
@@ -102,7 +375,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "cobalt",
     mockupDevice: "browser",
@@ -167,7 +440,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "orange",
     mockupDevice: "terminal",
@@ -231,7 +504,7 @@ export const PROJECTS: Project[] = [
       },
     ],
     status: "Completed",
-    featured: true,
+    featured: false,
     published: true,
     accentColor: "sage",
     mockupDevice: "mobile",

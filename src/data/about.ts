@@ -70,9 +70,9 @@ export const ABOUT_INTRO = {
   headline: "HEY, I'M ADITHYEN.",
   storyLabel: "THE STORY BEHIND THE BUILDER",
   paragraphs: [
-    "I'm a software developer, technology enthusiast, and someone who genuinely enjoys turning ideas into things that actually work. My journey started with curiosity — wanting to understand how websites talk to servers, how systems process data, and how machines recognize images or understand language.",
-    "Python became my primary tool as I moved into full-stack and backend engineering with JavaScript, TypeScript, React, Next.js, FastAPI, REST APIs, and databases — caring about the whole process from data modeling to deployment.",
-    "That curiosity grew into AI and Machine Learning: experimenting with TensorFlow, OpenCV computer vision, OCR document pipelines, Gemini, Ollama, and MCP tooling — alongside mobile development with React Native and Expo.",
+    "I'm Adithyen K, a Computer Science and Engineering student at SNS College of Technology, Coimbatore — a full-stack developer and AI/ML engineer who enjoys turning ideas into working systems across backend APIs, practical AI, and cloud deployment.",
+    "Across internships at SNS Square Hub and Magizh Technologies, I've built Next.js, FastAPI, and Flask applications integrating computer vision, OCR, NLP, and multimodal LLM workflows — and shipped hackathon builds like RESQ (Cryptora'26 Winner) and OneForAll AI.",
+    "Alongside building products, I'm actively studying system design (HLD/LLD), distributed systems, Docker, and Kubernetes, and exploring open-source developer tools and AI infrastructure connected to the Azquare organization.",
   ],
   beyondCode: {
     title: "BEYOND THE CODE.",
