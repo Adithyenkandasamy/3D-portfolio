@@ -15,7 +15,11 @@ import { Sticker } from "@/components/stickers/Sticker";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SPRING_PLAYFUL } from "@/lib/motion";
 
-export function StickerMusicPlayer() {
+export interface StickerMusicPlayerProps {
+  className?: string;
+}
+
+export function StickerMusicPlayer({ className = "" }: StickerMusicPlayerProps) {
   const {
     currentTrack,
     isPlaying,
@@ -37,7 +41,7 @@ export function StickerMusicPlayer() {
       layoutId="vinyl-music-sticker"
       aria-label="Collectible music sticker player"
       transition={reducedMotion ? { duration: 0 } : SPRING_PLAYFUL}
-      className="relative inline-flex w-full max-w-[400px] -rotate-1 flex-col gap-3 rounded-[var(--radius-md)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-4 shadow-[var(--shadow-sticker)] sm:p-5"
+      className={`relative inline-flex w-full max-w-[400px] -rotate-1 flex-col gap-3 rounded-[var(--radius-md)] border-2 border-[var(--bg-paper)] bg-[var(--bg-paper)] p-4 shadow-[var(--shadow-sticker)] sm:p-5 ${className}`}
     >
       {/* Decorative adhesive tape on top */}
       <div className="pointer-events-none absolute -top-4 left-1/2 -translate-x-1/2">

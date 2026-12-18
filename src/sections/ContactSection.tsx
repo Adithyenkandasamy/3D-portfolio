@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
-import { LETTERBOXD_PROFILE_URL } from "@/lib/letterboxd";
+import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
+import { CompactCinemaBox } from "@/components/contact/CompactCinemaBox";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
@@ -35,9 +36,13 @@ function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" }) {
 
 export interface ContactSectionProps {
   resumeHref?: string;
+  recentFilms?: LetterboxdFilm[];
 }
 
-export function ContactSection({ resumeHref }: ContactSectionProps) {
+export function ContactSection({
+  resumeHref,
+  recentFilms = [],
+}: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -162,8 +167,13 @@ export function ContactSection({ resumeHref }: ContactSectionProps) {
               </div>
             </PaperCard>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <StickerMusicPlayer />
+            <div className="grid gap-5 pt-1 sm:grid-cols-12 sm:items-stretch">
+              <div className="sm:col-span-5">
+                <StickerMusicPlayer className="h-full max-w-none justify-between" />
+              </div>
+              <div className="sm:col-span-7">
+                <CompactCinemaBox films={recentFilms} />
+              </div>
             </div>
           </div>
 

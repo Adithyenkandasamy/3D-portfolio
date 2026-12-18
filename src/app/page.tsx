@@ -125,7 +125,7 @@ export default async function HomePage() {
 
         <CinemaSection films={recentFilms} />
 
-        <ContactSection resumeHref={resumeHref} />
+        <ContactSection resumeHref={resumeHref} recentFilms={recentFilms} />
       </main>
 
       <Footer />
