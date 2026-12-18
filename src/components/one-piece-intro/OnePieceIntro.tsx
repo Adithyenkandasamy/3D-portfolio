@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { FastForward, Pause, Play, RotateCcw } from "lucide-react";
+import { FastForward, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { IntroLogo } from "@/components/one-piece-intro/IntroLogo";
 import { LuffyDialogue } from "@/components/one-piece-intro/LuffyDialogue";
 import { ShipTransition } from "@/components/one-piece-intro/ShipTransition";
@@ -38,12 +38,32 @@ export function OnePieceIntro({
   onCompleteOverlay,
 }: OnePieceIntroProps) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const finishTimerRef = useRef<number | null>(null);
   const reducedMotion = useReducedMotion();
 
   const [activeScene, setActiveScene] = useState<IntroSceneKey>("logo");
   const [isPlaying, setIsPlaying] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [audioBlocked, setAudioBlocked] = useState(false);
+
+  const stopVoice = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+  }, []);
+
+  const playVoice = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || muted || reducedMotion) return;
+    audio.currentTime = 0;
+    audio.play().then(
+      () => setAudioBlocked(false),
+      () => setAudioBlocked(true)
+    );
+  }, [muted, reducedMotion]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -53,11 +73,17 @@ export function OnePieceIntro({
       const tl = buildIntroTimeline({
         root,
         reducedMotion,
-        onPhaseChange: (phase) => setActiveScene(phase),
+        onPhaseChange: (phase) => {
+          setActiveScene(phase);
+          if (phase === "dialogue") {
+            playVoice();
+          }
+        },
         onComplete: () => {
           setIsPlaying(false);
           if (mode === "overlay" && onCompleteOverlay) {
             finishTimerRef.current = window.setTimeout(() => {
+              stopVoice();
               onCompleteOverlay();
             }, 750);
           }
@@ -73,14 +99,16 @@ export function OnePieceIntro({
         window.clearTimeout(finishTimerRef.current);
         finishTimerRef.current = null;
       }
+      stopVoice();
       ctx.revert();
       timelineRef.current = null;
     };
-  }, [reducedMotion, mode, onCompleteOverlay]);
+  }, [reducedMotion, mode, onCompleteOverlay, playVoice, stopVoice]);
 
   const handleReplay = () => {
     const tl = timelineRef.current;
     if (!tl) return;
+    stopVoice();
     setIsPlaying(true);
     tl.play(0);
   };
@@ -90,6 +118,7 @@ export function OnePieceIntro({
       window.clearTimeout(finishTimerRef.current);
       finishTimerRef.current = null;
     }
+    stopVoice();
     const tl = timelineRef.current;
     if (tl) {
       tl.progress(1).pause();
@@ -160,8 +189,52 @@ export function OnePieceIntro({
       {/* Scene 04: Cinematic Portfolio Wipe Reveal */}
       <PortfolioReveal mode={mode} />
 
-      {/* Top-right Skip button */}
-      <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
+      {/* Luffy Dialogue Voice Clip */}
+      <audio
+        ref={audioRef}
+        src="/assets/music/yaaaaaa-i-m-gonna-become-the-king-of-the-pirates.mp3"
+        preload="auto"
+        muted={muted}
+      />
+
+      {/* Top-right Sound & Skip controls */}
+      <div className="fixed right-4 top-4 z-50 flex items-center gap-2 sm:right-6 sm:top-6">
+        {audioBlocked && !muted && (
+          <button
+            type="button"
+            onClick={playVoice}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#202020]/15 bg-[#F5DB79] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-[#202020] shadow-md transition-colors hover:bg-[#FFFDF8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+          >
+            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Play Voice</span>
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => {
+            const nextMuted = !muted;
+            setMuted(nextMuted);
+            if (nextMuted) {
+              stopVoice();
+            } else if (activeScene === "dialogue") {
+              const audio = audioRef.current;
+              if (audio) {
+                audio.muted = false;
+                audio.play().catch(() => {});
+              }
+            }
+          }}
+          aria-label={muted ? "Unmute intro voice" : "Mute intro voice"}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#202020]/15 bg-[#FFFDF8]/90 text-[#202020] shadow-md backdrop-blur-sm transition-colors hover:bg-[#F5DB79] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4B69F0]"
+        >
+          {muted ? (
+            <VolumeX className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Volume2 className="h-4 w-4" aria-hidden="true" />
+          )}
+        </button>
+
         <button
           type="button"
           onClick={handleSkip}
