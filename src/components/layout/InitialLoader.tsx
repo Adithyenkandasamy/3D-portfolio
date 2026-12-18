@@ -1,49 +1,19 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { OnePieceIntro } from "@/components/one-piece-intro/OnePieceIntro";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EASE_EDITORIAL } from "@/lib/motion";
-
-const SESSION_KEY = "adithyen_onepiece_intro_seen";
-
-function subscribeNoop(): () => void {
-  return () => {};
-}
-
-function getIntroSeenSnapshot(): boolean {
-  try {
-    return sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function getIntroSeenServerSnapshot(): boolean {
-  return false;
-}
 
 export function InitialLoader() {
   const pathname = usePathname();
-  const reducedMotion = useReducedMotion();
   const [dismissed, setDismissed] = useState(false);
-  const seenInSession = useSyncExternalStore(
-    subscribeNoop,
-    getIntroSeenSnapshot,
-    getIntroSeenServerSnapshot
-  );
 
   const isHomePage = pathname === "/";
-  const visible = isHomePage && !reducedMotion && !seenInSession && !dismissed;
+  const visible = isHomePage && !dismissed;
 
   const handleFinish = useCallback(() => {
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // ignore storage errors
-    }
     setDismissed(true);
   }, []);
 
