@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { ImageOff, Loader2, X } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SPRING_PLAYFUL } from "@/lib/motion";
 
@@ -25,6 +25,8 @@ export function ImageLightboxModal({
   onClose,
 }: ImageLightboxModalProps) {
   const reducedMotion = useReducedMotion();
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [erroredSrc, setErroredSrc] = useState<string | null>(null);
 
   useEffect(() => {
     if (!image) return;
@@ -34,6 +36,9 @@ export function ImageLightboxModal({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [image, onClose]);
+
+  const isLoaded = Boolean(image && loadedSrc === image.src);
+  const isErrored = Boolean(image && erroredSrc === image.src);
 
   return (
     <AnimatePresence>
@@ -65,13 +70,39 @@ export function ImageLightboxModal({
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="max-h-[78svh] overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-cream)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image.src}
-                alt={image.alt}
-                className="mx-auto max-h-[78svh] w-auto object-contain"
-              />
+            <div className="relative flex min-h-[260px] max-h-[78svh] items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-[var(--bg-cream)] sm:min-h-[360px]">
+              {!isLoaded && !isErrored && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-[var(--text-secondary)]">
+                  <Loader2
+                    className="h-7 w-7 animate-spin text-[var(--accent-cobalt)]"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-semibold uppercase tracking-[0.1em]">
+                    Loading preview...
+                  </span>
+                </div>
+              )}
+
+              {isErrored ? (
+                <div className="flex flex-col items-center justify-center gap-2 p-6 text-center text-[var(--text-secondary)]">
+                  <ImageOff className="h-7 w-7 text-[var(--accent-coral)]" aria-hidden="true" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.08em]">
+                    Unable to load preview
+                  </p>
+                </div>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={image.src}
+                  src={image.src}
+                  alt={image.alt}
+                  onLoad={() => setLoadedSrc(image.src)}
+                  onError={() => setErroredSrc(image.src)}
+                  className={`mx-auto max-h-[78svh] w-auto object-contain transition-opacity duration-300 ${
+                    isLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              )}
             </div>
 
             {image.caption && (
