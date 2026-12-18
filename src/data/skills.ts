@@ -60,7 +60,7 @@ export interface TechnologyConnection {
 
 export const SKILLS_HEADER = {
   sectionLabel: "MY TOOLBOX — 004",
-  sectionTitle: "TECHNOLOGIES I SPEAK.",
+  sectionTitle: "KNOWN TECHNOLOGIES.",
   subtitle:
     "A growing collection of tools, languages, and technologies I use to turn ideas into working products.",
   annotation: "tools of the craft",

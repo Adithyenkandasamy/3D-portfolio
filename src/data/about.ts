@@ -80,6 +80,17 @@ export const ABOUT_INTRO = {
     closing: "THIS ISN'T THE FINISHED STORY. IT'S JUST THE BEGINNING.",
     signature: "— ADITHYEN®",
   },
+  whatsNext: {
+    title: "WHAT'S NEXT & PROFILES.",
+    body: "I'm still building, experimenting, and strengthening my foundation in backend architecture, distributed systems, and practical AI — turning ambitious ideas into software people actually use.",
+    profiles: [
+      { label: "GitHub", href: "https://github.com/Adithyenkandasamy" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/adithyen-k" },
+      { label: "LeetCode", href: "https://leetcode.com/u/Adhii_pro/" },
+      { label: "CodeChef", href: "https://www.codechef.com/users/adhii_pro" },
+      { label: "HackerRank", href: "https://www.hackerrank.com/profile/adithyen1" },
+    ],
+  },
   personalInfo: [
     { label: "Location", value: "Tamil Nadu, India" },
     { label: "Focus", value: "AI, Full-Stack & Systems" },

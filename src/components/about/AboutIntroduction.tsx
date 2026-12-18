@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import { ABOUT_INTRO } from "@/data/about";
 import { AboutPhotoCollage } from "@/components/about/AboutPhotoCollage";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
@@ -33,7 +34,7 @@ export function AboutIntroduction({
       />
 
       {/* Asymmetric Editorial Spread */}
-      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
         {/* LEFT: 3-Photo Editorial Collage on Cardboard Backing + Handwritten Annotations */}
         <div className="relative flex w-full flex-col items-center lg:col-span-5">
           <div className="relative w-full">
@@ -126,8 +127,8 @@ export function AboutIntroduction({
           </div>
         </div>
 
-        {/* RIGHT: Bio PaperCard + Music + Beyond the Code */}
-        <div className="flex flex-col gap-6 lg:col-span-7">
+        {/* RIGHT: Bio PaperCard + Beyond the Code + What's Next & Profiles */}
+        <div className="flex h-full flex-col justify-between gap-6 lg:col-span-7">
           <PaperCard variant="paper" rotation={-0.4} withTape>
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
               {ABOUT_INTRO.storyLabel}
@@ -154,6 +155,31 @@ export function AboutIntroduction({
               <span className="font-handwritten text-lg text-[var(--accent-cobalt)]">
                 {ABOUT_INTRO.beyondCode.signature}
               </span>
+            </div>
+          </PaperCard>
+
+          {/* What's Next & Coding Profiles */}
+          <PaperCard variant="paper" rotation={-0.3}>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
+              {ABOUT_INTRO.whatsNext.title}
+            </p>
+            <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-[0.98rem]">
+              {ABOUT_INTRO.whatsNext.body}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-3.5">
+              {ABOUT_INTRO.whatsNext.profiles.map((profile) => (
+                <a
+                  key={profile.label}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${profile.label} profile (opens in new tab)`}
+                  className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-cream)] px-3 py-1 text-xs font-semibold text-[var(--text-charcoal)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--accent-yellow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
+                >
+                  <span>{profile.label}</span>
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </PaperCard>
         </div>

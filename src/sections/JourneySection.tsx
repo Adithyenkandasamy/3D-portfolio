@@ -7,7 +7,6 @@ import { Sticker } from "@/components/stickers/Sticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { JourneyTimeline } from "@/components/journey/JourneyTimeline";
 import { HackathonsShowcase } from "@/components/journey/HackathonsShowcase";
-import { TechnicalActivities } from "@/components/journey/TechnicalActivities";
 
 export function JourneySection() {
   return (
@@ -51,9 +50,6 @@ export function JourneySection() {
 
         {/* 2. Hackathons & Events */}
         <HackathonsShowcase />
-
-        {/* 3. Other Technical Experiences */}
-        <TechnicalActivities />
       </div>
     </section>
   );
