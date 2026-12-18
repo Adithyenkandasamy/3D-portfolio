@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink, Lock } from "lucide-react";
 import type { FeaturedBuildItem } from "@/data/featuredBuilds";
@@ -145,16 +144,6 @@ function BuildPosterCard({
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{build.privateNotice}</span>
               </span>
-            )}
-
-            {build.caseStudyHref && (
-              <Link
-                href={build.caseStudyHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--text-charcoal)] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-cobalt)]"
-              >
-                <span>Case Study</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             )}
 
             {build.githubUrl && (
