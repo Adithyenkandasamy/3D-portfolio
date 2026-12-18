@@ -38,8 +38,9 @@ export function Polaroid({
       style={{ rotate: rotation }}
       variants={reducedMotion ? undefined : EDITORIAL_REVEAL}
       initial={reducedMotion ? false : "hidden"}
-      whileInView={reducedMotion ? undefined : "visible"}
-      viewport={{ once: true, amount: 0.2 }}
+      animate={priority && !reducedMotion ? "visible" : undefined}
+      whileInView={!priority && !reducedMotion ? "visible" : undefined}
+      viewport={priority ? undefined : { once: true, amount: 0.2 }}
       custom={animationDelay}
       whileHover={
         reducedMotion

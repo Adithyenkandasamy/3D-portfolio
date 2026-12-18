@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { OnePieceIntro } from "@/components/one-piece-intro/OnePieceIntro";
@@ -9,12 +9,34 @@ import { EASE_EDITORIAL } from "@/lib/motion";
 
 const SESSION_KEY = "adithyen_onepiece_intro_seen";
 
+function subscribeNoop(): () => void {
+  return () => {};
+}
+
+function getIntroSeenSnapshot(): boolean {
+  try {
+    return sessionStorage.getItem(SESSION_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function getIntroSeenServerSnapshot(): boolean {
+  return false;
+}
+
 export function InitialLoader() {
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const seenInSession = useSyncExternalStore(
+    subscribeNoop,
+    getIntroSeenSnapshot,
+    getIntroSeenServerSnapshot
+  );
 
   const isHomePage = pathname === "/";
+  const visible = isHomePage && !reducedMotion && !seenInSession && !dismissed;
 
   const handleFinish = useCallback(() => {
     try {
@@ -22,27 +44,10 @@ export function InitialLoader() {
     } catch {
       // ignore storage errors
     }
-    setVisible(false);
+    setDismissed(true);
   }, []);
 
-  useEffect(() => {
-    if (!isHomePage || reducedMotion) return;
-    try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
-    } catch {
-      return;
-    }
-
-    const showTimer = window.setTimeout(() => {
-      setVisible(true);
-    }, 0);
-
-    return () => {
-      window.clearTimeout(showTimer);
-    };
-  }, [isHomePage, reducedMotion]);
-
-  if (!isHomePage || reducedMotion) return null;
+  if (!isHomePage) return null;
 
   return (
     <AnimatePresence>
@@ -52,7 +57,7 @@ export function InitialLoader() {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.55, ease: EASE_EDITORIAL },
+            transition: { duration: 0.45, ease: EASE_EDITORIAL },
           }}
           className="fixed inset-0 z-[120]"
         >
