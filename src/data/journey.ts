@@ -162,10 +162,11 @@ export const EXPERIENCES: Experience[] = [
 export const HACKATHONS: Hackathon[] = [
   {
     id: "cryptora-26",
-    eventName: "Cryptora’26 Hackathon",
-    organizer: "Cryptora’26",
-    date: "2026",
-    sortDate: "2026-03",
+    eventName: "CRYPTORA’26 – 24 Hours Hackathon",
+    organizer: "Sasurie College of Engineering",
+    date: "09 & 10 Oct 2026",
+    sortDate: "2026-10",
+    location: "Vijayamangalam, Tiruppur",
     projectName: "RESQ",
     result: "Winner (1st Place)",
     description:
@@ -176,14 +177,15 @@ export const HACKATHONS: Hackathon[] = [
   },
   {
     id: "code-cubicle-5",
-    eventName: "Code Cubicle 5.0",
-    organizer: "Code Cubicle",
-    date: "2025",
-    sortDate: "2025-11",
+    eventName: "Code Cubicle 5.0 Hackathon",
+    organizer: "Geek Room",
+    date: "27 Sept 2025",
+    sortDate: "2025-09",
+    location: "Microsoft Office, Bangalore",
     projectName: "Real-Time Streaming Pipeline",
-    result: "National Finalist (Top 250 Nationwide)",
+    result: "Finalist (Offline Final Round)",
     description:
-      "Selected among the top 250 students nationwide. Built a real-time streaming pipeline using Pathway.",
+      "Selected for the offline final round at Microsoft Office, Bangalore. Built a real-time streaming pipeline using Pathway.",
     technologies: ["Python", "Pathway", "Streaming Pipelines"],
     certificateSrc: "/assets/hackathons/CodeCubical.jpeg",
     photoSrc: "/assets/hackathons/codecubical group image.jpeg",
