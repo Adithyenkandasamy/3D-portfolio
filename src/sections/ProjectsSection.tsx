@@ -2,7 +2,6 @@
 
 import {
   PROJECTS_HEADER,
-  getFeaturedProjects,
   getProjectCategories,
   getPublishedProjects,
 } from "@/data/projects";
@@ -11,13 +10,11 @@ import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { WordReveal } from "@/components/typography/WordReveal";
 import { InteractiveSticker } from "@/components/stickers/InteractiveSticker";
 import { FloatingSticker } from "@/components/stickers/FloatingSticker";
-import { DeathNoteProjectBook } from "@/components/projects/DeathNoteProjectBook";
 import { ProjectsDeskShowcase } from "@/components/projects/ProjectsDeskShowcase";
 import { ProjectFilter } from "@/components/projects/ProjectFilter";
 
 export function ProjectsSection() {
   const published = getPublishedProjects();
-  const featured = getFeaturedProjects();
   const categories = getProjectCategories();
 
   return (
@@ -56,9 +53,6 @@ export function ProjectsSection() {
             />
           </div>
         </div>
-
-        {/* Featured Editorial Showcases — Death Note of Projects (Scroll-Driven Book) */}
-        <DeathNoteProjectBook projects={featured} />
 
         {/* Interactive Spider-Man & Avengers Desk Monitor Showcase */}
         <ProjectsDeskShowcase projects={published} />
