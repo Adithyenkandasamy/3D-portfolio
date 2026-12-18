@@ -1,0 +1,37 @@
+:root {
+  /* Core Surfaces */
+  --bg-cream: #F5F0E8;
+  --bg-paper: #FFFDF8;
+  --bg-cream-muted: #EBE4D8;
+
+  /* Typography */
+  --text-charcoal: #202020;
+  --text-secondary: #5E5A54;
+
+  /* Editorial Accent Palette */
+  --accent-cobalt: #4B69F0;
+  --accent-orange: #FFAD73;
+  --accent-yellow: #F5DB79;
+  --accent-pink: #EBAFC1;
+  --accent-coral: #ED665B;
+  --accent-sage: #A9B99A;
+
+  /* Borders & Hairlines */
+  --border-hairline: rgba(32, 32, 32, 0.12);
+  --border-strong: rgba(32, 32, 32, 0.24);
+
+  /* Elevation & Realistic Paper Shadows */
+  --shadow-paper: 0 4px 14px rgba(32, 32, 32, 0.06), 0 1px 3px rgba(32, 32, 32, 0.04);
+  --shadow-sticker: 0 8px 20px rgba(32, 32, 32, 0.10), 0 2px 6px rgba(32, 32, 32, 0.06);
+  --shadow-lifted: 0 16px 32px rgba(32, 32, 32, 0.14), 0 4px 10px rgba(32, 32, 32, 0.08);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Spacing & Layout */
+  --container-max: 100%;
+  --section-py: clamp(2.75rem, 4.5vw, 4rem);
+}

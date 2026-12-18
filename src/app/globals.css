@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--page-bg, var(--bg-cream));
+    color: var(--text-charcoal);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    transition: background-color 700ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(19px, 1.42vw, 22.4px);
+    }
+  }
+
+  body {
+    background-color: var(--page-bg, var(--bg-cream));
+    color: var(--text-charcoal);
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 700ms ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display), system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .font-handwritten {
+    font-family: var(--font-handwritten), cursive;
+  }
+
+  ::selection {
+    background-color: var(--accent-yellow);
+    color: var(--text-charcoal);
+  }
+}
+
+/* Subtle tactile paper grain overlay (lightweight CSS dots, no SVG filter overhead) */
+.paper-grain {
+  background-image: radial-gradient(rgba(32, 32, 32, 0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(19px, 1.42vw, 22.4px);
+    }
+  }
+
+  body {
+    transition: none;
+  }
+}
+
+/* Prevent SSR flash of One Piece intro on page refreshes within the same tab */
+html[data-intro-seen="1"] [data-onepiece-curtain] {
+  display: none !important;
+}
+
+/* Custom desktop sticker cursor — hides native cursor only when active on fine pointers */
+@media (pointer: fine) and (hover: hover) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
