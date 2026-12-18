@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
-import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
-import { LetterboxdStrip } from "@/components/contact/LetterboxdStrip";
+import { LETTERBOXD_PROFILE_URL } from "@/lib/letterboxd";
 import { SectionHeading } from "@/components/typography/SectionHeading";
 import { EditorialLabel } from "@/components/typography/EditorialLabel";
 import { PaperCard } from "@/components/scrapbook/PaperCard";
@@ -36,13 +35,9 @@ function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" }) {
 
 export interface ContactSectionProps {
   resumeHref?: string;
-  recentFilms?: LetterboxdFilm[];
 }
 
-export function ContactSection({
-  resumeHref,
-  recentFilms = [],
-}: ContactSectionProps) {
+export function ContactSection({ resumeHref }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -92,9 +87,6 @@ export function ContactSection({
             />
           </div>
         </div>
-
-        {/* Recent Cinema Strip (Letterboxd RSS) */}
-        <LetterboxdStrip films={recentFilms} />
 
         {/* Main Scrapbook Contact Spread */}
         <div className="grid items-start gap-8 lg:grid-cols-12">

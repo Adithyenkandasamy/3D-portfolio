@@ -17,6 +17,9 @@ const ProjectsSection = dynamic(() =>
 const PlaygroundSection = dynamic(() =>
   import("@/sections/PlaygroundSection").then((m) => m.PlaygroundSection)
 );
+const CinemaSection = dynamic(() =>
+  import("@/sections/CinemaSection").then((m) => m.CinemaSection)
+);
 const ContactSection = dynamic(() =>
   import("@/sections/ContactSection").then((m) => m.ContactSection)
 );
@@ -120,7 +123,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <ContactSection resumeHref={resumeHref} recentFilms={recentFilms} />
+        <CinemaSection films={recentFilms} />
+
+        <ContactSection resumeHref={resumeHref} />
       </main>
 
       <Footer />

@@ -10,6 +10,7 @@ const MOOD_COLORS: Record<string, string> = {
   projects: "#ECEFFA",
   skills: "#EDF2EB",
   playground: "#F9EDE6",
+  cinema: "#F3EDE2",
   contact: "#F5F0E8",
 };
 

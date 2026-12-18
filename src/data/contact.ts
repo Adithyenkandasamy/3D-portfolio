@@ -1,5 +1,5 @@
 export const CONTACT_INFO = {
-  sectionLabel: "LET'S CONNECT — 006",
+  sectionLabel: "LET'S CONNECT — 007",
   heading: "HAVE AN IDEA? LET'S BUILD IT.",
   supportingText:
     "Have an interesting idea, want to collaborate, or simply want to talk technology? My inbox is open.",
