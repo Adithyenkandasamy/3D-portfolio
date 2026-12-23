@@ -8,13 +8,10 @@
     font-family: var(--font-body), system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
     overflow-x: clip;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     transition: background-color 700ms ease;
-  }
-
-  @media (min-width: 1024px) {
-    html {
-      font-size: clamp(19px, 1.42vw, 22.4px);
-    }
   }
 
   body {
@@ -52,11 +49,6 @@
   html {
     scroll-behavior: auto;
     transition: none;
-  }
-  @media (min-width: 1024px) {
-    html {
-      font-size: clamp(19px, 1.42vw, 22.4px);
-    }
   }
 
   body {

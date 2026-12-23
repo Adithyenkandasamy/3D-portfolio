@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Inter, Space_Grotesk } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { InitialLoader } from "@/components/layout/InitialLoader";
@@ -28,6 +28,12 @@ const caveat = Caveat({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F5F0E8",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
@@ -35,18 +41,28 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.shortName}`,
   },
   description: SITE_CONFIG.description,
+  keywords: [...SITE_CONFIG.keywords],
+  authors: [{ name: SITE_CONFIG.author.name, url: SITE_CONFIG.author.github }],
+  creator: SITE_CONFIG.author.name,
   alternates: {
     canonical: "/",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   openGraph: {
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
     url: "/",
     siteName: SITE_CONFIG.shortName,
+    locale: "en_US",
     type: "website",
     images: [
       {
@@ -77,9 +93,14 @@ const PERSON_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_CONFIG.author.name,
+  jobTitle: "Software Developer & AI/ML Engineer",
   email: `mailto:${SITE_CONFIG.author.email}`,
   url: SITE_CONFIG.url,
-  sameAs: [SITE_CONFIG.author.github, SITE_CONFIG.author.linkedin],
+  sameAs: [
+    SITE_CONFIG.author.github,
+    SITE_CONFIG.author.linkedin,
+    SITE_CONFIG.author.letterboxd,
+  ],
 };
 
 const WEBSITE_JSONLD = {

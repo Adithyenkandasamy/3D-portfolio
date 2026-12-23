@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: ["old-frontend/**", ".next/**", "public/assets/source/**"],
+    ignores: ["old-frontend/**", ".next/**", "public/**"],
   },
 ];
 
