@@ -44,7 +44,7 @@ export function AboutPhotoCollage({
       </div>
 
       {/* Primary Polaroid Portrait */}
-      <div className="relative z-10 w-full max-w-[11.5rem] self-start sm:max-w-[12.5rem] xl:max-w-[13.5rem]">
+      <div className="relative z-10 w-full max-w-[12.5rem] self-start sm:max-w-[13.5rem] lg:max-w-[13rem] xl:max-w-[14rem]">
         <Polaroid
           src={primaryPhotoSrc}
           alt="Adithyen sitting on a boat at the beach"
@@ -70,7 +70,7 @@ export function AboutPhotoCollage({
       </div>
 
       {/* Secondary Tilted Polaroid */}
-      <div className="relative z-20 mt-3 w-full max-w-[11.5rem] self-end sm:-mt-6 sm:max-w-[12.5rem] lg:-mt-8 xl:max-w-[13.5rem]">
+      <div className="relative z-20 mt-3 w-full max-w-[12.5rem] self-end sm:-mt-8 sm:max-w-[13.5rem] lg:-mt-12 lg:max-w-[13rem] xl:max-w-[14rem]">
         <Polaroid
           src={secondaryPhotoSrc}
           alt="Workspace or laptop photo — add owner photo in public/assets/photography/workspace/"
@@ -105,7 +105,7 @@ export function AboutPhotoCollage({
 
       {/* Optional Tertiary Lifestyle Polaroid */}
       {tertiaryPhotoSrc && (
-        <div className="relative z-30 mt-3 w-full max-w-[11.5rem] self-start sm:-mt-6 sm:max-w-[12.5rem] lg:-mt-8 xl:max-w-[13.5rem]">
+        <div className="relative z-30 mt-3 w-full max-w-[12.5rem] self-start sm:-mt-8 sm:max-w-[13.5rem] lg:-mt-12 lg:max-w-[13rem] xl:max-w-[14rem]">
           <Polaroid
             src={tertiaryPhotoSrc}
             alt="Adithyen lifestyle photograph"

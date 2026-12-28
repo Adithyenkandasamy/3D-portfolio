@@ -34,7 +34,7 @@ export function AboutIntroduction({
       />
 
       {/* Asymmetric Editorial Spread */}
-      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* LEFT: 3-Photo Editorial Collage on Cardboard Backing + Handwritten Annotations */}
         <div className="relative flex w-full flex-col items-center lg:col-span-5">
           <div className="relative w-full">

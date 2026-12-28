@@ -47,9 +47,9 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       aria-label="Hero introduction"
-      className="relative overflow-x-clip pb-6 pt-3 sm:pb-8 sm:pt-4"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-x-clip pb-6 pt-3 sm:pb-8 sm:pt-4"
     >
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div className="my-auto w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Full-width 50 / 50 editorial magazine grid */}
         <div className="grid items-center gap-8 pt-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 lg:pt-3 xl:gap-14">
           {/* LEFT COLUMN (48%): Layers 1, 2, 5 & Actions */}
@@ -180,9 +180,9 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
           </div>
 
           {/* RIGHT COLUMN (50%): Layer 3 (Personal Portrait) + Layer 4 (Floating Sticker Collage) */}
-          <div className="relative mx-auto flex w-full max-w-[26rem] items-center justify-center py-4 sm:max-w-[30rem] sm:py-6 lg:max-w-[32rem]">
+          <div className="relative mx-auto flex w-full max-w-[27rem] items-center justify-center py-4 sm:max-w-[31rem] sm:py-6 lg:max-w-[33rem]">
             {/* Symmetric stage: tilted paper backing frame + dead-center Polaroid + edge stickers */}
-            <div className="relative flex w-full max-w-[21.75rem] items-center justify-center p-6 sm:max-w-[22.75rem] sm:p-8 lg:max-w-[23.75rem] lg:p-10">
+            <div className="relative flex w-full max-w-[23rem] items-center justify-center p-6 sm:max-w-[24.5rem] sm:p-8 lg:max-w-[26rem] lg:p-10">
               {/* Symmetric tilted paper backing frame + cinematic ambient video */}
               <div
                 aria-hidden="true"
@@ -197,7 +197,7 @@ export function HeroSection({ portraitSrc }: HeroSectionProps) {
                 />
               </div>
 
-              <div className="relative z-10 flex w-full max-w-[300px] items-center justify-center">
+              <div className="relative z-10 flex w-full max-w-[325px] items-center justify-center">
                 <Polaroid
                   src={portraitSrc}
                   alt="Portrait of Adithyen playing guitar"
