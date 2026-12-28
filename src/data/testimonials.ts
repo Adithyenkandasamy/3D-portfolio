@@ -20,7 +20,7 @@ export interface Testimonial {
 export const TESTIMONIALS_HEADER = {
   title: "KIND WORDS FROM GOOD PEOPLE.",
   subtitle:
-    "Notes from people I've worked, interned, and built alongside.",
+    "Reflections from mentors, internship colleagues, and friends I've built and learned alongside.",
   demoBadge: "FEEDBACK DRAFT — ADD VERIFIED QUOTE",
 } as const;
 
@@ -28,15 +28,15 @@ export const TESTIMONIALS: Testimonial[] = [
   {
     id: "feedback-dayanithi",
     reviewerName: "Dayanithi",
-    designation: "Internship Friend",
+    designation: "Internship Colleague & Friend",
     organization: "Internship Team",
-    relationship: "Internship Friend",
+    relationship: "Internship Colleague",
     quote:
-      "Placeholder feedback slot for Dayanithi — verified quote from our internship collaboration will be added here.",
+      "Adithyen was a great colleague during our internship — always ready to help with project development and patiently teach concepts whenever anyone needed a hand.",
     profileImage: undefined,
     date: "2026",
     linkedInUrl: undefined,
-    isDemo: true,
+    isDemo: false,
     stickerId: "laptop-code",
     accent: "sage",
     rotation: -1.1,
@@ -48,11 +48,11 @@ export const TESTIMONIALS: Testimonial[] = [
     organization: "Mentorship & Guidance",
     relationship: "Mentor",
     quote:
-      "Placeholder feedback slot for Gokulakrishnan — verified mentor review will be added here.",
+      "More than just an intern, Adithyen is like a brother. He learns and understands things quickly, stays genuinely curious about new technologies, and always tries them out hands-on.",
     profileImage: undefined,
     date: "2026",
     linkedInUrl: undefined,
-    isDemo: true,
+    isDemo: false,
     stickerId: "yellow-star",
     accent: "cobalt",
     rotation: 0.9,
@@ -61,16 +61,32 @@ export const TESTIMONIALS: Testimonial[] = [
     id: "feedback-aenok-antony",
     reviewerName: "Aenok Antony",
     designation: "Friend & Collaborator",
-    organization: "Projects & Collaboration",
+    organization: "Peer Learning",
     relationship: "Friend",
     quote:
-      "Placeholder feedback slot for Aenok Antony — verified feedback from our projects and collaboration will be added here.",
+      "Adithyen is a great guy who breaks down new AI and coding concepts in a way that feels even easier to learn than from a teacher.",
     profileImage: undefined,
     date: "2026",
     linkedInUrl: undefined,
-    isDemo: true,
+    isDemo: false,
     stickerId: "paper-clip",
     accent: "orange",
     rotation: -0.8,
+  },
+  {
+    id: "feedback-ashwadha-c",
+    reviewerName: "Ashwadha C",
+    designation: "Friend & Internship Colleague",
+    organization: "Internship Team",
+    relationship: "Friend & Intern Colleague",
+    quote:
+      "Adithyen feels like a mentor — he picks up new things fast, makes them much easier to understand, and is a genuinely good teacher.",
+    profileImage: undefined,
+    date: "2026",
+    linkedInUrl: undefined,
+    isDemo: false,
+    stickerId: "blue-sparkle",
+    accent: "pink",
+    rotation: 1.0,
   },
 ];
