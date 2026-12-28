@@ -125,9 +125,9 @@ export function Navbar() {
             : "bg-[rgba(255,253,248,0.92)]"
         }`}
       >
-      <div className="flex h-14 w-full items-center justify-between gap-4 px-5 sm:h-16 sm:px-8 lg:px-12 xl:px-16">
+      <div className="flex h-14 w-full items-center justify-between gap-2 px-3.5 sm:h-16 sm:gap-4 sm:px-8 lg:px-12 xl:px-16">
         {/* Left: Brand + Availability */}
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <Link
             href="#home"
             aria-label="ADITHYEN Home"
@@ -191,7 +191,7 @@ export function Navbar() {
         </nav>
 
         {/* Right: Music Sticker + Socials + Mobile Toggle */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <NavbarMusicSticker />
           <div className="hidden items-center gap-2 sm:flex">
             {SOCIAL_LINKS.map((social) => (

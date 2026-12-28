@@ -139,7 +139,7 @@ export function ContactSection({
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={CONTACT_INFO.mailto}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--text-charcoal)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--text-charcoal)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--bg-paper)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-cobalt)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:w-auto"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>Let&apos;s Talk</span>
@@ -149,7 +149,7 @@ export function ContactSection({
                   type="button"
                   onClick={handleCopyEmail}
                   aria-live="polite"
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-paper)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--text-charcoal)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:w-auto"
                 >
                   {copied ? (
                     <>
@@ -168,7 +168,7 @@ export function ContactSection({
                   <a
                     href={resumeHref}
                     download
-                    className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-orange)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--text-charcoal)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--accent-orange)] px-5 py-3 text-xs font-semibold uppercase tracking-[0.09em] text-[var(--text-charcoal)] shadow-[var(--shadow-paper)] transition-colors hover:bg-[var(--accent-yellow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] sm:w-auto"
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
                     <span>Download Resume</span>
