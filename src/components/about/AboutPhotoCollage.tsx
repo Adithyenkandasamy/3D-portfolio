@@ -28,7 +28,7 @@ export function AboutPhotoCollage({
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[420px] flex-col px-3 py-4 sm:px-6 lg:max-w-none lg:px-6 lg:py-6">
+    <div className="relative mx-auto flex w-full max-w-[400px] flex-col px-3 py-2 sm:px-5 lg:max-w-none lg:px-5 lg:py-4">
       {/* Subtle torn-paper texture backing on desktop */}
       <div
         aria-hidden="true"
@@ -44,7 +44,7 @@ export function AboutPhotoCollage({
       </div>
 
       {/* Primary Polaroid Portrait */}
-      <div className="relative z-10 w-full max-w-[12.5rem] self-start sm:max-w-[13.5rem] xl:max-w-[15rem]">
+      <div className="relative z-10 w-full max-w-[11.5rem] self-start sm:max-w-[12.5rem] xl:max-w-[13.5rem]">
         <Polaroid
           src={primaryPhotoSrc}
           alt="Adithyen sitting on a boat at the beach"
@@ -70,7 +70,7 @@ export function AboutPhotoCollage({
       </div>
 
       {/* Secondary Tilted Polaroid */}
-      <div className="relative z-20 mt-4 w-full max-w-[12.5rem] self-end sm:-mt-2 sm:max-w-[13.5rem] lg:-mt-4 xl:max-w-[15rem]">
+      <div className="relative z-20 mt-3 w-full max-w-[11.5rem] self-end sm:-mt-6 sm:max-w-[12.5rem] lg:-mt-8 xl:max-w-[13.5rem]">
         <Polaroid
           src={secondaryPhotoSrc}
           alt="Workspace or laptop photo — add owner photo in public/assets/photography/workspace/"
@@ -105,7 +105,7 @@ export function AboutPhotoCollage({
 
       {/* Optional Tertiary Lifestyle Polaroid */}
       {tertiaryPhotoSrc && (
-        <div className="relative z-30 mt-4 w-full max-w-[12.5rem] self-start sm:-mt-2 sm:max-w-[13.5rem] lg:-mt-4 xl:max-w-[15rem]">
+        <div className="relative z-30 mt-3 w-full max-w-[11.5rem] self-start sm:-mt-6 sm:max-w-[12.5rem] lg:-mt-8 xl:max-w-[13.5rem]">
           <Polaroid
             src={tertiaryPhotoSrc}
             alt="Adithyen lifestyle photograph"

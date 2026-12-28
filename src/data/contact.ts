@@ -42,6 +42,12 @@ export const CONTACT_INFO = {
       href: "https://discord.com/users/1473954264283090944",
       handle: "Discord Profile",
     },
+    {
+      id: "gitbuddy",
+      label: "GitBuddy",
+      href: "https://gitbuddy-project.vercel.app/analyze/Adithyenkandasamy",
+      handle: "Profile Analysis",
+    },
   ] as const,
 } as const;
 

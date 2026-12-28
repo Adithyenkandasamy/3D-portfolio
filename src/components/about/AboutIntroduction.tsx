@@ -34,7 +34,7 @@ export function AboutIntroduction({
       />
 
       {/* Asymmetric Editorial Spread */}
-      <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
         {/* LEFT: 3-Photo Editorial Collage on Cardboard Backing + Handwritten Annotations */}
         <div className="relative flex w-full flex-col items-center lg:col-span-5">
           <div className="relative w-full">
@@ -128,7 +128,7 @@ export function AboutIntroduction({
         </div>
 
         {/* RIGHT: Bio PaperCard + Beyond the Code + What's Next & Profiles */}
-        <div className="flex h-full flex-col justify-between gap-6 lg:col-span-7">
+        <div className="flex flex-col gap-5 lg:col-span-7">
           <PaperCard variant="paper" rotation={-0.4} withTape>
             <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent-cobalt)]">
               {ABOUT_INTRO.storyLabel}

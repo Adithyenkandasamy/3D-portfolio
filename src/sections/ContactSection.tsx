@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, Download, ExternalLink, Film, Mail } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Film, GitBranch, Mail } from "lucide-react";
 import { CONTACT_INFO } from "@/data/contact";
 import { LETTERBOXD_PROFILE_URL, type LetterboxdFilm } from "@/lib/letterboxd";
 import { CompactCinemaBox } from "@/components/contact/CompactCinemaBox";
@@ -17,9 +17,12 @@ import { FloatingSticker } from "@/components/stickers/FloatingSticker";
 import { StickerMusicPlayer } from "@/components/music/StickerMusicPlayer";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 
-function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" }) {
+function SocialGlyph({ id }: { id: "github" | "linkedin" | "discord" | "gitbuddy" }) {
   if (id === "github") {
     return <GitHubIcon className="h-4 w-4" />;
+  }
+  if (id === "gitbuddy") {
+    return <GitBranch className="h-4 w-4" aria-hidden="true" />;
   }
   if (id === "linkedin") {
     return (
